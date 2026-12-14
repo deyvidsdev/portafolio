@@ -13,7 +13,6 @@ export default function Nav({ lang, links, alternateHref }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
-  const brand = useRef<HTMLAnchorElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const languageButton = useRef<HTMLButtonElement>(null);
   const languagePicker = useRef<HTMLDivElement>(null);
@@ -61,137 +60,6 @@ export default function Nav({ lang, links, alternateHref }: Props) {
     };
   }, [languageOpen]);
 
-  useEffect(() => {
-    const root = brand.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let active = true;
-    let timeline: { revert: () => unknown } | undefined;
-
-    void import('animejs').then(({ createTimeline, set, stagger }) => {
-      if (!active) return;
-      const letters = root.querySelectorAll<HTMLElement>('.brand-letter');
-      const letterImpacts = root.querySelectorAll<HTMLElement>('.brand-letter-impact');
-      const dot = root.querySelector<HTMLElement>('.brand-dot__core');
-      const dotImpact = root.querySelector<HTMLElement>('.brand-dot-impact');
-      const hat = root.querySelector<HTMLElement>('.brand-straw-hat');
-      const hakiBolts = root.querySelectorAll<HTMLElement>('.brand-haki__bolt');
-      if (!letters.length || !letterImpacts.length || !dot || !dotImpact || !hat || !hakiBolts.length) return;
-
-      set(letters, { opacity: 0, y: 18, scaleX: .26, scaleY: .4 });
-      set(letterImpacts, { opacity: 0, scaleX: .18, scaleY: .55 });
-      set(dot, { opacity: 0, x: -34, y: -46, scaleX: .5, scaleY: 2.1, rotate: -24 });
-      set(dotImpact, { opacity: 0, scaleX: .2, scaleY: .5 });
-      set(hakiBolts, { opacity: 0, scaleX: .04, scaleY: .45 });
-      set(hat, { opacity: 0, y: -6, rotate: -34 });
-
-      timeline = createTimeline()
-        .add(letters, {
-          opacity: [0, 1],
-          y: [18, -8],
-          scaleX: [.26, .82],
-          scaleY: [.4, 1.15],
-          duration: 210,
-          delay: stagger(58),
-          ease: 'out(3)',
-        }, 0)
-        .add(letters, {
-          y: 3,
-          scaleX: 1.12,
-          scaleY: .5,
-          duration: 180,
-          delay: stagger(58),
-          ease: 'in(2.5)',
-        }, 210)
-        .add(letterImpacts, {
-          opacity: [0, 1, .12, 0],
-          scaleX: [.18, 1.35],
-          scaleY: [.55, 1.08],
-          duration: 300,
-          delay: stagger(58),
-          ease: 'outExpo',
-        }, 330)
-        .add(letters, {
-          y: -7,
-          scaleX: .9,
-          scaleY: 1.22,
-          duration: 130,
-          delay: stagger(58),
-          ease: 'out(3)',
-        }, 385)
-        .add(letters, {
-          y: 0,
-          scaleX: 1,
-          scaleY: 1,
-          duration: 390,
-          delay: stagger(58),
-          ease: 'outElastic(1, .46)',
-        }, 500)
-        .add(dot, {
-          opacity: [0, 1],
-          x: [-34, -27],
-          y: [-46, 4],
-          scaleX: [.5, 1.42],
-          scaleY: [2.1, .52],
-          rotate: [-24, 0],
-          duration: 265,
-          ease: 'in(2.7)',
-        }, 135)
-        .add(dotImpact, {
-          opacity: [0, 1, .18, 0],
-          scaleX: [.2, 1.45],
-          scaleY: [.5, 1.1],
-          duration: 330,
-          ease: 'outExpo',
-        }, 335)
-        .add(dot, {
-          x: [-27, -13, 0],
-          y: [4, -26, 0],
-          scaleX: [1.42, .82, 1],
-          scaleY: [.52, 1.34, 1],
-          rotate: [0, 210, 360],
-          duration: 650,
-          ease: 'out(2)',
-        }, 400)
-        .add(hat, {
-          opacity: [0, 1],
-          y: [-6, -2],
-          rotate: [-34, -19],
-          duration: 280,
-          ease: 'out(3)',
-        }, 0)
-        .add(hat, {
-          y: 0,
-          rotate: 0,
-          duration: 520,
-          ease: 'outElastic(1, .48)',
-        }, 275)
-        .add(root, {
-          x: [-5, 6],
-          duration: 75,
-          ease: 'linear',
-        }, 880)
-        .add(root, {
-          x: [6, 0],
-          duration: 260,
-          ease: 'outElastic(.8, .3)',
-        }, 955)
-        .add(hakiBolts, {
-          opacity: [0, 1, .16, 1, 0],
-          scaleX: [.04, 1.12],
-          scaleY: [.45, 1.08],
-          duration: 760,
-          delay: stagger(20, { from: 'center' }),
-          ease: 'outExpo',
-        }, 860);
-    });
-
-    return () => {
-      active = false;
-      timeline?.revert();
-    };
-  }, []);
-
   function toggleTheme() {
     const next = !darkMode;
     setDarkMode(next);
@@ -203,7 +71,6 @@ export default function Nav({ lang, links, alternateHref }: Props) {
     <nav aria-label={es ? 'Navegación principal' : 'Main navigation'} className="fixed inset-x-0 top-0 z-50 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-2 border-white/20">
       <div className="max-w-7xl mx-auto px-5 lg:px-10 h-16 flex items-center justify-between gap-3">
         <a
-          ref={brand}
           href="#inicio"
           className="brand-home font-display text-2xl tracking-wider shrink-0"
           aria-label={es ? 'deyvids.dev - Inicio' : 'deyvids.dev - Home'}
@@ -214,33 +81,15 @@ export default function Nav({ lang, links, alternateHref }: Props) {
                 return (
                   <span key={`dot-${index}`} className="brand-dot">
                     <span className="brand-dot__core" />
-                    <span className="brand-dot-impact">
-                      <span className="brand-letter-impact__ray brand-letter-impact__ray--one" />
-                      <span className="brand-letter-impact__ray brand-letter-impact__ray--two" />
-                      <span className="brand-letter-impact__ray brand-letter-impact__ray--three" />
-                    </span>
                   </span>
                 );
               }
               return (
                 <span key={`${character}-${index}`} className="brand-letter">
                   {character}
-                  <span className="brand-letter-impact">
-                    <span className="brand-letter-impact__ray brand-letter-impact__ray--one" />
-                    <span className="brand-letter-impact__ray brand-letter-impact__ray--two" />
-                    <span className="brand-letter-impact__ray brand-letter-impact__ray--three" />
-                  </span>
                 </span>
               );
             })}
-            <span className="brand-haki">
-              <span className="brand-haki__ray brand-haki__ray--one"><span className="brand-haki__bolt" /></span>
-              <span className="brand-haki__ray brand-haki__ray--two"><span className="brand-haki__bolt" /></span>
-              <span className="brand-haki__ray brand-haki__ray--three"><span className="brand-haki__bolt" /></span>
-              <span className="brand-haki__ray brand-haki__ray--four"><span className="brand-haki__bolt" /></span>
-              <span className="brand-haki__ray brand-haki__ray--five"><span className="brand-haki__bolt" /></span>
-              <span className="brand-haki__ray brand-haki__ray--six"><span className="brand-haki__bolt" /></span>
-            </span>
             <span className="brand-straw-hat-positioner">
               <span className="brand-straw-hat">
                 <span className="brand-straw-hat__crown" />
