@@ -30,7 +30,9 @@ export function portada(lang: Lang, baseUrl: string, site?: URL): string {
   const head = [
     `<title>${escape(TITLE[lang])}</title>`,
     `<meta name="description" content="${escape(DESCRIPTION[lang])}">`,
-    `<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">`,
+    `<link rel="icon" href="${base}favicon.ico?2" sizes="32x32">`,
+    `<link rel="icon" href="${base}favicon.svg?2" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png?2">`,
     canonical && `<link rel="canonical" href="${canonical}">`,
     `<link rel="alternate" hreflang="es" href="${absolute(paths.es)}">`,
     `<link rel="alternate" hreflang="en" href="${absolute(paths.en)}">`,
