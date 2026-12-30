@@ -143,6 +143,10 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 .more h3{color:#fff;text-wrap:balance}
 .more .co{color:#F0C987;font-weight:600;font-size:16px;margin-top:6px}
 .more .tec{margin-top:14px;font-size:15.5px;color:#9DBAB5}
+/* Orillas: cada sección entra en la anterior con una ola, sin corte recto */
+.about::after,.work::after,#especialidades::after,.flow::after{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26px;background:var(--orilla);pointer-events:none;-webkit-mask:var(--onda) 0 0/720px 100% repeat-x;mask:var(--onda) 0 0/720px 100% repeat-x;--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 26' preserveAspectRatio='none'%3E%3Cpath d='M0 14C60 2 120 2 180 12S300 26 370 16 500 0 560 6s110 20 160 8V26H0z'/%3E%3C/svg%3E")}
+.about{--orilla:var(--arena)}.work{--orilla:var(--agua)}#especialidades{--orilla:var(--carta)}
+.flow::after{--orilla:var(--carta);z-index:2;top:-1px;bottom:auto;transform:scaleY(-1)}
 /* Vitrina: cuatro casos abiertos, con ritmo distinto */
 .vitrina{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,5.6vw,88px) clamp(32px,5vw,80px);margin-top:clamp(28px,4vh,44px);align-items:start}
 .caso h3{font-size:clamp(28px,3.1vw,48px);line-height:1.1;letter-spacing:-.03em}
@@ -156,12 +160,14 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 .caso-banco,.caso-fabrica{display:flex;flex-direction:column;gap:28px}.caso-banco figure,.caso-fabrica figure{order:-1}.caso-fabrica{margin-top:clamp(36px,4.5vw,72px)}
 /* Los otros ocho: compactos, con la figura a un toque */
 .otros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px);margin-top:clamp(64px,6vw,96px);padding-top:20px;align-items:start;background:repeating-linear-gradient(90deg,#E2A03A 0 14px,transparent 14px 26px) top/100% 2px no-repeat}
-.otros>li{padding:24px 0 8px;scroll-margin-top:96px}
+.otros>li{position:relative;padding:28px 0 12px;scroll-margin-top:96px}
+.otros .pieza{display:none;position:absolute;left:0;top:18px;width:var(--pz);aspect-ratio:1}
+.con3d .otros{--pz:clamp(120px,11vw,164px)}.con3d .otros>li{min-height:calc(var(--pz) + 30px);padding-left:calc(var(--pz) + clamp(16px,1.8vw,28px))}.con3d .otros .pieza{display:block}
 .otros h3{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.015em}
 .otros>li>p:not(.co),.otros>li>ul{margin-top:10px;max-width:38em;font-size:17px;line-height:1.5}
 .otros>li>ul li{position:relative;padding-left:20px;font-size:17px}
 .otros>li>ul li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:#E2A03A}
-.otros>li>p.tec{margin-top:10px;font-size:15.5px}
+.otros>li>p.tec{margin-top:5px;font-size:15.5px}.otros .tec b{margin-right:12px;font-weight:600;color:#F0C987}
 .otros>li:target h3{color:#F0C987;text-decoration:underline;text-decoration-color:#E2A03A;text-underline-offset:7px}
 .otros summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;cursor:pointer;list-style:none;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:#E2A03A;text-underline-offset:6px}
 .otros summary::-webkit-details-marker{display:none}
@@ -172,6 +178,7 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 /* Capturas de Odoo: se amplían al tocarlas. La migración muestra código y los demás, lo que se conectó */
 .more .v-cap{display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 30px 50px -28px rgb(0 0 0/.75),0 10px 20px -14px rgb(0 0 0/.55)}.more .v-cap[hidden]{display:none}
 .v-cap img{display:block;width:100%;height:auto;aspect-ratio:1792/1274;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.caso-fabrica .v-cap img{aspect-ratio:1792/1010;object-fit:cover;object-position:top}
 .v-cap:hover img{transform:scale(1.04)}
 .v-sel{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.v-sel button{min-height:44px;padding:6px 0;border:0;background:none;color:#9DBAB5;font:500 16px "Hanken Grotesk",sans-serif;cursor:pointer}.v-sel button:hover{color:#fff}.v-sel button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #E2A03A}
 .hechos li{padding:14px 0;font-size:17px;line-height:1.5}.hechos li+li{border-top:1px solid #FFFFFF1F}.hechos b{display:block;margin-bottom:2px;font-size:19px;line-height:1.3;font-weight:600;color:#fff}
@@ -230,12 +237,12 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 .enlaces a:hover{color:var(--ciruela)}
 .estudios{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:24px clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,6vh,64px)}
 .estudios h2{font-size:clamp(28px,2.4vw,36px)}
-.estudios h3{font-size:20px}
+.estudios h3{font-size:20px}.estudios>div{display:flex;gap:18px;align-items:center}.estudios .islote{width:116px}
 
 /* Especialidades: carta náutica, seis áreas a la vista */
-#especialidades{background:var(--carta) repeating-linear-gradient(0deg,transparent 0 95px,color-mix(in srgb,var(--tinta) 6%,transparent) 95px 96px);overflow:clip}
+#especialidades{background:var(--carta) repeating-linear-gradient(0deg,transparent 0 95px,color-mix(in srgb,var(--tinta) 6%,transparent) 95px 96px)}
 #especialidades::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 95px,color-mix(in srgb,var(--tinta) 6%,transparent) 95px 96px);pointer-events:none}
-.fondos{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:color-mix(in srgb,#2E8C82 18%,transparent);stroke-width:1.4;pointer-events:none}.fondos path{vector-effect:non-scaling-stroke}
+.fondos{position:absolute;right:0;top:0;width:58%;height:150px;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%);fill:none;stroke:color-mix(in srgb,#2E8C82 40%,transparent);stroke-width:1.4;pointer-events:none}.fondos path{vector-effect:non-scaling-stroke}
 #especialidades h2,.areas{position:relative}
 .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(32px,6vw,96px);margin-top:clamp(32px,5vh,56px);padding-bottom:48px}
 .areas article{display:flex;gap:clamp(16px,2vw,28px);align-items:flex-start}
@@ -336,9 +343,13 @@ footer :focus-visible{outline-color:#E2A03A}
 @media(max-width:899px){.flow ol{display:block}.flow li,.flow li:nth-child(odd){display:grid;grid-template-columns:46% 45%;justify-content:space-between;align-content:center;align-items:center;justify-items:start;text-align:left;column-gap:0}
   .isla{grid-row:1/3;height:clamp(190px,40vw,330px)}.flow h3{align-self:end;padding:4px 20px;font-size:clamp(15.5px,4.4vw,22px)}.flow p{align-self:start;margin-top:8px;font-size:16px}
   .flow li:nth-child(even){grid-template-columns:45% 46%}.flow li:nth-child(even) .isla{grid-column:2}.flow li:nth-child(even) :is(h3,p){grid-column:1}}
-@media(max-width:640px){.areas article{flex-direction:column;align-items:stretch;gap:6px}.areas .pieza{width:170px}.facts{gap:12px}.facts div{padding:10px 12px 10px 16px}.facts dd{font-size:15px;text-wrap:wrap}.areas .pieza{align-self:center}.foot h3{width:100%}form .half{grid-column:1/-1}}
+@media(max-width:899px){.fondos{display:none}.con3d .otros{--pz:104px}}
+@media(max-width:640px){.con3d .areas article{display:block}.areas{gap:40px}.areas .pieza{position:absolute;left:-8px;top:0;width:118px}.areas article{position:relative}.con3d .areas :is(h3,.tec){padding-left:124px}.con3d .areas h3{padding-top:26px}.con3d .areas .tec{min-height:52px}
+  .con3d .otros>li{padding-left:0;min-height:0}.con3d .otros .pieza{left:-6px}.con3d .otros :is(h3,.tec){padding-left:112px}.con3d .otros>li>.tec{min-height:52px}.estudios .islote{width:76px}.facts{gap:12px}.facts div{padding:10px 12px 10px 16px}.facts dd{font-size:15px;text-wrap:wrap}.foot h3{width:100%}form .half{grid-column:1/-1}}
 .chica .cod>div{padding:14px 16px}.chica .cod pre{font-size:13px}@media(max-width:899px){#visor{width:96vw}#visor img{width:1000px;max-width:none}#visor button{left:calc(96vw - 100px)}}
 @media(max-width:640px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha dt{padding:14px 0 0}.ficha dd{padding-top:2px}.ficha dd+dt{border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}.ficha dd{border:0}}
+@media(min-width:900px) and (max-width:1199px){.actual .islote{width:104px}.estudios{grid-template-columns:repeat(2,minmax(0,1fr))}.estudios h2{grid-column:1/-1}.estudios .islote{width:88px}}
+@media(min-width:641px){.con3d .otros figure[data-p=migra]{margin-left:calc(-1*(var(--pz) + clamp(16px,1.8vw,28px)))}}
 /* Escritorio: el proceso ronda una pantalla, como los proyectos */
 @media(min-width:900px){
   .solid{padding-block:clamp(84px,10vh,112px)}
@@ -438,14 +449,14 @@ footer :focus-visible{outline-color:#E2A03A}
     <article class="caso caso-ventas"><div class="txt"><h3>Ventas y CRM</h3><p class="co">SaviGroup, Odoo 19</p><ul><li>Formularios de la web que llegan al CRM como leads</li><li>Cotización con diseño corporativo e imágenes</li><li>Encabezados y pies PDF en los reportes</li><li>Contactos que heredan los datos de su empresa</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="ventas"></figure></article>
   </div>
   <ul class="otros">
-    <li><h3>Planta de producción en 3D</h3><p>Una vista dentro de Odoo con el estado de cada área, sus operarios y la ruta del pedido, junto a un tablero de costo real contra planificado.</p><p class="tec">Odoo 18, OWL, Three.js</p><details><summary>Ver detalle</summary><figure data-p="planta"></figure></details></li>
-    <li id="p-migra"><h3>Migración de Odoo 15 a 19</h3><p>Compras con aprobación y conformidad, tesorería, PLE y SIRE adaptados a la nueva versión, conservando el flujo que el equipo ya usaba.</p><p class="tec">Odoo 15 y 19, Python, XML</p><details><summary>Ver detalle</summary><figure data-p="migra"></figure></details></li>
-    <li><h3>Avebiol: detracciones y posventa</h3><p>El pedido de venta calcula la detracción y la muestra en el documento. Al llegar a la etapa definida, el CRM crea el seguimiento posventa.</p><p class="tec">Odoo 17, Python, QWeb</p><details><summary>Ver detalle</summary><figure data-p="ave"></figure></details></li>
-    <li id="p-beaver"><h3>Implementación de Odoo en SC Beaver</h3><p class="co">Fecorp</p><p>Migración de un sistema antiguo a Odoo, con sus procesos de fabricación, facturación electrónica y carga masiva de datos.</p><p class="tec">Odoo, Python, PostgreSQL</p><details><summary>Ver detalle</summary><figure data-p="beaver"></figure></details></li>
-    <li id="p-tiendas"><h3>Integraciones de comercio electrónico</h3><p class="co">Digilab Soluciones</p><p>Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.</p><p class="tec">Odoo, Python, JavaScript, APIs</p><details><summary>Ver detalle</summary><figure data-p="tiendas"></figure></details></li>
-    <li id="p-tap"><h3>TapProfile</h3><p>Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.</p><p class="tec">Odoo, Python, JavaScript, NFC</p><details><summary>Ver detalle</summary><figure data-p="tap"></figure></details></li>
-    <li id="p-pago"><h3>Pasarelas de pago</h3><p>Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.</p><p class="tec">Odoo, Python, JavaScript, APIs</p><details><summary>Ver detalle</summary><figure data-p="pago"></figure></details></li>
-    <li><h3>Facturación y control</h3><ul><li>Factura, boleta y notas con formato propio</li><li>Vencimiento contado desde la fecha de envío</li><li>Reporte exportable de pagos y cobros</li><li>Bloqueo de ajustes manuales de stock</li></ul><p class="tec">Python, OWL, QWeb, XML</p><details><summary>Ver detalle</summary><figure data-p="cobros"></figure></details></li>
+    <li><div class="pieza" data-pieza="p-planta"><canvas aria-hidden="true"></canvas></div><h3>Planta de producción en 3D</h3><p class="tec">Odoo 18, OWL, Three.js</p><p>Una vista dentro de Odoo con el estado de cada área, sus operarios y la ruta del pedido, junto a un tablero de costo real contra planificado.</p><details><summary>Ver detalle</summary><figure data-p="planta"></figure></details></li>
+    <li id="p-migra"><div class="pieza" data-pieza="p-migra"><canvas aria-hidden="true"></canvas></div><h3>Migración de Odoo 15 a 19</h3><p class="tec">Odoo 15 y 19, Python, XML</p><p>Compras con aprobación y conformidad, tesorería, PLE y SIRE adaptados a la nueva versión, conservando el flujo que el equipo ya usaba.</p><details><summary>Ver detalle</summary><figure data-p="migra"></figure></details></li>
+    <li><div class="pieza" data-pieza="p-ave"><canvas aria-hidden="true"></canvas></div><h3>Avebiol: detracciones y posventa</h3><p class="tec">Odoo 17, Python, QWeb</p><p>El pedido de venta calcula la detracción y la muestra en el documento. Al llegar a la etapa definida, el CRM crea el seguimiento posventa.</p><details><summary>Ver detalle</summary><figure data-p="ave"></figure></details></li>
+    <li id="p-beaver"><div class="pieza" data-pieza="p-beaver"><canvas aria-hidden="true"></canvas></div><h3>Implementación de Odoo en SC Beaver</h3><p class="tec"><b>Fecorp</b>Odoo, Python, PostgreSQL</p><p>Migración de un sistema antiguo a Odoo, con sus procesos de fabricación, facturación electrónica y carga masiva de datos.</p><details><summary>Ver detalle</summary><figure data-p="beaver"></figure></details></li>
+    <li id="p-tiendas"><div class="pieza" data-pieza="p-tiendas"><canvas aria-hidden="true"></canvas></div><h3>Integraciones de comercio electrónico</h3><p class="tec"><b>Digilab Soluciones</b>Odoo, Python, JavaScript, APIs</p><p>Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.</p><details><summary>Ver detalle</summary><figure data-p="tiendas"></figure></details></li>
+    <li id="p-tap"><div class="pieza" data-pieza="p-tap"><canvas aria-hidden="true"></canvas></div><h3>TapProfile</h3><p class="tec">Odoo, Python, JavaScript, NFC</p><p>Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.</p><details><summary>Ver detalle</summary><figure data-p="tap"></figure></details></li>
+    <li id="p-pago"><div class="pieza" data-pieza="p-pago"><canvas aria-hidden="true"></canvas></div><h3>Pasarelas de pago</h3><p class="tec">Odoo, Python, JavaScript, APIs</p><p>Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.</p><details><summary>Ver detalle</summary><figure data-p="pago"></figure></details></li>
+    <li><div class="pieza" data-pieza="p-cobros"><canvas aria-hidden="true"></canvas></div><h3>Facturación y control</h3><p class="tec">Python, OWL, QWeb, XML</p><ul><li>Factura, boleta y notas con formato propio</li><li>Vencimiento contado desde la fecha de envío</li><li>Reporte exportable de pagos y cobros</li><li>Bloqueo de ajustes manuales de stock</li></ul><details><summary>Ver detalle</summary><figure data-p="cobros"></figure></details></li>
   </ul>
   <p class="nota">Capturas de Odoo 19 con datos de ejemplo.</p>
   <dialog id="visor" aria-label="Captura ampliada"><button type="button">Cerrar</button><img alt=""></dialog>
@@ -488,13 +499,13 @@ footer :focus-visible{outline-color:#E2A03A}
   </div>
   <div class="estudios">
     <h2>Estudios</h2>
-    <div><h3>Ingeniería de Software</h3><p class="co">Universidad Tecnológica del Perú (UTP)</p><p class="when">2021 – 2026, carrera terminada</p></div>
-    <div><h3>ERP Odoo funcional y técnico</h3><p class="co">Universidad Nacional de Ingeniería (UNI)</p><p class="when">2025, curso con certificado</p></div>
+    <div><span class="islote" aria-hidden="true"></span><div><h3>Ingeniería de Software</h3><p class="co">Universidad Tecnológica del Perú (UTP)</p><p class="when">2021 – 2026, carrera terminada</p></div></div>
+    <div><span class="islote" aria-hidden="true"></span><div><h3>ERP Odoo funcional y técnico</h3><p class="co">Universidad Nacional de Ingeniería (UNI)</p><p class="when">2025, curso con certificado</p></div></div>
   </div>
 </section>
 
 <section id="especialidades" class="solid">
-  <svg class="fondos" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 150C140 90 250 210 420 170S690 30 880 90s240 40 340 10M-20 190C150 130 250 250 430 210S700 70 880 130s240 40 340 10M760 820c-30-130 80-230 210-220s180-70 250-130M820 820c-20-90 60-170 160-165s160-50 240-110M-20 560c90-40 190-10 230 70s150 110 250 190M-20 610c70-30 150-10 185 55s110 100 190 155"/></svg>
+  <svg class="fondos" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 -4C60 70 150 96 260 74S430 20 520 44 640 96 704 60M60 -4C110 46 180 66 270 46S430 -6 530 18 650 62 704 30M130 -4C170 22 210 34 270 20S340 -2 360 -6"/></svg>
   <h2>Especialidades</h2>
   <div class="areas">
     <article><div class="pieza" data-pieza="backend"><canvas aria-hidden="true"></canvas></div><div><h3>Odoo Backend</h3><p class="tec">Python, ORM, XML</p><ul><li>Modelos y campos calculados</li><li>Herencia y extensión de módulos</li><li>Validaciones y acciones programadas</li><li>Reportes QWeb</li><li>Permisos y reglas de acceso</li></ul></div></article>
@@ -858,7 +869,9 @@ const deco=[`${palm(32,58)}<path d="M70 58V14" stroke="#6E4B34" stroke-width="3"
   `${palm(62,60)}<ellipse cx="38" cy="60" rx="10" ry="7" fill="#9C9296"/>`,
   `<path d="M36 61V48" stroke="#80573A" stroke-width="4"/><circle cx="36" cy="40" r="13" fill="#5E9A58"/><circle cx="46" cy="47" r="8" fill="#74AD63"/><circle cx="68" cy="57" r="8" fill="#6BA55F"/>`,
   `<ellipse cx="42" cy="59" rx="14" ry="10" fill="#9C9296"/><ellipse cx="55" cy="62" rx="8" ry="6" fill="#B3AAB0"/>${palm(68,58)}`];
-pins.forEach((e,i)=>e.innerHTML=`<svg viewBox="0 0 110 96"><ellipse cx="55" cy="72" rx="54" ry="19" fill="#4FA89A" opacity=".28"/><ellipse cx="55" cy="70" rx="44" ry="15" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M15 65c0 8 18 14 40 14s40-6 40-14z" fill="#CDB07A"/><ellipse cx="55" cy="65" rx="40" ry="13" fill="#F0DDAE"/><ellipse cx="55" cy="62" rx="30" ry="9" fill="#8FBF72"/>${deco[i]}</svg>`);
+deco.push(`<path d="M36 40l19-13 19 13z" fill="#B585A8"/><path d="M38 41h34v4H38z" fill="#F6E7C3"/><path d="M41 45h5v15h-5zM52.5 45h5v15h-5zM64 45h5v15h-5z" fill="#F6E7C3"/><path d="M35 60h40v4H35z" fill="#D9C79C"/><circle cx="84" cy="57" r="7" fill="#5E9A58"/>`,
+  `<path d="M37 30h37v26H37z" fill="#FFF9E8" stroke="#D9C79C" stroke-width="1.5"/><path d="M43 37h20M43 43h25M43 49h14" stroke="#8A6E86" stroke-width="2.5" stroke-linecap="round"/><path d="M66 54l-3 13 6-3 6 3-3-13z" fill="#C2182B"/><circle cx="69" cy="52" r="7" fill="#E2A03A"/><circle cx="28" cy="58" r="7" fill="#5E9A58"/>`);
+[...pins,...document.querySelectorAll('.estudios .islote')].forEach((e,i)=>e.innerHTML=`<svg viewBox="0 0 110 96"><ellipse cx="55" cy="72" rx="54" ry="19" fill="#4FA89A" opacity=".28"/><ellipse cx="55" cy="70" rx="44" ry="15" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M15 65c0 8 18 14 40 14s40-6 40-14z" fill="#CDB07A"/><ellipse cx="55" cy="65" rx="40" ry="13" fill="#F0DDAE"/><ellipse cx="55" cy="62" rx="30" ry="9" fill="#8FBF72"/>${deco[i]}</svg>`);
 const rutas=[...box.querySelectorAll('.ruta')];
 const trazar=()=>{const B=box.getBoundingClientRect(),P=pins.map(e=>{const r=e.getBoundingClientRect();return[r.left-B.left+r.width/2,r.top-B.top+r.height*.7]}),bend=B.width<700?22:0; // en escritorio, tangentes verticales: sale una S
   let d=`M${P[0]}`;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a[1]+b[1])/2,c=(i%2?1:-1)*bend;d+=`C${a[0]+c} ${m} ${b[0]-c} ${m} ${b[0]} ${b[1]}`}
@@ -1505,6 +1518,29 @@ const build={
     const way=new T.CatmullRomCurve3([[-1,1.25,.2],[-.45,.62,.7],[.45,.62,.7],[1,1.25,.2]].map(a=>new T.Vector3(...a)));put(p,new T.TubeGeometry(way,48,.09,10),dark);
     const pulse=put(p,new T.SphereGeometry(.21,20,14),lamp('#E2A03A'),0,0,0,false);const go=k=>way.getPoint(k,pulse.position);go(.5);
     return{w:7.2,y:1.1,tick:t=>go(t?(t*.35)%1:.5)}},
+  /* Los otros proyectos: objetos sueltos, sin isla, dibujados una sola vez */
+  'p-planta'(p){put(p,box(5.4,.24,3.8,.1),mid);put(p,box(5.1,.04,3.5,.02),deck,0,.13,0,false);
+    for(const[x,z,h,m]of[[-1.6,-.8,1.5,plum],[.2,-.8,1,white],[1.7,-.7,1.9,gold]]){put(p,box(1.2,h,1.2,.08),m,x,.14+h/2,z);put(p,new T.SphereGeometry(.13,16,12),lamp(OK),x,.32+h,z,false)}
+    for(const[x,z,m]of[[-1.3,.75,gold],[.5,.65,plum]]){put(p,cyl(.17,.5,16),m,x,.4,z);put(p,new T.SphereGeometry(.17,16,12),mat('#D9A27C',.7,0),x,.8,z)}
+    for(let i=0;i<8;i++)put(p,box(.28,.04,.1,.02),gold,-2.1+i*.6,.17,1.4,false);p.rotation.y=.55;return{w:6.6,y:.75}},
+  'p-migra'(p){const w=mat('#A8754A',.7,0);for(let i=0;i<6;i++)put(p,cyl(.27,3.9,14),w,-1.5+i*.6,0,0).rotation.x=Math.PI/2;
+    for(const z of[-1.2,1.2])put(p,box(3.7,.12,.24,.04),w,0,.3,z);put(p,cyl(.08,4,12),w,.55,2.2,-.5);
+    const g=flat(300,300,g=>{g.fillStyle='#F6E7C3';g.fillRect(0,0,300,300);g.fillStyle='#C2182B';g.fillRect(0,252,300,26);g.fillStyle='#643F5A';g.font='700 150px "Hanken Grotesk",sans-serif';g.textAlign='center';g.fillText('19',150,190)});g.side=T.DoubleSide;put(p,new T.PlaneGeometry(2.3,2.3,1,1),g,.55,2.75,-.38);put(p,cyl(.06,2.6,10),w,.55,3.92,-.4).rotation.z=Math.PI/2;
+    put(p,box(1,.9,1,.08),plum,-1,.8,.2);put(p,box(.7,.6,.7,.08),gold,-1,1.56,.2);put(p,box(.8,.7,.8,.08),white,.75,.7,.9);p.rotation.y=.35;return{w:6.2,y:1.5}},
+  'p-ave'(p){const d=group(p,-.7,0,-.3);d.rotation.set(-.22,.25,0);put(d,box(2.5,3.3,.12,.05),white,0,1.6,0);
+    put(d,new T.PlaneGeometry(2.3,3.1),flat(276,372,g=>{g.fillStyle='#fff';g.fillRect(0,0,276,372);bar(g,20,22,120,24,'#714B67');for(let i=0;i<5;i++){bar(g,20,86+i*32,130-i%2*30,10,'#C9C1CF');bar(g,200,86+i*32,56,10,'#8A7F92')}bar(g,20,262,236,3,'#D3CBD8',0);bar(g,20,284,236,40,'#F6E3BC',6);bar(g,34,299,90,10,'#8A5A12');bar(g,196,299,46,10,'#8A5A12')}),0,1.6,.075,false);
+    const c=(x,z,n)=>{for(let i=0;i<n;i++)put(p,cyl(.5,.15,30),gold,x+(i%2)*.05,.08+i*.17,z)};c(1.05,.7,5);c(2.05,1.2,2);return{w:5.8,y:1.25}},
+  'p-beaver'(p){const o=mat('#D8CBAE',.65,0),g=group(p,-.9,0,-.3);g.rotation.y=.4;put(g,box(2.3,.5,2,.08),o,0,.25,0);put(g,box(1.9,1.65,1.6,.16),o,0,1.42,0);put(g,box(1.45,1.1,.08,.12),dark,0,1.48,.8,false);for(let i=0;i<4;i++)put(g,box(.9-i%2*.35,.07,.03,.01),lamp(OK),-.12-i%2*.17,1.8-i*.21,.86,false);put(g,box(.7,.07,.04,.02),dark,.5,.3,1.01,false);
+    const h=group(p,1.6,0,.7);h.rotation.y=.4;for(const[x,y,z,m,k]of[[0,0,0,plum,1.1],[0,1.12,0,gold,.8],[-1.05,0,.75,white,.72]])put(h,box(k,k,k,.09),m,x,y+k/2,z);return{w:6.2,y:1.05}},
+  'p-tiendas'(p){const bolsa=(x,z,r,k,m)=>{const g=group(p,x,0,z);g.rotation.y=r;g.scale.setScalar(k);put(g,box(1.5,1.9,.85,.06),m,0,.95,0);for(const s of[-.3,.3]){const a=put(g,new T.TorusGeometry(.36,.05,10,24,Math.PI),dark,0,1.88,s)}return g};
+    bolsa(-1.35,-.5,.35,1.15,plum);bolsa(1.2,-.4,-.2,1,gold);bolsa(.1,1,.12,.82,white);return{w:5.9,y:1}},
+  'p-tap'(p){const g=group(p,-.7,0,-.3);g.rotation.set(-.2,.3,0);put(g,box(1.75,3.4,.2,.2),dark,0,1.7,0);put(g,box(1.55,3.15,.04,.14),white,0,1.7,.1,false);put(g,new T.CircleGeometry(.42,36),plum,0,2.35,.13,false);for(const[y,w,m]of[[1.65,1,mid],[1.4,.7,steel],[.75,1.1,gold]])put(g,box(w,y<1?.3:.11,.03,.04),m,0,y,.13,false);
+    const c=group(p,1.5,1.05,.75);c.rotation.set(-.35,-.35,.18);put(c,box(1.9,1.2,.07,.09),plum);for(let i=1;i<4;i++){const a=put(c,new T.TorusGeometry(i*.15,.03,8,20,Math.PI/2),white,-.1,0,.05,false);a.rotation.z=-Math.PI/4}return{w:5.6,y:1.35}},
+  'p-pago'(p){const g=group(p,0,.1,0);g.rotation.set(.5,.35,0);put(g,box(1.9,.5,3.1,.16),dark,0,.5,0);put(g,box(1.5,.06,.95,.04),lamp('#BFE3DA'),0,.77,-.85,false);for(let i=0;i<9;i++)put(g,box(.38,.14,.3,.05),i===8?lamp(OK):i===6?gold:white,-.52+i%3*.52,.79,.05+Math.floor(i/3)*.45);
+    put(g,box(1.35,.06,1.3,.05),plum,0,.45,1.95);put(g,box(.3,.02,.24,.02),gold,-.35,.49,2.25,false);const r=put(g,box(1.2,.03,1.1,.01),white,0,1.05,-1.75);r.rotation.x=.75;return{w:5.4,y:.5}},
+  'p-cobros'(p){const pg=flat(270,340,g=>{g.fillStyle='#fff';g.fillRect(0,0,270,340);bar(g,20,20,110,22,'#714B67');for(let i=0;i<6;i++){bar(g,20,74+i*30,120-i%2*30,9,'#C9C1CF');bar(g,196,74+i*30,54,9,'#8A7F92')}bar(g,170,280,80,28,'#E2A03A')});
+    for(let i=0;i<4;i++)put(p,box(2.5,.1,3.1,.03),i%2?steel:white,-.4,.06+i*.14,0).rotation.y=.3+(i-1.5)*.09;const t=new T.Mesh(new T.PlaneGeometry(2.35,2.95),pg);t.rotation.set(-Math.PI/2,0,.435);t.position.set(-.4,.54,0);p.add(t);
+    const l=group(p,1.25,.5,.9);l.rotation.y=-.15;put(l,box(1.25,1.05,.55,.12),gold,0,.5,0);put(l,new T.TorusGeometry(.38,.09,12,28,Math.PI),steel,0,1,0);put(l,cyl(.12,.05,18),dark,0,.55,.28,false).rotation.x=Math.PI/2;return{w:5.6,y:.6}},
   env(p){islet(p,2.5,7,'#DCC894',[grow.palm(1.4,-.9,.74,.5),grow.bush(-1.7,1,.7)]);
     const g=group(p,-.1,.44,0);g.rotation.y=.55;const L=[];
     for(let k=0;k<3;k++){put(g,box(2.1,.62,1.7,.09),k===1?plum:white,0,.36+k*.72,0);put(g,box(.9,.07,.04,.02),dark,-.4,.36+k*.72,.87,false);for(let i=0;i<3;i++){const l=lamp(OK);L.push(l);put(g,box(.13,.13,.05,.03),l,.35+i*.24,.36+k*.72,.87,false)}}
@@ -1516,23 +1552,23 @@ const raise=()=>{
   {const m=new T.PMREMGenerator(gl);sc.environment=m.fromScene(new RoomEnvironment(),.03).texture;m.dispose()}
   key=sun.clone();rim=back.clone();amb=sky.clone();key.shadow.mapSize.setScalar(1024);key.position.set(-14,26,14);key.target.position.set(0,0,0);rim.position.set(14,10,-18);
   Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:70});key.shadow.camera.updateProjectionMatrix();sc.add(key,key.target,rim,amb);
-  list=holders.map((el,i)=>{const P=group(sc),o=build[el.dataset.pieza](P);P.visible=false;return{...o,el,P,i,cv:el.firstElementChild,dirty:true,theme:-1}})};
+  list=holders.map((el,i)=>{const P=group(sc),o=build[el.dataset.pieza](P);P.visible=false;return{tick(){},fija:el.dataset.pieza.startsWith('p-'),giro:P.rotation.y,...o,el,P,i,cv:el.firstElementChild,dirty:true,theme:-1}})};
 const draw=(o,t)=>{const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio,2),pw=Math.round(w*d),ph=Math.round(h*d),n=root.dataset.theme==='dark'?1:0;
   if(n!==night)light(night=n);key.color.copy(sun.color);rim.color.copy(back.color);amb.color.copy(sky.color);key.intensity=sun.intensity;rim.intensity=back.intensity;amb.intensity=sky.intensity;sc.environmentIntensity=mix(.75,.42,n);
   if(pw>BW||ph>BH){BW=Math.max(BW,pw);BH=Math.max(BH,ph);gl.setSize(BW,BH,false)}
   if(o.cv.width!==pw||o.cv.height!==ph){o.cv.width=pw;o.cv.height=ph}
   const hw=o.w/2,hh=hw*h/w;Object.assign(cam,{left:-hw,right:hw,top:hh,bottom:-hh});cam.position.set(0,o.y+Math.sin(.6)*60,Math.cos(.6)*60);cam.lookAt(0,o.y,0);cam.updateProjectionMatrix();
-  o.tick(still?0:t+o.i*1.7);o.P.rotation.y=still?0:Math.sin(t*.35+o.i)*.05;o.P.visible=true;gl.setViewport(0,0,pw,ph);gl.setScissor(0,0,pw,ph);gl.setScissorTest(true);gl.render(sc,cam);o.P.visible=false;
+  const q=still||o.fija;o.tick(q?0:t+o.i*1.7);o.P.rotation.y=o.giro+(q?0:Math.sin(t*.35+o.i)*.05);o.P.visible=true;gl.setViewport(0,0,pw,ph);gl.setScissor(0,0,pw,ph);gl.setScissorTest(true);gl.render(sc,cam);o.P.visible=false;
   const g=o.cv.getContext('2d');g.clearRect(0,0,pw,ph);g.drawImage(gl.domElement,0,BH-ph,pw,ph,0,0,pw,ph);o.dirty=false;o.theme=n;o.quiet=still};
 const step=now=>{loop=0;if(!list||!ver.size)return;try{
     if(!document.hidden&&now-was>32){tm+=Math.min(.1,(now-was)/1000);was=now;const n=root.dataset.theme==='dark'?1:0;
-      for(const o of list)if(ver.has(o.el)&&(!still||o.dirty||o.theme!==n||o.quiet!==still))draw(o,tm)}
+      for(const o of list)if(ver.has(o.el)&&(!(still||o.fija)||o.dirty||o.theme!==n||!o.fija&&o.quiet!==still))draw(o,tm)}
     loop=requestAnimationFrame(step)}catch(e){off(e)}};
 const wake=()=>{if(list&&!loop)loop=requestAnimationFrame(step)};
 const see=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?ver.add(e.target):ver.delete(e.target);wake()},{rootMargin:'80px'});
 const size=new ResizeObserver(l=>{if(!list)return;for(const e of l){const o=list.find(o=>o.el===e.target);if(o)o.dirty=true}wake()});
 const near3=new IntersectionObserver(l=>{if(!l.some(e=>e.isIntersecting))return;near3.disconnect();try{raise();for(const o of list)draw(o,0);holders.forEach(e=>{see.observe(e);size.observe(e)})}catch(e){off(e)}},{rootMargin:'900px'});
-for(const id of['sobre-mi','especialidades'])near3.observe(document.getElementById(id))}
+for(const s of['.otros','#sobre-mi','#especialidades'])near3.observe(document.querySelector(s))}
 
 layout();requestAnimationFrame(t=>{last=t;frame(t)});
 </script>
