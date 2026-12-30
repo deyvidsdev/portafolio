@@ -176,7 +176,25 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 .caso-pe,.caso-ventas{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,62fr);justify-content:space-between;align-items:center;gap:28px 4%}
 .caso-ventas{grid-template-columns:minmax(0,62fr) minmax(0,34fr)}.caso-ventas figure{order:-1}
 .caso-banco,.caso-fabrica{display:flex;flex-direction:column;gap:28px}.caso-banco figure,.caso-fabrica figure{order:-1}.caso-fabrica{margin-top:clamp(36px,4.5vw,72px)}
-/* Los otros ocho: compactos, con la figura a un toque */
+.caso-tap{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,54fr);justify-content:space-between;align-items:center;gap:28px 4%;scroll-margin-top:96px}
+.rueda{border-radius:12px;background:#1C3437;box-shadow:inset 0 0 0 1px #FFFFFF1A}.rueda svg{display:block;width:100%;height:auto}
+.rueda text{fill:#D3E2DF;font:500 15px "Hanken Grotesk",sans-serif}.malla{fill:none;stroke:#FFFFFF2B}
+.rueda :is(.nat,.ada){stroke-width:2.5;stroke-linejoin:round;transition:opacity .35s}.nat{fill:#E2A03A;stroke:#F0C987}.ada{fill:#B585A8;stroke:#D7A5CA}.rueda :is(.nat,.ada) path{fill-opacity:.26}
+.ada,[data-ver="1"] .nat{opacity:.45}[data-ver="1"] .ada{opacity:1}
+.more p.pie{margin-top:8px;font-size:15px;color:#9DBAB5}
+/* Integraciones: cuatro muelles unidos a Odoo por la misma ruta dorada */
+.puertos{margin-top:clamp(72px,8vw,128px);scroll-margin-top:96px}
+.cabo{max-width:46em;margin:0 auto;text-align:center}.cabo h3{font-size:clamp(28px,3.1vw,48px);line-height:1.1;letter-spacing:-.03em}.cabo p:not(.co){margin-top:14px;text-wrap:balance}
+.red{position:relative;margin-top:28px;text-align:center}.red b{position:relative;z-index:1;display:inline-block;padding:9px 30px;background:#F6E7C3;color:#5A3751;font-size:20px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%)}
+.red svg{display:block;width:100%;height:clamp(56px,6vw,92px);fill:none;stroke:#E2A03A;stroke-width:2.5;stroke-dasharray:10 9;stroke-linecap:round;overflow:visible}.red path{vector-effect:non-scaling-stroke;animation:llega 1.6s linear infinite}
+@keyframes llega{to{stroke-dashoffset:19}}
+@media(prefers-reduced-motion:reduce){.red path{animation:none}}[data-quieto] .red path{animation:none}
+.puertos ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px)}
+.puertos li{text-align:center;scroll-margin-top:96px}.puertos .pieza{display:none;width:clamp(130px,13vw,196px);aspect-ratio:1;margin:0 auto}.con3d .puertos .pieza{display:block}
+.puertos h4{margin:10px 0 0;font-size:clamp(21px,1.7vw,26px);line-height:1.25;letter-spacing:-.015em;font-weight:600;color:#fff}
+.more .puertos .kind{margin-top:2px;font-size:16px;color:#F0C987}.puertos li p:not(.kind,.tec){margin-top:10px;font-size:17px;line-height:1.5;text-wrap:pretty}.puertos li .tec{margin-top:8px}
+.puertos li:target h4{color:#F0C987;text-decoration:underline;text-decoration-color:#E2A03A;text-underline-offset:7px}
+/* Los demás: compactos, con la figura a un toque */
 .otros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px);margin-top:clamp(64px,6vw,96px);padding-top:20px;align-items:start;background:repeating-linear-gradient(90deg,#E2A03A 0 14px,transparent 14px 26px) top/100% 2px no-repeat}
 .otros>li{position:relative;padding:28px 0 12px;scroll-margin-top:96px}
 .otros .pieza{display:none;position:absolute;left:0;top:18px;width:var(--pz);aspect-ratio:1}
@@ -187,6 +205,7 @@ h3{font-size:22px;line-height:1.3;font-weight:600}
 .otros>li>ul li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:#E2A03A}
 .otros>li>p.tec{margin-top:5px;font-size:15.5px}.otros .tec b{margin-right:12px;font-weight:600;color:#F0C987}
 .otros>li:target h3{color:#F0C987;text-decoration:underline;text-decoration-color:#E2A03A;text-underline-offset:7px}
+.otros>li:last-child:nth-child(odd){grid-column:1/-1}@media(min-width:900px){.otros>li:last-child:nth-child(odd)>ul{columns:2;max-width:56em}}
 .otros summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;cursor:pointer;list-style:none;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:#E2A03A;text-underline-offset:6px}
 .otros summary::-webkit-details-marker{display:none}
 .otros summary::after{content:"";width:7px;height:7px;border:solid #E2A03A;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
@@ -363,7 +382,7 @@ footer :focus-visible{outline-color:#E2A03A}
   .step>div{width:100%;background:var(--fondo);padding:30px var(--gutter) 64px}
   .solid{padding-block:76px}.more{padding-top:104px}
   .about,.vitrina,.otros{grid-template-columns:minmax(0,1fr)}
-  .caso-pe,.caso-ventas{display:flex;flex-direction:column;align-items:stretch}.caso-banco figure,.caso-fabrica figure,.caso-ventas figure{order:0}.caso-fabrica{margin-top:0}.otros figure[data-p=migra]{aspect-ratio:auto}
+  .caso-pe,.caso-ventas,.caso-tap{display:flex;flex-direction:column;align-items:stretch}.caso-banco figure,.caso-fabrica figure,.caso-ventas figure{order:0}.caso-fabrica{margin-top:0}.otros figure[data-p=migra]{aspect-ratio:auto}
   .con3d .mesa .pieza{display:block;width:100%;max-width:480px;margin:0 auto 16px;aspect-ratio:6/5}
   .paradas{display:block}.paradas li,.paradas li:nth-child(odd){flex-direction:row;gap:14px}.islote,.actual .islote{width:64px}.actual .islote{width:76px;margin-left:-6px}.paradas li:not(.actual) .islote{margin-right:6px}.paradas li>div{padding-bottom:40px}
   .estudios{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -379,8 +398,10 @@ footer :focus-visible{outline-color:#E2A03A}
 @media(max-width:899px){.flow ol{display:block}.flow li,.flow li:nth-child(odd){display:grid;grid-template-columns:46% 45%;justify-content:space-between;align-content:center;align-items:center;justify-items:start;text-align:left;column-gap:0}
   .isla{grid-row:1/3;height:clamp(190px,40vw,330px)}.flow h3{align-self:end;padding:4px 20px;font-size:clamp(15.5px,4.4vw,22px)}.flow p{align-self:start;margin-top:8px;font-size:16px}
   .flow li:nth-child(even){grid-template-columns:45% 46%}.flow li:nth-child(even) .isla{grid-column:2}.flow li:nth-child(even) :is(h3,p){grid-column:1}}
+@media(max-width:1099px){.puertos ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}.red{display:none}.puertos ul{margin-top:32px}}
 @media(max-width:899px){.fondos{display:none}.con3d .otros{--pz:104px}}
-@media(max-width:640px){.con3d .areas article{display:block}.areas{gap:40px}.areas .pieza{position:absolute;left:-8px;top:0;width:118px}.areas article{position:relative}.con3d .areas :is(h3,.tec){padding-left:124px}.con3d .areas h3{padding-top:26px}.con3d .areas .tec{min-height:52px}
+@media(max-width:640px){.puertos ul{grid-template-columns:minmax(0,1fr);gap:36px}.cabo,.puertos li{text-align:left}.red{text-align:left}.puertos li{position:relative}.con3d .puertos .pieza{position:absolute;left:-6px;top:0;width:104px}.con3d .puertos :is(h4,.kind){padding-left:112px}.puertos h4{margin-top:0;padding-top:20px}.con3d .puertos .kind{min-height:52px}.rueda text{font-size:19px}
+  .con3d .areas article{display:block}.areas{gap:40px}.areas .pieza{position:absolute;left:-8px;top:0;width:118px}.areas article{position:relative}.con3d .areas :is(h3,.tec){padding-left:124px}.con3d .areas h3{padding-top:26px}.con3d .areas .tec{min-height:52px}
   .con3d .otros>li{padding-left:0;min-height:0}.con3d .otros .pieza{left:-6px}.con3d .otros :is(h3,.tec){padding-left:112px}.con3d .otros>li>.tec{min-height:52px}.estudios .islote{width:76px}.facts{gap:12px}.facts div{padding:10px 12px 10px 16px}.facts dd{font-size:15px;text-wrap:wrap}.foot h3{width:100%}form .half{grid-column:1/-1}}
 .chica .cod>div{padding:14px 16px}.chica .cod pre{font-size:13px}@media(max-width:899px){#visor{width:96vw}#visor img{width:1000px;max-width:none}#visor button{left:calc(96vw - 100px)}}
 @media(max-width:640px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha dt{padding:14px 0 0}.ficha dd{padding-top:2px}.ficha dd+dt{border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}.ficha dd{border:0}}
@@ -483,15 +504,23 @@ footer :focus-visible{outline-color:#E2A03A}
     <article class="caso caso-banco"><div class="txt"><h3>Tesorería y pagos masivos</h3><p>Pagos a proveedores con archivos para BCP, BBVA, Interbank y Scotiabank. También letras, factoring, cheques, caja chica, programación de pagos y flujo de caja proyectado.</p><p class="tec">Odoo 18 y 19, Python, OWL</p></div><figure data-p="banco"></figure></article>
     <article class="caso caso-fabrica"><div class="txt"><h3>Fabricación</h3><ul><li>Aprobación con firma antes de producir</li><li>Operaciones asignadas a distintos talleres</li><li>Compra automática del servicio de cada taller</li><li>Seguimiento de cada producto del pedido</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="fabrica"></figure></article>
     <article class="caso caso-ventas"><div class="txt"><h3>Ventas y CRM</h3><p class="co">SaviGroup, Odoo 19</p><ul><li>Formularios de la web que llegan al CRM como leads</li><li>Cotización con diseño corporativo e imágenes</li><li>Encabezados y pies PDF en los reportes</li><li>Contactos que heredan los datos de su empresa</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="ventas"></figure></article>
+    <article id="p-tap" class="caso caso-tap"><div class="txt"><h3>TAProfile</h3><p class="co">Digilab Soluciones</p><p>Implementé esta plataforma de análisis de personas. Las empresas la usan para seleccionar, promover y desarrollar a sus líderes.</p><ul><li>La persona responde un cuestionario en línea</li><li>El sistema calcula su perfil de comportamiento</li><li>Compara sus tendencias naturales con las que adopta en el trabajo</li><li>Reportes de aptitudes, liderazgo y persuasión</li></ul><p class="tec">Odoo, OWL, Python, NumPy, encuestas</p></div><figure data-p="tap"></figure></article>
+  </div>
+  <div id="p-tiendas" class="puertos">
+    <div class="cabo"><h3>Integraciones con Odoo</h3><p class="co">Digilab Soluciones</p><p>Cuatro desarrollos distintos para que las ventas y los cobros de cada canal lleguen a Odoo.</p></div>
+    <div class="red" aria-hidden="true"><b>Odoo</b><svg viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M400 0C400 60 100 30 100 100M400 0C400 60 300 40 300 100M400 0C400 60 500 40 500 100M400 0C400 60 700 30 700 100"/></svg></div>
+    <ul>
+      <li><div class="pieza" data-pieza="p-ml"><canvas aria-hidden="true"></canvas></div><h4>MercadoLibre</h4><p class="kind">Marketplace</p><p>Publicaciones, pedidos, pagos y envíos se sincronizan con Odoo.</p><p class="tec">Odoo, Python, API</p></li>
+      <li><div class="pieza" data-pieza="p-woo"><canvas aria-hidden="true"></canvas></div><h4>WooCommerce</h4><p class="kind">Tienda en WordPress</p><p>Conecté la tienda con Odoo por su API, para no volver a escribir los mismos datos.</p><p class="tec">Odoo, Python, API</p></li>
+      <li><div class="pieza" data-pieza="p-shop"><canvas aria-hidden="true"></canvas></div><h4>Shopify</h4><p class="kind">Tienda en línea</p><p>Una integración propia, separada de la de WooCommerce, para trabajar la tienda desde Odoo.</p><p class="tec">Odoo, Python, API</p></li>
+      <li id="p-pago"><div class="pieza" data-pieza="p-pago"><canvas aria-hidden="true"></canvas></div><h4>Pasarela de pago</h4><p class="kind">Chile</p><p>Los cobros en línea quedan registrados en Odoo, unidos a la venta y al inventario.</p><p class="tec">Odoo, Python, JavaScript</p></li>
+    </ul>
   </div>
   <ul class="otros">
     <li><div class="pieza" data-pieza="p-planta"><canvas aria-hidden="true"></canvas></div><h3>Planta de producción en 3D</h3><p class="tec">Odoo 18, OWL, Three.js</p><p>Una vista dentro de Odoo con el estado de cada área, sus operarios y la ruta del pedido, junto a un tablero de costo real contra planificado.</p><details><summary>Ver detalle</summary><figure data-p="planta"></figure></details></li>
     <li id="p-migra"><div class="pieza" data-pieza="p-migra"><canvas aria-hidden="true"></canvas></div><h3>Migración de Odoo 15 a 19</h3><p class="tec">Odoo 15 y 19, Python, XML</p><p>Compras con aprobación y conformidad, tesorería, PLE y SIRE adaptados a la nueva versión, conservando el flujo que el equipo ya usaba.</p><details><summary>Ver detalle</summary><figure data-p="migra"></figure></details></li>
     <li><div class="pieza" data-pieza="p-ave"><canvas aria-hidden="true"></canvas></div><h3>Avebiol: detracciones y posventa</h3><p class="tec">Odoo 17, Python, QWeb</p><p>El pedido de venta calcula la detracción y la muestra en el documento. Al llegar a la etapa definida, el CRM crea el seguimiento posventa.</p><details><summary>Ver detalle</summary><figure data-p="ave"></figure></details></li>
     <li id="p-beaver"><div class="pieza" data-pieza="p-beaver"><canvas aria-hidden="true"></canvas></div><h3>Implementación de Odoo en SC Beaver</h3><p class="tec"><b>Fecorp</b>Odoo, Python, PostgreSQL</p><p>Migración de un sistema antiguo a Odoo, con sus procesos de fabricación, facturación electrónica y carga masiva de datos.</p><details><summary>Ver detalle</summary><figure data-p="beaver"></figure></details></li>
-    <li id="p-tiendas"><div class="pieza" data-pieza="p-tiendas"><canvas aria-hidden="true"></canvas></div><h3>Integraciones de comercio electrónico</h3><p class="tec"><b>Digilab Soluciones</b>Odoo, Python, JavaScript, APIs</p><p>Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.</p><details><summary>Ver detalle</summary><figure data-p="tiendas"></figure></details></li>
-    <li id="p-tap"><div class="pieza" data-pieza="p-tap"><canvas aria-hidden="true"></canvas></div><h3>TapProfile</h3><p class="tec">Odoo, Python, JavaScript, NFC</p><p>Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.</p><details><summary>Ver detalle</summary><figure data-p="tap"></figure></details></li>
-    <li id="p-pago"><div class="pieza" data-pieza="p-pago"><canvas aria-hidden="true"></canvas></div><h3>Pasarelas de pago</h3><p class="tec">Odoo, Python, JavaScript, APIs</p><p>Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.</p><details><summary>Ver detalle</summary><figure data-p="pago"></figure></details></li>
     <li><div class="pieza" data-pieza="p-cobros"><canvas aria-hidden="true"></canvas></div><h3>Facturación y control</h3><p class="tec">Python, OWL, QWeb, XML</p><ul><li>Factura, boleta y notas con formato propio</li><li>Vencimiento contado desde la fecha de envío</li><li>Reporte exportable de pagos y cobros</li><li>Bloqueo de ajustes manuales de stock</li></ul><details><summary>Ver detalle</summary><figure data-p="cobros"></figure></details></li>
   </ul>
   <p class="nota">Capturas de Odoo 19 con datos de ejemplo.</p>
@@ -529,7 +558,7 @@ footer :focus-visible{outline-color:#E2A03A}
       <li class="actual"><span class="islote" aria-hidden="true"></span><div><h3>Senior Odoo Developer</h3><p class="co">Altamira Technology, Lima (híbrido)</p><p class="when">Mayo de 2026 – actualidad</p><p>Desarrollo soluciones en Odoo Enterprise para agropecuaria, manufactura y retail, desde el análisis del negocio hasta el soporte. Llevo el desarrollo principal de una solución agropecuaria en Odoo 19.</p><p class="enlaces"><a href="#proyectos">Láctea agropecuaria</a><a href="#p-migra">Migración de Odoo 15 a 19</a></p></div></li>
       <li><span class="islote" aria-hidden="true"></span><div><h3>Mid-Level Odoo Developer</h3><p class="co">Data Business Hub, remoto</p><p class="when">Febrero – abril de 2026</p><p>Desarrollé un módulo inmobiliario en Odoo para centralizar propiedades, clientes y procesos comerciales.</p></div></li>
       <li><span class="islote" aria-hidden="true"></span><div><h3>Junior Odoo Developer</h3><p class="co">Fecorp, Lima (híbrido)</p><p class="when">Marzo – diciembre de 2025</p><p>Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico. En SC Beaver creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.</p><p class="enlaces"><a href="#p-beaver">SC Beaver</a></p></div></li>
-      <li><span class="islote" aria-hidden="true"></span><div><h3>Junior Odoo Developer</h3><p class="co">Digilab Soluciones, remoto</p><p class="when">Marzo de 2023 – febrero de 2025</p><p>Desarrollé módulos personalizados, integraciones y un módulo que facilita levantar instancias de Odoo en servidores.</p><p class="enlaces"><a href="#p-tiendas">Comercio electrónico</a><a href="#p-tap">TapProfile</a><a href="#p-pago">Pasarelas de pago</a></p></div></li>
+      <li><span class="islote" aria-hidden="true"></span><div><h3>Junior Odoo Developer</h3><p class="co">Digilab Soluciones, remoto</p><p class="when">Marzo de 2023 – febrero de 2025</p><p>Desarrollé módulos personalizados, integraciones y un módulo que facilita levantar instancias de Odoo en servidores.</p><p class="enlaces"><a href="#p-tap">TAProfile</a><a href="#p-tiendas">Integraciones con Odoo</a><a href="#p-pago">Pasarela de pago</a></p></div></li>
       <li><span class="islote" aria-hidden="true"></span><div><h3>Junior Java Developer</h3><p class="co">Digilab Soluciones, remoto</p><p class="when">Septiembre de 2022 – febrero de 2023</p><p>Di soporte a un sistema de documentación y le añadí nuevas funciones con Spring Boot.</p></div></li>
     </ol>
   </div>
@@ -609,11 +638,6 @@ const EN={
 "Odoo": "Odoo",
 "Idioma": "Language",
 "Los ocho proyectos": "The eight projects",
-"TapProfile": "TapProfile",
-"Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.": "Implementation of digital profiles that people share by tapping an NFC card or scanning a QR code.",
-"Odoo, Python, JavaScript, NFC": "Odoo, Python, JavaScript, NFC",
-"Pasarelas de pago": "Payment gateways",
-"Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.": "Online payments integrated with Odoo and linked to points of sale and inventory.",
 "Repetir la animación": "Replay the animation",
 "Anterior": "Previous",
 "Siguiente": "Next",
@@ -702,9 +726,6 @@ const EN={
 "Odoo 17, Python, QWeb": "Odoo 17, Python, QWeb",
 "Implementación de Odoo en SC Beaver": "Odoo implementation at SC Beaver",
 "Odoo, Python, PostgreSQL": "Odoo, Python, PostgreSQL",
-"Integraciones de comercio electrónico": "E-commerce integrations",
-"Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.": "Odoo connected with WooCommerce, Shopify, MercadoLibre and suppliers to sync data and automate processes.",
-"Odoo, Python, JavaScript, APIs": "Odoo, Python, JavaScript, APIs",
 "SaviGroup, Odoo 19": "SaviGroup, Odoo 19",
 "Python, OWL, QWeb, XML": "Python, OWL, QWeb, XML",
 "Ventas y CRM": "Sales and CRM",
@@ -859,10 +880,29 @@ const EN={
 "Desarrollo soluciones en Odoo Enterprise para agropecuaria, manufactura y retail, desde el análisis del negocio hasta el soporte. Llevo el desarrollo principal de una solución agropecuaria en Odoo 19.": "I develop Odoo Enterprise solutions for agriculture, manufacturing and retail, from business analysis to support. I lead the main development of an agricultural solution on Odoo 19.",
 "Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico. En SC Beaver creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.": "I designed and implemented modules tailored to each client, and provided training and technical support. At SC Beaver I created an algorithm that adds materials from the client's catalog.",
 "Desarrollé módulos personalizados, integraciones y un módulo que facilita levantar instancias de Odoo en servidores.": "I developed custom modules, integrations and a module that makes it easier to set up Odoo instances on servers.",
-"Comercio electrónico": "E-commerce",
 "SC Beaver": "SC Beaver",
 "Coordino la validación funcional con el equipo responsable.": "I coordinate functional validation with the team in charge.",
-"Los datos históricos se definen y validan como un alcance aparte.": "Historical data is defined and validated as a separate scope."
+"Los datos históricos se definen y validan como un alcance aparte.": "Historical data is defined and validated as a separate scope.",
+"Implementé esta plataforma de análisis de personas. Las empresas la usan para seleccionar, promover y desarrollar a sus líderes.": "I implemented this people analysis platform. Companies use it to hire, promote and develop their leaders.",
+"La persona responde un cuestionario en línea": "Each person answers an online questionnaire",
+"El sistema calcula su perfil de comportamiento": "The system calculates their behavioral profile",
+"Compara sus tendencias naturales con las que adopta en el trabajo": "It compares natural tendencies with the ones adopted at work",
+"Reportes de aptitudes, liderazgo y persuasión": "Reports on aptitudes, leadership and persuasion",
+"Odoo, OWL, Python, NumPy, encuestas": "Odoo, OWL, Python, NumPy, surveys",
+"Integraciones con Odoo": "Odoo integrations",
+"Cuatro desarrollos distintos para que las ventas y los cobros de cada canal lleguen a Odoo.": "Four separate builds that bring sales and payments from each channel into Odoo.",
+"Marketplace": "Online marketplace",
+"Publicaciones, pedidos, pagos y envíos se sincronizan con Odoo.": "Listings, orders, payments and shipments sync with Odoo.",
+"Tienda en WordPress": "WordPress store",
+"Conecté la tienda con Odoo por su API, para no volver a escribir los mismos datos.": "I connected the store to Odoo through its API, so the same data is not typed twice.",
+"Tienda en línea": "Online store",
+"Una integración propia, separada de la de WooCommerce, para trabajar la tienda desde Odoo.": "Its own integration, separate from the WooCommerce one, to run the store from Odoo.",
+"Pasarela de pago": "Payment gateway",
+"Los cobros en línea quedan registrados en Odoo, unidos a la venta y al inventario.": "Online payments are recorded in Odoo, linked to the sale and to inventory.",
+"TAProfile": "TAProfile",
+"Chile": "Chile",
+"Odoo, Python, API": "Odoo, Python, API",
+"Odoo, Python, JavaScript": "Odoo, Python, JavaScript"
 };
 const root=document.documentElement,tr=t=>root.lang==='en'?EN[t]??t:t,save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 {const $=i=>document.getElementById(i),texts=[],attrs=[];
@@ -878,6 +918,10 @@ const iso=(list,view)=>{const all=[],body=list.map(([x,y,z,w,d,h,c])=>[[[x,y,z+h
 {const _=(a,b)=>(EN[a]=b,a);_('Capturas de Odoo 19 con datos de ejemplo.','Odoo 19 screenshots in Spanish, with sample data.');_('Captura ampliada','Enlarged screenshot');_('Cerrar','Close');
 const cap=(...l)=>l.map(([f,a,b],i)=>`<button type="button" class="v-cap" ${i?'hidden':''} aria-label="${_('Ampliar: '+a,'Enlarge: '+b)}"><img src="odoo/${f}.webp?2" width="1792" height="1274" loading="lazy" alt=""></button>`).join('')+(l.length>1?`<div class="v-sel">${l.map(([,a,b],i)=>`<button type="button" aria-pressed="${!i}">${_(a,b)}</button>`).join('')}</div>`:'');
 const hechos=(...l)=>`<ul class="hechos">${l.map(([a,b,c,d])=>`<li><b>${_(a,b)}</b>${_(c,d)}</li>`).join('')}</ul>`;
+/* TAProfile: una rueda propia, con datos inventados, que explica qué compara el perfil */
+const perfil=()=>{const E=[['Proactivo','Proactive'],['Sociable','Outgoing'],['Calmado','Calm'],['Estructurado','Structured'],['Reactivo','Reactive'],['Analítico','Analytical'],['Ágil','Agile'],['Autosuficiente','Self-reliant']],N=[82,58,34,46,30,64,72,88],A=[66,80,56,70,40,52,60,62];
+  const xy=(i,r)=>{const a=(i/8-.25)*2*Math.PI;return[+(260+Math.cos(a)*r).toFixed(1),+(200+Math.sin(a)*r).toFixed(1)]},pol=(v,c)=>`<g class="${c}"><path d="M${v.map((k,i)=>xy(i,k*1.45).join(' ')).join('L')}Z"/>${v.map((k,i)=>{const[x,y]=xy(i,k*1.45);return`<circle cx="${x}" cy="${y}" r="5"/>`}).join('')}</g>`;
+  return`<div class="rueda"><svg viewBox="0 0 520 400" role="img" aria-label="${_('Rueda de ejemplo que compara el perfil natural con el adaptado','Sample wheel comparing the natural profile with the adapted one')}"><g class="malla">${[36,72,109,145].map(r=>`<circle cx="260" cy="200" r="${r}"/>`).join('')}${E.map((_e,i)=>`<path d="M260 200L${xy(i,145).join(' ')}"/>`).join('')}</g>${pol(A,'ada')}${pol(N,'nat')}${E.map(([a,b],i)=>{const[x,y]=xy(i,166);return`<text x="${x}" y="${y+5}" text-anchor="${Math.abs(x-260)<9?'middle':x>260?'start':'end'}">${_(a,b)}</text>`}).join('')}</svg></div><div class="v-sel"><button type="button" aria-pressed="true">${_('Perfil natural','Natural profile')}</button><button type="button" aria-pressed="false">${_('Adaptado al trabajo','Adapted to work')}</button></div><p class="pie">${_('Dibujo propio con datos de ejemplo, no una pantalla del producto.','My own drawing with sample data, not a product screen.')}</p>`};
 const L={
  pe:cap(['factura','Factura peruana','Peruvian invoice']),
  banco:cap(['prog','Programación de pagos','Payment schedule'],['rendir','Entregas a rendir','Cash advances']),
@@ -887,9 +931,7 @@ const L={
  cobros:cap(['facturas','Facturas y boletas','Invoices and receipts'],['mapafac','De la factura al pago','From invoice to payment']),
  planta:hechos(['Un bloque por cada área','One block per area','Cada centro de trabajo aparece en 3D y cambia de color según el estado de sus órdenes.','Each work center appears in 3D and changes color with the status of its orders.'],['Personas en su puesto','People at their stations','Se ve quién está trabajando en cada área. Al tocar a una persona se abre su orden en curso.','You can see who is working in each area. Selecting a person opens their current work order.'],['La ruta del pedido','The order route','Al elegir un pedido se dibuja su recorrido, desde la materia prima hasta el despacho.','Choosing an order draws its path, from raw materials to shipping.'],['Al día sin recargar','Live, without reloading','La vista se actualiza cuando alguien inicia, pausa o termina un trabajo. También tiene pantalla completa para un televisor en planta.','The view updates when someone starts, pauses or finishes a job. It also has a full-screen mode for a TV on the shop floor.']),
  ave:hechos(['Detracción desde la cotización','Withholding from the quotation','El cálculo se hace en la venta, sin esperar a la factura.','It is calculated on the sale, without waiting for the invoice.'],['El cliente la ve en el documento','The customer sees it on the document','El monto de la detracción sale en los totales de la cotización impresa.','The withholding amount appears in the totals of the printed quotation.'],['La posventa se crea sola','After-sales is created automatically','Cuando una oportunidad llega a la etapa elegida, el CRM abre otra de posventa con el mismo cliente y vendedor, y le programa una actividad.','When an opportunity reaches the chosen stage, the CRM opens an after-sales one with the same customer and salesperson, and schedules an activity.'],['Cada empresa lo configura','Each company sets it up','La etapa que lo activa, el tipo de actividad y los días de plazo se eligen en los ajustes.','The trigger stage, the activity type and the number of days are chosen in the settings.']),
- tiendas:hechos(['WooCommerce, Shopify y MercadoLibre','WooCommerce, Shopify and MercadoLibre','Conecté cada canal de venta con Odoo a través de sus APIs.','I connected each sales channel to Odoo through its API.'],['Proveedores','Suppliers','Integré también la información de proveedores, para trabajarla desde el mismo sistema.','I also integrated supplier information, so it is handled from the same system.'],['Menos trabajo manual','Less manual work','Los datos se sincronizan y los procesos se automatizan, sin volver a escribir lo mismo en cada plataforma.','Data is synchronized and processes are automated, without typing the same thing into each platform.']),
- tap:hechos(['Una tarjeta que abre tu perfil','A card that opens your profile','Al acercar la tarjeta NFC a un celular, se abre el perfil digital de la persona.','Holding the NFC card near a phone opens the person\'s digital profile.'],['También con código QR','Also with a QR code','Si el celular no lee NFC, basta con escanear el código.','If the phone does not read NFC, scanning the code is enough.'],['Mi parte','My part','Trabajé en la implementación de TapProfile dentro de Digilab Soluciones.','I worked on the TapProfile implementation at Digilab Soluciones.']),
- pago:hechos(['Cobro en línea','Online payment','Integré una pasarela para que los pagos se registren en Odoo.','I integrated a gateway so that payments are recorded in Odoo.'],['Unida al punto de venta','Linked to the point of sale','El cobro forma parte de la misma venta, sin llevarlo en un sistema aparte.','The payment is part of the same sale, without keeping it in a separate system.'],['Conectada con el inventario','Connected to inventory','La venta y el stock se trabajan juntos en Odoo.','Sales and stock are handled together in Odoo.']),
+ tap:perfil(),
  migra:`<div class="od"><div class="cod"><div><b>Odoo 15</b><pre>&lt;<i></i>tree decoration-muted="state == 'cancel'"&gt;
 <span class="q">  &lt;field name="date_approve"
          attrs="{'invisible': [('state', '=', 'draft')],
@@ -905,7 +947,7 @@ const visor=$('visor');visor.querySelector('button').onclick=()=>visor.close();v
 fig.forEach(f=>{f.innerHTML=L[f.dataset.p].replace('<div class="od"','<div class="od" aria-hidden="true"');if(f.dataset.p==='migra')ro.observe(f);
   const c=[...f.querySelectorAll('.v-cap')],t=[...f.querySelectorAll('.v-sel button')];
   c.forEach(b=>b.onclick=()=>{const g=visor.querySelector('img');g.src=b.firstChild.src;g.alt=b.getAttribute('aria-label').replace(/^[^:]+: /,'');visor.showModal();visor.scrollTo(0,0)});
-  const p=[...f.querySelectorAll('.hechos,.v-cap')];t.forEach((b,i)=>b.onclick=()=>{p.forEach((x,k)=>x.hidden=k!==i);t.forEach((x,k)=>x.setAttribute('aria-pressed',k===i))})});
+  const p=[...f.querySelectorAll('.hechos,.v-cap')];t.forEach((b,i)=>b.onclick=()=>{f.dataset.ver=i;p.forEach((x,k)=>x.hidden=k!==i);t.forEach((x,k)=>x.setAttribute('aria-pressed',k===i))})});
 }
 
 /* Bitácora: un islote por puesto (el actual, mayor y con bandera) y la ruta que los une, medida sobre ellos */
@@ -1597,10 +1639,14 @@ const build={
     const c=(x,z,n)=>{for(let i=0;i<n;i++)put(p,cyl(.5,.15,30),gold,x+(i%2)*.05,.08+i*.17,z)};c(1.05,.7,5);c(2.05,1.2,2);return{w:5.8,y:1.25}},
   'p-beaver'(p){const o=mat('#D8CBAE',.65,0),g=group(p,-.9,0,-.3);g.rotation.y=.4;put(g,box(2.3,.5,2,.08),o,0,.25,0);put(g,box(1.9,1.65,1.6,.16),o,0,1.42,0);put(g,box(1.45,1.1,.08,.12),dark,0,1.48,.8,false);for(let i=0;i<4;i++)put(g,box(.9-i%2*.35,.07,.03,.01),lamp(OK),-.12-i%2*.17,1.8-i*.21,.86,false);put(g,box(.7,.07,.04,.02),dark,.5,.3,1.01,false);
     const h=group(p,1.6,0,.7);h.rotation.y=.4;for(const[x,y,z,m,k]of[[0,0,0,plum,1.1],[0,1.12,0,gold,.8],[-1.05,0,.75,white,.72]])put(h,box(k,k,k,.09),m,x,y+k/2,z);return{w:6.2,y:1.05}},
-  'p-tiendas'(p){const bolsa=(x,z,r,k,m)=>{const g=group(p,x,0,z);g.rotation.y=r;g.scale.setScalar(k);put(g,box(1.5,1.9,.85,.06),m,0,.95,0);for(const s of[-.3,.3]){const a=put(g,new T.TorusGeometry(.36,.05,10,24,Math.PI),dark,0,1.88,s)}return g};
-    bolsa(-1.35,-.5,.35,1.15,plum);bolsa(1.2,-.4,-.2,1,gold);bolsa(.1,1,.12,.82,white);return{w:5.9,y:1}},
-  'p-tap'(p){const g=group(p,-.7,0,-.3);g.rotation.set(-.2,.3,0);put(g,box(1.75,3.4,.2,.2),dark,0,1.7,0);put(g,box(1.55,3.15,.04,.14),white,0,1.7,.1,false);put(g,new T.CircleGeometry(.42,36),plum,0,2.35,.13,false);for(const[y,w,m]of[[1.65,1,mid],[1.4,.7,steel],[.75,1.1,gold]])put(g,box(w,y<1?.3:.11,.03,.04),m,0,y,.13,false);
-    const c=group(p,1.5,1.05,.75);c.rotation.set(-.35,-.35,.18);put(c,box(1.9,1.2,.07,.09),plum);for(let i=1;i<4;i++){const a=put(c,new T.TorusGeometry(i*.15,.03,8,20,Math.PI/2),white,-.1,0,.05,false);a.rotation.z=-Math.PI/4}return{w:5.6,y:1.35}},
+  'p-ml'(p){const c=mat('#C99455',.75,0),c2=mat('#B07C40',.75,0),g=group(p,0,0,0);g.rotation.y=.6;put(g,box(2.6,1.7,2.1,.05),c,0,.85,0);put(g,box(2.62,.03,.42,.01),mat('#F2D24B',.5,0),0,1.71,0,false);put(g,box(.03,.5,.42,.01),mat('#F2D24B',.5,0),1.31,1.46,0,false);
+    put(g,new T.PlaneGeometry(1,.7),flat(200,140,g=>{g.fillStyle='#fff';g.fillRect(0,0,200,140);bar(g,14,14,90,12,'#3B2F45');bar(g,14,36,120,8,'#B3AAB7');for(let i=0;i<14;i++)bar(g,14+i*12,66,i%3?4:8,56,'#29222E',0)}),-.45,.75,1.06,false);
+    const h=group(p,1.75,0,1.35);h.rotation.y=.2;put(h,box(1.1,.95,1.1,.05),c2,0,.48,0);put(h,box(1.12,.03,.24,.01),mat('#F2D24B',.5,0),0,.96,0,false);return{w:5.9,y:.9}},
+  'p-woo'(p){const g=group(p,0,0,0);g.rotation.y=.38;put(g,box(3.5,.18,2.5,.06),mid,0,.09,0);put(g,box(3,2.1,1.9,.06),white,0,1.2,-.15);put(g,box(.85,1.45,.08,.03),plum,-.8,.92,.82);put(g,box(1.35,1,.06,.03),lamp('#BFE3DA'),.55,1.12,.82,false);put(g,box(1.5,.1,.3,.03),dark,.55,.56,.9);
+    for(let i=0;i<6;i++){const a=put(g,box(.55,.1,1,.03),i%2?white:plum,-1.375+i*.55,2.12,1.2);a.rotation.x=.5;put(g,cyl(.275,.1,20),i%2?white:plum,-1.375+i*.55,1.87,1.64).rotation.x=Math.PI/2+.0}
+    put(g,box(3.2,.16,2.1,.05),dark,0,2.32,-.15);put(g,box(1.7,.5,.14,.06),gold,0,2.66,.6);return{w:5.6,y:1.3}},
+  'p-shop'(p){const v=mat('#6BA55F',.5,0),bolsa=(x,z,r,k,m)=>{const g=group(p,x,0,z);g.rotation.y=r;g.scale.setScalar(k);put(g,box(1.8,2.2,1,.06),m,0,1.1,0);for(const q of[-.34,.34])put(g,new T.TorusGeometry(.42,.055,10,24,Math.PI),dark,0,2.18,q);return g};
+    const b=bolsa(-.55,-.2,.4,1.2,v);put(b,new T.CircleGeometry(.4,32),white,0,1.05,.505,false);bolsa(1.55,.9,-.1,.72,white);return{w:5.6,y:1.35}},
   'p-pago'(p){const g=group(p,0,.1,0);g.rotation.set(.5,.35,0);put(g,box(1.9,.5,3.1,.16),dark,0,.5,0);put(g,box(1.5,.06,.95,.04),lamp('#BFE3DA'),0,.77,-.85,false);for(let i=0;i<9;i++)put(g,box(.38,.14,.3,.05),i===8?lamp(OK):i===6?gold:white,-.52+i%3*.52,.79,.05+Math.floor(i/3)*.45);
     put(g,box(1.35,.06,1.3,.05),plum,0,.45,1.95);put(g,box(.3,.02,.24,.02),gold,-.35,.49,2.25,false);const r=put(g,box(1.2,.03,1.1,.01),white,0,1.05,-1.75);r.rotation.x=.75;return{w:5.4,y:.5}},
   'p-cobros'(p){const pg=flat(270,340,g=>{g.fillStyle='#fff';g.fillRect(0,0,270,340);bar(g,20,20,110,22,'#714B67');for(let i=0;i<6;i++){bar(g,20,74+i*30,120-i%2*30,9,'#C9C1CF');bar(g,196,74+i*30,54,9,'#8A7F92')}bar(g,170,280,80,28,'#E2A03A')});
@@ -1633,7 +1679,7 @@ const wake=()=>{if(list&&!loop)loop=requestAnimationFrame(step)};
 const see=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?ver.add(e.target):ver.delete(e.target);wake()},{rootMargin:'80px'});
 const size=new ResizeObserver(l=>{if(!list)return;for(const e of l){const o=list.find(o=>o.el===e.target);if(o)o.dirty=true}wake()});
 const near3=new IntersectionObserver(l=>{if(!l.some(e=>e.isIntersecting))return;near3.disconnect();try{raise();for(const o of list)draw(o,0);holders.forEach(e=>{see.observe(e);size.observe(e)})}catch(e){off(e)}},{rootMargin:'900px'});
-for(const s of['.otros','#sobre-mi','#especialidades','#contacto'])near3.observe(document.querySelector(s))}
+for(const s of['.puertos','.otros','#sobre-mi','#especialidades','#contacto'])near3.observe(document.querySelector(s))}
 
 layout();
 Promise.race([Promise.allSettled([renderer.compileAsync(scene,camera),letra]),new Promise(r=>setTimeout(r,4000))]).then(()=>requestAnimationFrame(t=>{last=t;frame(t);abrir()}));
