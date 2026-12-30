@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEBEE">
+<script>
+/* Tema e idioma antes de pintar: lo elegido, o el tema del sistema */
+{const d=document.documentElement,q=new URLSearchParams(location.search),g=k=>{try{return localStorage.getItem(k)}catch{}};
+if(q.has('quieto'))d.dataset.quieto='';
+d.dataset.theme=q.get('tema')||g('tema')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+d.lang=(q.get('lang')||g('idioma'))==='en'?'en':'es'}
+</script>
+<title>Deyvids Alvino, desarrollador Odoo (prototipo 5)</title>
+<!-- PROTOTIPO 4: aislado del sitio Astro. No se compila ni se despliega. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap">
+<style>
+@property --m{syntax:"<number>";inherits:true;initial-value:0}
+:root{color-scheme:light;--tinta:#09090B;--soft:#52525B;--ciruela:#714B67;--fondo:#EBECF1;--line:#D8D9E0;--bar:rgb(250 250 252/.93);--panel:#fff;--ficha:#fff;--hoja:#fff;--hoja2:#F4F4F7;--banda:#17181D;--pie:#101115;--sobre:#fff;--campo:#82838F;--borde:#C9CAD3;--sombra:0 0 0 1px #D8D9E0,0 14px 34px -20px rgb(9 9 11/.45);--filo:#FFFBF0;--canto:#D9A441;--c0:#fff;--c1:#ECEDF1;--c2:#DCDDE4;--gutter:clamp(20px,5vw,84px)}
+:root[data-theme=dark]{color-scheme:dark;--tinta:#FAFAFA;--soft:#B3B5BF;--ciruela:#D7A5CA;--fondo:#141519;--line:#373A45;--bar:rgb(23 24 29/.93);--panel:#282A33;--ficha:#282A33;--hoja:#1D1F25;--hoja2:#141519;--banda:#101115;--pie:#0C0D10;--sobre:#111113;--campo:#737685;--borde:#3F424E;--sombra:0 0 0 1px #373A45,0 14px 34px -20px rgb(0 0 0/.8);--filo:#0E1A1A;--canto:#B9822F;--c0:#3A3D49;--c1:#25272F;--c2:#17181D}
+/* El tema nuevo se abre en círculo desde el botón, como en Chaski */
+[data-theme-change]::view-transition-old(root),[data-theme-change]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-theme-change] *,[data-theme-change] ::before,[data-theme-change] ::after{transition:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 18px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ciruela);outline-offset:4px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-90px;z-index:9;background:var(--tinta);color:var(--sobre);padding:12px 18px}
+.skip:focus{top:10px}
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;background:radial-gradient(90% 70% at 60% 42%,var(--c0),var(--c1) 60%,var(--c2))}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0/calc(1 - var(--m))) 40%,#000 56%);mask-image:linear-gradient(90deg,rgb(0 0 0/calc(1 - var(--m))) 40%,#000 56%)}
+#tags span{position:absolute;left:0;top:0;padding:3px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--borde);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;will-change:transform}
+main{position:relative;z-index:1}
+
+/* Menú de Chaski: una cápsula que flota, con las secciones al centro */
+.top{position:fixed;z-index:5;top:12px;left:50%;width:min(1200px,100% - 48px);transform:translateX(-50%);height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 10px 0 20px;border-radius:99px;background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--sombra)}
+.top a{text-decoration:none}
+.me{display:flex;align-items:center;gap:.5em;justify-self:start;min-height:44px;font:800 23px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.me svg{flex:none;width:1.95em;height:1.37em;overflow:visible;transform:rotate(-8deg);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.me:hover svg{transform:translateY(-3px) rotate(-14deg)}
+@media(max-width:1000px){.me{font-size:21px}.top #nav a{padding-inline:9px}.top #nav{gap:0}}@media(max-width:359px){.me{font-size:18px}}
+#nav{display:flex;gap:4px;font-size:16px;font-weight:500}
+#nav a{padding:8px 16px;border-radius:99px;transition:background .16s}
+#nav a:hover{background:color-mix(in srgb,var(--tinta) 7%,transparent)}
+#nav a[aria-current]{background:color-mix(in srgb,var(--tinta) 11%,transparent)}
+.side{display:flex;align-items:center;justify-self:end;gap:2px}
+.side .btn{min-height:40px;margin-left:10px;border-radius:99px;padding:0 20px;font-size:16px}
+.tool{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--tinta);cursor:pointer;transition:background .16s}
+.tool:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}
+.tool svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top :focus-visible{outline-offset:1px;border-radius:99px}
+/* Idioma: dos opciones y una ficha que se desliza a la elegida */
+.langs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-right:6px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--tinta) 8%,transparent)}
+.langs::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:99px;background:var(--panel);box-shadow:0 1px 3px rgb(9 9 11/.2);transition:translate .32s cubic-bezier(.3,.9,.3,1)}
+[lang=en] .langs::before{translate:100% 0}
+[data-theme=dark] .langs::before{background:color-mix(in srgb,var(--tinta) 20%,var(--panel));box-shadow:none}
+.langs button{position:relative;min-width:40px;height:34px;padding:0 9px;border:0;border-radius:99px;background:none;color:var(--soft);font:500 14px/1 "Hanken Grotesk",sans-serif;cursor:pointer;transition:color .2s}
+.langs button:hover,.langs [aria-pressed=true]{color:var(--tinta)}
+.langs.full{margin:0;width:max-content}.langs.full button{height:44px;padding:0 16px;font-size:16px}
+[data-theme=dark] .moon,:root:not([data-theme=dark]) .sun{display:none}
+#burger{display:none;margin-left:6px;background:color-mix(in srgb,var(--tinta) 8%,transparent)}
+.top.show .bars,.top:not(.show) .cross{display:none}
+.drop{display:none;position:absolute;right:0;top:70px;width:min(100%,380px);padding:10px 24px 14px;border-radius:26px;background:var(--panel);box-shadow:var(--sombra)}
+.drop nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-inline:-12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.drop nav a{padding:11px 12px;border-radius:10px;font-weight:500}
+.drop nav a[aria-current]{background:color-mix(in srgb,var(--tinta) 9%,transparent)}
+.drop-end{padding-top:12px}
+@media(prefers-reduced-motion:no-preference){.top.show .drop{animation:drop .28s cubic-bezier(.2,.7,.2,1)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+
+.pager{position:fixed;z-index:2;right:var(--gutter);bottom:24px;width:min(47vw,600px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px;border-radius:16px;background:var(--panel);box-shadow:var(--sombra);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .25s,visibility .2s}
+.pager.on{opacity:1;visibility:visible;transform:none}
+.pager p{display:flex;justify-content:space-between;gap:16px;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
+.pager small{font-size:15px;font-weight:400;color:var(--soft)}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:2px}
+.dots button{height:24px;padding:9px 0;border:0;background:none;cursor:pointer}
+.dots button::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);transition:background .2s}
+.dots button:hover::before{background:var(--soft)}
+.dots button.past::before{background:#E2A03A}
+.dir{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;transition:background .2s}
+.dir:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.dir[aria-disabled=true]{opacity:.4;cursor:default;background:none}
+.dir svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.more{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 24px;align-items:center}
+
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid var(--tinta);border-radius:8px;background:none;color:var(--tinta);font:600 16px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.main,.btn:hover{background:var(--tinta);color:var(--sobre)}
+.btn.main:hover{background:var(--ciruela);border-color:var(--ciruela)}
+#inicio{--R:min(37svh,31vw);position:relative;min-height:max(100svh,calc(var(--R)*2 + 190px));padding-top:calc(48svh - var(--R));text-align:center;overflow:clip}
+.emblem{position:relative;width:calc(var(--R)*2);height:calc(var(--R)*2);margin:0 auto;padding-top:calc(var(--R)*.54)}
+
+.intro .btn:not(.main){background:var(--bar)}
+.intro .lead{color:var(--tinta);font-weight:500}
+.intro{position:relative;z-index:3;width:calc(var(--R)*2.1);margin:calc(var(--R)*-.74) auto 0}
+h1{font-size:clamp(46px,6.2vw,104px);line-height:1;letter-spacing:-.04em;font-weight:600}
+/* Un botón por estación: sigue a su dibujo y lleva al proyecto */
+.orbit button{position:absolute;left:0;top:0;z-index:4;width:calc(var(--R)*.42);height:calc(var(--R)*.42);padding:0;border:0;border-radius:14px;background:none;color:var(--tinta);cursor:pointer}
+.orbit span{opacity:0;position:absolute;left:50%;top:92%;transform:translateX(-50%);padding:4px 20px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%,8px 50%);background:#F6E7C3;color:#3B2415;font:700 14px/1.5 "Hanken Grotesk",sans-serif;white-space:nowrap;transition:background .2s}
+.orbit button:is(:hover,:focus-visible) span{opacity:1!important;background:#E2A03A}
+/* Nombre de la portada: el texto real queda debajo y el de goma se dibuja en #goma */
+.name{position:relative;z-index:3;--n:2.15;width:calc(var(--R)*var(--n));aspect-ratio:6.2/1.9;margin:0 0 0 calc(var(--R)*(1 - var(--n)/2));font-size:calc(var(--R)*var(--n)/6.2);color:var(--tinta)}
+.name h1{display:grid;align-content:center;height:100%;font:800 .95em/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.03em;text-align:center;white-space:nowrap;color:inherit}
+/* si el 3D no carga, el nombre aparece igual */
+.name h1{animation:respaldo 0s 2.5s both}.listo h1{animation:none;opacity:0}
+@keyframes respaldo{from{opacity:0}to{opacity:1}}
+#goma{position:absolute;left:50%;top:50%;pointer-events:none}
+#haki{position:absolute;z-index:2;left:50%;top:0;pointer-events:none}
+#hat{position:absolute;z-index:3;inset:0;padding:0;border:0;background:none;cursor:pointer}
+#hat:disabled{cursor:default}
+#hat:focus-visible{outline:none}#hat:focus-visible+*,.name:has(#hat:focus-visible){outline:2px solid var(--ciruela);outline-offset:8px;border-radius:10px}
+.lead{font-size:clamp(17px,calc(var(--R)*.061),23px);line-height:1.4;margin:0 auto;text-wrap:balance;color:var(--soft)}
+
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+
+.step{min-height:94vh;display:flex;align-items:center;padding:0 var(--gutter)}
+.step>div{width:min(38%,560px)}
+.step h2{font-size:clamp(32px,3.3vw,58px);letter-spacing:-.035em}
+h2{font-size:clamp(32px,3.2vw,54px);line-height:1.07;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.kind{margin-top:12px;color:var(--ciruela);font-weight:600}
+.step .que{margin-top:20px;font-size:clamp(18px,1.4vw,22px);line-height:1.5}
+/* Ficha: qué hice yo y con qué */
+.ficha{display:grid;grid-template-columns:auto minmax(0,1fr);margin:28px 0 0;font-size:17px;line-height:1.5}
+.ficha dt,.ficha dd{margin:0;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}
+.ficha dt{padding-right:28px;color:var(--soft)}
+.ficha dd{font-weight:500}
+
+.solid{background:var(--hoja);padding:clamp(96px,12vh,130px) var(--gutter)}
+.solid h2,.solid .say{text-wrap:balance}
+h3{font-size:22px;line-height:1.3;font-weight:600}
+
+.more{background:var(--banda);color:#fff}
+/* Más proyectos: un índice. Cada nombre abre su explicación y la pantalla que le corresponde */
+.more h2{font-size:clamp(38px,4.4vw,72px)}
+.iso{display:block;width:104px;height:84px;margin-bottom:16px}
+.idx{position:relative;grid-column:1/-1;min-height:clamp(440px,48vw,720px)}
+.idx>li{width:36%;border-top:1px solid #FFFFFF26}.idx>li:last-child{border-bottom:1px solid #FFFFFF26}
+.idx h3{font-size:inherit;letter-spacing:0}
+.idx button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:#B9B7C0;font:500 clamp(18px,1.4vw,21px)/1.3 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer;transition:color .15s}
+.idx button:hover,.idx button[aria-expanded=true]{color:#fff}.idx button[aria-expanded=true]{font-weight:600}
+.idx small{flex:none;font-size:15px;font-weight:400;letter-spacing:0;color:#A5A2AE}
+.det{display:none}.on>.det{display:block}
+.det p,.det li{font-size:17px;line-height:1.5;color:#DAD6DE}.det .txt{padding:2px 0 20px}.det li+li{margin-top:5px}
+.det .tec{margin-top:10px;font-size:15.5px;color:#A5A2AE}
+.det figure{position:absolute;top:0;right:0;width:60%;margin:0}.det figure[data-p=migra]{aspect-ratio:760/540;overflow:hidden;border-radius:8px}
+.nota{grid-column:1/-1;font-size:15.5px;color:#A5A2AE}
+/* Capturas de Odoo: se amplían al tocarlas. La migración muestra código y los demás, lo que se conectó */
+.det .v-cap{display:block;width:100%;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}.det .v-cap[hidden]{display:none}.v-cap img{display:block;width:100%;height:auto;aspect-ratio:1792/1274}
+.v-sel{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}.det .v-sel button{width:auto;min-height:44px;padding:6px 0;font-size:16px;font-weight:500;color:#B9B7C0}.det .v-sel button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #E2A03A}
+.det .hechos{border-top:1px solid #FFFFFF26}.det .hechos li{margin:0;padding:18px 0;border-bottom:1px solid #FFFFFF26;font-size:18px;line-height:1.5;color:#DAD6DE}.hechos b{display:block;margin-bottom:3px;font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:600;color:#fff}
+#visor{width:min(96vw,calc(92svh*1792/1274));max-width:none;max-height:94svh;padding:0;border:0;border-radius:8px;overflow:auto;background:#fff}#visor::backdrop{background:#000000D9}#visor img{display:block;width:100%;height:auto}
+#visor button{position:sticky;z-index:1;top:10px;left:calc(100% - 100px);display:block;width:90px;height:44px;margin-bottom:-44px;border:0;border-radius:22px;background:#17181D;color:#fff;font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer}
+.od{width:var(--w,760px);height:540px;zoom:var(--z,1);display:flex;flex-direction:column;color:#374151;font:400 14px/1.4 "Hanken Grotesk",sans-serif;text-align:left}.od *{letter-spacing:0}
+.cod{flex:1;display:grid;grid-template-rows:1fr 1fr;background:#1B1C22}.cod>div{padding:16px 22px;color:#D7D8DE}.cod>div+div{border-top:1px solid #3A3C46}.cod b{color:#fff}.cod pre{margin:10px 0 0;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}.cod .q{display:block;margin:0 -22px;padding:0 22px;background:#5B262B66}.cod .m{display:block;margin:0 -22px;padding:0 22px;background:#1F513866}
+h4{margin:0;font-size:clamp(20px,1.5vw,24px);line-height:1.25;letter-spacing:-.015em;font-weight:600}
+
+
+
+.about{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px clamp(40px,8vw,140px)}
+.say{font-size:clamp(28px,3.1vw,52px);line-height:1.16;letter-spacing:-.025em;font-weight:500;margin-top:26px}
+.about h2{font-size:22px;letter-spacing:0;color:var(--ciruela)}
+.bio{align-self:end;max-width:36em}
+.bio p+p{margin-top:16px}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;border-top:1px solid var(--line)}
+.facts div{padding:22px 24px 0 0}
+.facts dt{font-size:16px;color:var(--soft)}
+.facts dd{margin:4px 0 0;font-size:20px;line-height:1.35;font-weight:600}
+
+.work{background:var(--hoja2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px clamp(40px,8vw,140px)}
+.work>div{position:sticky;top:130px;align-self:start}.work>:nth-child(n+3){margin-top:48px}
+.work>div p{margin-top:16px;color:var(--soft);max-width:26em}
+.line{position:relative;padding-left:46px}
+.line::before,.line::after{content:"";position:absolute;left:9px;top:12px;bottom:0;width:2px;background:var(--line)}
+.line::after{background:var(--ciruela);transform-origin:top}
+.line li{position:relative;padding-bottom:64px}
+.line li:last-child{padding-bottom:0}
+.line li::before{content:"";position:absolute;z-index:1;left:-46px;top:5px;width:20px;height:20px;border-radius:6px;background:var(--ciruela)}
+.line .when{color:var(--ciruela);font-weight:600;font-size:16px}
+.line h3{font-size:clamp(23px,1.9vw,30px);margin-top:4px;letter-spacing:-.01em}
+.line p{margin-top:10px;max-width:38em}
+.line .co,.study .co{margin-top:2px;font-weight:500}
+.line .when,.study .when{color:var(--ciruela);font-weight:600;font-size:16px}
+.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;padding-left:46px}
+.study h3{font-size:clamp(21px,1.6vw,26px)}.study .when{margin-top:10px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.line::after{animation:draw linear both;animation-timeline:view();animation-range:entry 40% exit 10%}}}
+@keyframes draw{from{transform:scaleY(0)}}
+
+.skills{margin-top:48px;border-top:1px solid var(--tinta)}
+.skills details{border-bottom:1px solid var(--line)}
+.skills summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 24px;gap:24px;align-items:center;min-height:86px;cursor:pointer;list-style:none;transition:color .2s}
+.skills summary::-webkit-details-marker{display:none}
+.skills summary:hover,.skills [open] summary{color:var(--ciruela)}
+.skills h3{font-size:clamp(23px,2.2vw,36px);letter-spacing:-.02em}
+.skills summary>span{color:var(--soft);font-size:17px}
+.skills i{position:relative;width:20px;height:20px}
+.skills i::before,.skills i::after{content:"";position:absolute;inset:9px 0;background:currentColor;transition:transform .25s}
+.skills i::after{transform:rotate(90deg)}.skills [open] i::after{transform:none}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 24px;gap:24px;padding:4px 0 40px}
+.open p{max-width:25em}
+.open li{padding:6px 0 6px 24px;position:relative}
+.open li::before{content:"";position:absolute;left:0;top:16px;width:9px;height:9px;border-radius:3px;background:#E2A03A}
+
+.flow{background:var(--banda);color:#fff}
+.flow ol{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px clamp(18px,2vw,36px);margin-top:56px;counter-reset:n}
+.flow li{position:relative;counter-increment:n}
+.flow .iso{margin:0;width:100%;height:auto;max-width:250px}
+.flow h3{position:relative;margin-top:20px;padding-top:44px;font-size:clamp(21px,1.6vw,26px)}
+.flow h3::before{content:counter(n);position:absolute;z-index:1;left:0;top:0;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#E2A03A;color:#1B1420;font-weight:700;font-size:16px}
+.flow h3::after{content:"";position:absolute;left:44px;right:calc(-1*clamp(18px,2vw,36px) + 12px);top:15px;height:2px;background:#FFFFFF4D}
+.flow li:last-child h3::after{display:none}
+.flow p{margin-top:8px;font-size:17px;line-height:1.5;color:#D6CDD9}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:561px){.flow ol{view-timeline:--obra block}.flow .iso{animation:build linear both;animation-timeline:--obra;animation-range:entry calc(20% + var(--i)*9%) entry calc(50% + var(--i)*9%)}}}
+@keyframes build{from{transform:translateY(34px);opacity:.15}}
+
+#contacto{min-height:100vh;display:flex;align-items:center;padding:120px var(--gutter) 80px}
+#contacto>div{width:min(41%,600px)}
+#contacto h2{font-size:clamp(36px,3.9vw,68px)}
+#contacto h2+p{margin-top:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+form>*{grid-column:1/-1}form .half{grid-column:auto}
+label{display:block;font-size:16px;font-weight:600}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--campo);border-radius:8px;background:var(--panel);color:var(--tinta);font:400 17px/1.5 "Hanken Grotesk",sans-serif}
+textarea{resize:vertical;min-height:120px}
+input:focus-visible,textarea:focus-visible{outline-offset:0;border-color:var(--ciruela)}
+form .btn{justify-self:start}
+.help{font-size:16px;color:var(--soft)}
+#ready[hidden]{display:none}
+#ready{padding:16px 18px;border-radius:10px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--ciruela)}
+#ready a{font-weight:600}
+
+footer{position:relative;z-index:1;background:var(--pie);color:#fff;padding:clamp(72px,10vh,110px) var(--gutter) 28px}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,.7fr));gap:48px}
+.foot h2{font-size:22px;letter-spacing:0}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:12px}
+.mail a{font-size:clamp(24px,2.9vw,46px);letter-spacing:-.02em;font-weight:600;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:#E2A03A;overflow-wrap:anywhere}
+.mail .btn{border-color:#fff;color:#fff}.mail .btn:hover{background:#fff;color:#1B1420}
+.foot h3{font-size:16px;font-weight:400;color:#DCCBD7}
+.foot li a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.foot li a:hover{text-decoration:underline;text-underline-offset:5px}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;margin-top:64px;padding-top:16px;border-top:1px solid #FFFFFF40;font-size:16px;color:#E9DDE6}
+.end button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 16px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+footer :focus-visible{outline-color:#E2A03A}
+
+@media(max-width:1100px){.pager{width:min(50vw,560px)}.pager small{display:none}.step h2{font-size:30px}.step .que{font-size:17px;margin-top:14px}.ficha{font-size:16px;margin-top:18px}.ficha dt,.ficha dd{padding:10px 0}.ficha dt{padding-right:18px}.flow ol{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:nth-child(3) h3::after{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){
+  .more{grid-template-columns:minmax(0,1fr)}.pag{gap:4px;padding:4px;border-radius:14px;background:#FFFFFF14}.pag .dir{display:none}.pag [aria-current]{clip-path:none;border-radius:10px}.pag .co{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:15px}
+  .pager{display:none}
+  body{font-size:17px}
+  .top{width:calc(100% - 24px);grid-template-columns:1fr auto;padding-left:14px;gap:8px}
+  #nav,.side>.langs,.side .btn{display:none}#burger{display:grid}.top.show .drop{display:block}.tool{width:44px;height:44px}
+  #stage canvas{-webkit-mask-image:none;mask-image:none}
+  #inicio{--R:min(45vw,25svh);min-height:100svh;padding-top:calc(15svh + var(--R)*.3)}.emblem{padding-top:calc(var(--R)*.64)}  .name{--n:1.3;aspect-ratio:6.2/3.4}.name h1{font-size:1.6em}.w{display:block}
+  .intro{width:auto;margin:calc(var(--R)*.42) auto 0;padding:0 var(--gutter);color:var(--tinta)}.lead{font-size:18px;color:var(--tinta)}
+  .orbit span{display:none}
+  .step{min-height:0;display:block;padding:50svh 0 0}
+  .step>div{width:100%;background:var(--fondo);padding:30px var(--gutter) 64px}
+  .solid{padding-block:76px}.more{padding-top:104px}
+  .about,.work{grid-template-columns:minmax(0,1fr)}
+  .work>div{position:static}
+  .line{padding-left:36px}.study{grid-template-columns:minmax(0,1fr);padding-left:0}.work>:nth-child(4){margin-top:-16px}.line li::before{left:-36px}
+  .skills summary{grid-template-columns:minmax(0,1fr) 24px;min-height:72px}.skills summary>span{display:none}
+  .open{grid-template-columns:minmax(0,1fr);gap:16px}
+  #contacto{display:block;padding:50svh 0 0;min-height:0}
+  #contacto>div{width:100%;background:var(--fondo);padding:26px var(--gutter) 72px}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){.more{padding-top:104px}
+
+
+}
+@media(max-width:899px){.idx{min-height:0}.idx>li{width:auto}.idx button{min-height:56px;font-size:19px}.det{padding-bottom:24px}.det figure,.det figure[data-p=migra]{position:static;width:100%;aspect-ratio:auto}}
+.chica .cod>div{padding:14px 16px}.chica .cod pre{font-size:13px}@media(max-width:899px){#visor{width:96vw}#visor img{width:1000px;max-width:none}#visor button{left:calc(96vw - 100px)}}
+@media(max-width:560px){.idx button{flex-direction:column;justify-content:center;gap:1px;padding:11px 0}.flow ol{grid-template-columns:minmax(0,1fr);gap:28px}.flow li{display:grid;grid-template-columns:clamp(76px,26vw,116px) minmax(0,1fr);column-gap:20px;align-content:start}.flow .iso{grid-row:1/3}.flow h3{margin-top:14px;padding:2px 0 0 44px}.flow h3::after{display:none}form .half{grid-column:1/-1}}
+@media(max-width:640px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha dt{padding:14px 0 0}.ficha dd{padding-top:2px}.ficha dd+dt{border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}.ficha dd{border:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#proyectos">Ir a los proyectos</a>
+<div id="stage" aria-hidden="true"><canvas id="c"></canvas><div id="tags"></div></div>
+
+<header class="top">
+  <a class="me" href="#inicio"><svg viewBox="0 0 94 66" aria-hidden="true"><g stroke="#2B160B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 47C9 39 25 36 47 36s38 3 44 10c1 3-2 5-5 6l3 3-9 1c-9 4-21 6-34 6-14 0-27-2-35-6l-9 0 4-4C3 51 2 49 3 47z" fill="#E9B04A"/><path d="M22 44C21 21 30 5 47 5s26 16 25 39c-8 6-42 6-50 0z" fill="#F4C668"/><path d="M22.500 32c12 6 37 6 49 0 .6 4 .7 8 .5 12-8 6-42 6-50 0-.2-4-.1-8 .5-12z" fill="#CE1F2D"/></g><g fill="none" stroke="#A8681C" stroke-width="1.800" stroke-linecap="round"><path d="M31 19c9 4 23 4 32 0M27.500 26c11 5 28 5 39 0M37 11.500c6 2 14 2 20 0M10 47.500c3-2 6-3 9-3.500M14 52c8 3 18 5 30 5M75 44c4 .5 7 1.500 10 3M60 56c7-.6 13-2 18-3.500"/></g><path d="M36 11c-5 4-7.500 10-8.500 16" fill="none" stroke="#FFE7AE" stroke-width="3" stroke-linecap="round"/></svg><span>Deyvids Alvino</span></a>
+  <nav id="nav" aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Quién soy</a><a href="#experiencia">Experiencia</a></nav>
+  <div class="side">
+  <div class="langs" role="group" aria-label="Idioma"><button type="button" lang="es" title="Español" aria-label="Español">ES</button><button type="button" lang="en" title="English" aria-label="English">EN</button></div>
+  <button class="tool" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <a class="btn main" href="#contacto">Contactar</a>
+  <button class="tool" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 8h16M4 16h16"/><path class="cross" d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drop" id="menu"><nav aria-label="Menú"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Quién soy</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contactar</a></nav><div class="drop-end"><div class="langs full" role="group" aria-label="Idioma"><button type="button" lang="es">Español</button><button type="button" lang="en">English</button></div></div></div>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="emblem"><canvas id="haki" aria-hidden="true"></canvas><div class="name"><h1><span class="sr">Deyvids Alvino</span><span class="word" aria-hidden="true"><span class="w">Deyvids</span> <span class="w">Alvino</span></span></h1><canvas id="goma" aria-hidden="true"></canvas><button id="hat" type="button" aria-label="Repetir la animación"></button></div></div>
+  <div class="intro">
+    <p class="lead">Desarrollo soluciones Odoo que llegan a buen puerto: contabilidad, tesorería, localización peruana e integraciones.</p>
+    <p class="go"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn" href="#contacto">Contactar</a></p>
+  </div>
+  <nav class="orbit" aria-label="Los ocho proyectos"></nav>
+</section>
+
+
+<div id="proyectos">
+<nav class="pager" id="pager" aria-label="Recorrer proyectos">
+  <button class="dir" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Anterior</span></button>
+  <div><p><span id="pname"></span><small id="pnum"></small></p><div class="dots" id="dots"></div></div>
+  <button class="dir" id="next" type="button"><span>Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+</nav>
+<section class="step"><div>
+  <h2>Gestión láctea y agropecuaria en Odoo 19</h2>
+  <p class="kind">Altamira Technology, proyecto en curso</p>
+  <p class="que">Conecta el hato, el alimento, la producción, el inventario y la contabilidad. Calcula el costo de crianza de cada animal, valoriza los activos biológicos y cierra los costos del mes con sus cuadres.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Desarrollo principal y arquitectura por módulos: activos biológicos, órdenes de producción mensuales, silos, costos y reportes de gestión.</dd><dt>Tecnologías</dt><dd>Odoo 19 Enterprise, Python, OWL, PostgreSQL</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Chaski, despliegue y operación para Odoo</h2>
+  <p class="kind">Plataforma propia, en desarrollo</p>
+  <p class="que">Un panel que reúne servidores, ramas de producción, testing y desarrollo, builds con historial, backups, dominios y monitoreo.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Diseño y desarrollo del panel, la API y el agente que conecta cada servidor. Proyecto independiente, sin afiliación con Odoo S.A.</dd><dt>Tecnologías</dt><dd>Go, React, TypeScript, PostgreSQL, gRPC, Docker</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Sistema de turnos y tickets</h2>
+  <p class="kind">Software propio</p>
+  <p class="que">El kiosco busca la cita y entrega el ticket, la sala de espera anuncia cada llamado y el personal atiende desde su panel. Administración importa citas y consulta reportes.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Diseño y desarrollo de las cuatro pantallas, la API y la base de datos. Funciona en la red local, con copias de respaldo.</dd><dt>Tecnologías</dt><dd>TypeScript, React, Node.js, SQLite</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Conciliación bancaria asistida con IA</h2>
+  <p class="kind">Odoo 19</p>
+  <p class="que">Un motor que relaciona cada movimiento del extracto con sus partidas abiertas, o se abstiene, y siempre explica por qué. El contador decide en su Odoo.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Desarrollo del motor de reglas, la API y el aprendizaje a partir de las revisiones del contador.</dd><dt>Tecnologías</dt><dd>Python, Odoo, FastAPI, PostgreSQL, pgvector</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Módulo de Detracciones SUNAT</h2>
+  <p class="kind">Localización peruana, Odoo 17</p>
+  <p class="que">El registro manual complicaba el seguimiento y la revisión contable. El módulo calcula y registra las detracciones dentro de los documentos de Odoo.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Desarrollo de la lógica de cálculo, registro y validación.</dd><dt>Tecnologías</dt><dd>Python, Odoo ORM, PostgreSQL, XML, QWeb</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Facturación Electrónica OSE</h2>
+  <p class="kind">Facturación electrónica, Odoo 16</p>
+  <p class="que">Los documentos sin respuesta dificultaban el control de la emisión. Adapté el conector para gestionar documentos UBL 2.1 y revisar las respuestas del servicio.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Trabajo en el conector y en el seguimiento de respuestas.</dd><dt>Tecnologías</dt><dd>Python, l10n_pe, SUNAT, XML, UBL 2.1</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Dashboard de Tesorería OWL</h2>
+  <p class="kind">Tesorería, Odoo 17</p>
+  <p class="que">Un panel que reúne saldos por cuenta y operaciones pendientes de conciliación, para consultar varias cuentas desde una misma vista.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Desarrollo de la interfaz de consulta con OWL.</dd><dt>Tecnologías</dt><dd>OWL, JavaScript, QWeb, Python, PostgreSQL</dd></dl>
+</div></section>
+<section class="step"><div>
+  <h2>Migración de módulos de v17 a v19</h2>
+  <p class="kind">Odoo 17 a 19 Enterprise</p>
+  <p class="que">Adaptación de modelos Python, vistas y componentes OWL a la nueva versión, con revisión de las dependencias del código.</p>
+  <dl class="ficha"><dt>Mi aporte</dt><dd>Análisis de compatibilidad y adaptación de módulos personalizados. El alcance corresponde al código.</dd><dt>Tecnologías</dt><dd>Python, OWL, PostgreSQL, Docker</dd></dl>
+</div></section>
+
+<section class="solid more" id="more">
+  <h2>Más proyectos</h2>
+  <ul class="idx" id="idx">
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-pe"><span>Localización peruana</span><small>Altamira Technology</small></button></h3>
+      <div class="det" id="d-pe"><div class="txt"><p>Desarrollo y adapto, junto al equipo, facturación electrónica y guías con PSE, detracciones, SIRE, libros PLE y kardex valorizado. RUC, DNI y tipo de cambio se consultan con Migo.</p><p class="tec">Odoo 17 a 19, Python, APIs</p></div><figure data-p="pe"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-banco"><span>Tesorería y pagos masivos</span></button></h3>
+      <div class="det" id="d-banco"><div class="txt"><p>Pagos a proveedores con archivos para BCP, BBVA, Interbank y Scotiabank. También letras, factoring, cheques, caja chica, programación de pagos y flujo de caja proyectado.</p><p class="tec">Odoo 18 y 19, Python, OWL</p></div><figure data-p="banco"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-planta"><span>Planta de producción en 3D</span></button></h3>
+      <div class="det" id="d-planta"><div class="txt"><p>Una vista dentro de Odoo con el estado de cada área, sus operarios y la ruta del pedido, junto a un tablero de costo real contra planificado.</p><p class="tec">Odoo 18, OWL, Three.js</p></div><figure data-p="planta"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-migra"><span>Migración de Odoo 15 a 19</span></button></h3>
+      <div class="det" id="d-migra"><div class="txt"><p>Compras con aprobación y conformidad, tesorería, PLE y SIRE adaptados a la nueva versión, conservando el flujo que el equipo ya usaba.</p><p class="tec">Odoo 15 y 19, Python, XML</p></div><figure data-p="migra"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-ave"><span>Avebiol: detracciones y posventa</span></button></h3>
+      <div class="det" id="d-ave"><div class="txt"><p>El pedido de venta calcula la detracción y la muestra en el documento. Al llegar a la etapa definida, el CRM crea el seguimiento posventa.</p><p class="tec">Odoo 17, Python, QWeb</p></div><figure data-p="ave"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-beaver"><span>Implementación de Odoo en SC Beaver</span><small>Fecorp</small></button></h3>
+      <div class="det" id="d-beaver"><div class="txt"><p>Migración de un sistema antiguo a Odoo, con sus procesos de fabricación, facturación electrónica y carga masiva de datos.</p><p class="tec">Odoo, Python, PostgreSQL</p></div><figure data-p="beaver"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-tiendas"><span>Integraciones de comercio electrónico</span><small>Digilab Soluciones</small></button></h3>
+      <div class="det" id="d-tiendas"><div class="txt"><p>Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.</p><p class="tec">Odoo, Python, JavaScript, APIs</p></div><figure data-p="tiendas"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-tap"><span>TapProfile</span></button></h3>
+      <div class="det" id="d-tap"><div class="txt"><p>Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.</p><p class="tec">Odoo, Python, JavaScript, NFC</p></div><figure data-p="tap"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-pago"><span>Pasarelas de pago</span></button></h3>
+      <div class="det" id="d-pago"><div class="txt"><p>Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.</p><p class="tec">Odoo, Python, JavaScript, APIs</p></div><figure data-p="pago"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-ventas"><span>Ventas y CRM</span><small>SaviGroup, Odoo 19</small></button></h3>
+      <div class="det" id="d-ventas"><div class="txt"><ul><li>Formularios de la web que llegan al CRM como leads</li><li>Cotización con diseño corporativo e imágenes</li><li>Encabezados y pies PDF en los reportes</li><li>Contactos que heredan los datos de su empresa</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="ventas"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-fabrica"><span>Fabricación</span></button></h3>
+      <div class="det" id="d-fabrica"><div class="txt"><ul><li>Aprobación con firma antes de producir</li><li>Operaciones asignadas a distintos talleres</li><li>Compra automática del servicio de cada taller</li><li>Seguimiento de cada producto del pedido</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="fabrica"></figure></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="d-cobros"><span>Facturación y control</span></button></h3>
+      <div class="det" id="d-cobros"><div class="txt"><ul><li>Factura, boleta y notas con formato propio</li><li>Vencimiento contado desde la fecha de envío</li><li>Reporte exportable de pagos y cobros</li><li>Bloqueo de ajustes manuales de stock</li></ul><p class="tec">Python, OWL, QWeb, XML</p></div><figure data-p="cobros"></figure></div></li>
+  </ul>
+  <p class="nota">Capturas de Odoo 19 con datos de ejemplo.</p>
+  <dialog id="visor" aria-label="Captura ampliada"><button type="button">Cerrar</button><img alt=""></dialog>
+</section>
+</div>
+
+<section id="sobre-mi" class="solid about">
+  <div><h2>Quién soy</h2><p class="say">Soy Deyvids Alvino, desarrollador Odoo. Conecto la lógica contable de un negocio con el código que la hace funcionar.</p></div>
+  <div class="bio">
+    <p>Me enfoco en contabilidad, tesorería y localización peruana. Resuelvo procesos donde se cruzan la operación y las cuentas: costos de fabricación, facturación electrónica, SIRE y libros PLE.</p>
+    <p>Antes de proponer un cambio reviso cómo se registra la operación, con qué otros procesos se relaciona y qué necesita ver el usuario para comprobarla.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Puesto actual</dt><dd>Senior Odoo Developer en Altamira Technology</dd></div>
+    <div><dt>Con Odoo</dt><dd>Desde 2023</dd></div>
+    <div><dt>Versiones</dt><dd>De Odoo 15 a 19</dd></div>
+    <div><dt>Ubicación</dt><dd>Lima, Perú</dd></div>
+  </dl>
+</section>
+
+<section id="experiencia" class="solid work">
+  <div><h2>Experiencia laboral</h2><p>De Java a Odoo: desde 2023 desarrollo módulos, integraciones y migraciones.</p></div>
+  <ol class="line">
+    <li><p class="when">Mayo de 2026 – actualidad</p><h3>Senior Odoo Developer</h3><p class="co">Altamira Technology, Lima (híbrido)</p><p>Diseño y desarrollo soluciones en Odoo Enterprise para los rubros agropecuario, manufactura y retail, desde el análisis del negocio hasta el soporte.</p><p>Llevo el desarrollo principal de una solución agropecuaria en Odoo 19 que conecta producción, inventario, costos y contabilidad, con cierre mensual de costos y valorización de activos biológicos.</p><p>También trabajo en migraciones de Odoo 15 a 19 y valido que los procesos contables y operativos mantengan sus resultados.</p></li>
+    <li><p class="when">Febrero – abril de 2026</p><h3>Mid-Level Odoo Developer</h3><p class="co">Data Business Hub, remoto</p><p>Desarrollé un módulo inmobiliario en Odoo para centralizar propiedades, clientes y procesos comerciales.</p></li>
+    <li><p class="when">Marzo – diciembre de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Fecorp, Lima (híbrido)</p><p>Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico.</p><p>Participé en la migración de SC Beaver a Odoo: levanté información con el equipo, preparé la carga masiva y creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.</p></li>
+    <li><p class="when">Marzo de 2023 – febrero de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Digilab Soluciones, remoto</p><p>Desarrollé módulos personalizados e integré Odoo con WooCommerce, Shopify, MercadoLibre y proveedores.</p><p>Implementé TapProfile, para compartir perfiles digitales con tarjetas NFC y códigos QR.</p><p>Integré una pasarela de pagos vinculada a puntos de venta e inventario.</p><p>Creé un módulo para facilitar el levantamiento de instancias de Odoo en servidores.</p></li>
+    <li><p class="when">Septiembre de 2022 – febrero de 2023</p><h3>Junior Java Developer</h3><p class="co">Digilab Soluciones, remoto</p><p>Di soporte a un sistema de documentación y le añadí nuevas funciones con Spring Boot.</p></li>
+  </ol>
+  <div><h2>Estudios</h2></div>
+  <ul class="study">
+    <li><h3>Ingeniería de Software</h3><p class="co">Universidad Tecnológica del Perú (UTP)</p><p class="when">2021 – 2026, carrera terminada</p></li>
+    <li><h3>ERP Odoo funcional y técnico</h3><p class="co">Universidad Nacional de Ingeniería (UNI)</p><p class="when">2025, curso con certificado</p></li>
+  </ul>
+</section>
+
+<section id="especialidades" class="solid">
+  <h2>Especialidades</h2>
+  <div class="skills">
+    <details name="esp" open><summary><h3>Odoo Backend</h3><span>Python, ORM, XML</span><i aria-hidden="true"></i></summary><div class="open"><p>Extiendo modelos y procesos de Odoo con atención a las reglas del negocio, los permisos y los módulos existentes.</p><ul><li>Modelos y campos calculados</li><li>Herencia y extensión de módulos</li><li>Validaciones y acciones programadas</li><li>Reportes QWeb</li><li>Permisos y reglas de acceso</li></ul></div></details>
+    <details name="esp"><summary><h3>OWL Frontend</h3><span>JavaScript, OWL</span><i aria-hidden="true"></i></summary><div class="open"><p>Desarrollo interfaces para consultar información y revisar operaciones dentro de Odoo.</p><ul><li>Componentes y estado reactivo</li><li>Vistas y acciones de cliente</li><li>Servicios ORM y RPC</li><li>Paneles para procesos operativos</li><li>Guías contextuales para usuarios</li></ul></div></details>
+    <details name="esp"><summary><h3>Localización peruana</h3><span>SUNAT, PSE / OSE, SIRE</span><i aria-hidden="true"></i></summary><div class="open"><p>Trabajo en localización peruana y documentos electrónicos, y coordino la validación funcional con el equipo responsable.</p><ul><li>Integraciones de facturación electrónica</li><li>Detracciones, percepciones y retenciones</li><li>Registros SIRE y reportes PLE</li><li>Adaptación de procesos contables</li><li>Revisión de respuestas e incidencias</li></ul></div></details>
+    <details name="esp"><summary><h3>Migración de módulos</h3><span>De Odoo 15 a 19</span><i aria-hidden="true"></i></summary><div class="open"><p>Reviso dependencias y adapto código entre versiones. Los datos históricos se definen y validan como un alcance aparte.</p><ul><li>Inventario de módulos y dependencias</li><li>Adaptación de Python, XML y OWL</li><li>Comparación del comportamiento entre versiones</li><li>Pruebas de instalación y actualización</li><li>Registro de resultados y pendientes</li></ul></div></details>
+    <details name="esp"><summary><h3>Integraciones API</h3><span>APIs, documentos, servicios</span><i aria-hidden="true"></i></summary><div class="open"><p>Desarrollo y adapto conectores con servicios externos, con seguimiento de respuestas y manejo de errores.</p><ul><li>Conectores con servicios externos</li><li>Integración con PSE / OSE</li><li>Validación de datos intercambiados</li><li>Manejo de errores y tiempos de espera</li><li>Trazabilidad de solicitudes y respuestas</li></ul></div></details>
+    <details name="esp"><summary><h3>Entornos y despliegue</h3><span>Docker, Odoo.sh, Linux</span><i aria-hidden="true"></i></summary><div class="open"><p>Trabajo con entornos locales, Odoo.sh y servidores Linux para revisar cambios, diagnosticar incidencias y preparar actualizaciones.</p><ul><li>Docker Compose y PostgreSQL</li><li>Flujos de trabajo con Git</li><li>Entornos de pruebas y producción</li><li>Backups y restauración</li><li>Diagnóstico con logs y configuración</li></ul></div></details>
+  </div>
+</section>
+
+<section class="solid flow">
+  <h2>Del problema a una solución validada</h2>
+  <ol>
+    <li><h3>Análisis</h3><p>Alcance del cambio y criterios de validación.</p></li>
+    <li><h3>Diseño</h3><p>Propuesta técnica y decisiones de implementación.</p></li>
+    <li><h3>Desarrollo</h3><p>Código y documentación del cambio.</p></li>
+    <li><h3>Validación</h3><p>Resultados de pruebas y pendientes.</p></li>
+    <li><h3>Despliegue</h3><p>Procedimiento de actualización y comprobaciones.</p></li>
+    <li><h3>Seguimiento</h3><p>Registro de incidencias y ajustes.</p></li>
+  </ol>
+</section>
+
+<section id="contacto">
+  <div>
+    <h2>¿Tienes un desafío en Odoo?</h2>
+    <p>Cuéntame qué versión utilizas y qué proceso necesitas mejorar.</p>
+    <form id="form">
+      <div class="half"><label for="f-n">Nombre</label><input id="f-n" name="name" autocomplete="name" required maxlength="120"></div>
+      <div class="half"><label for="f-e">Tu correo</label><input id="f-e" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div><label for="f-m">Mensaje</label><textarea id="f-m" name="message" rows="4" required maxlength="4000"></textarea></div>
+      <button class="btn main" type="submit">Preparar correo</button>
+      <p class="help">El mensaje se abre en tu aplicación de correo. Tú lo revisas y lo envías.</p>
+      <p id="ready" role="status" hidden>Tu borrador está listo. <a id="draft">Abrir mi correo</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><h2>Escríbeme directamente</h2><div class="mail"><a id="mail" href="mailto:deyvidsalvino@gmail.com">deyvidsalvino@gmail.com</a><button id="copy" class="btn" type="button">Copiar correo</button><span id="copied" role="status"></span></div></div>
+    <nav aria-label="Secciones"><h3>Secciones</h3><ul><li><a href="#proyectos">Proyectos</a></li><li><a href="#sobre-mi">Quién soy</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#especialidades">Especialidades</a></li></ul></nav>
+    <div><h3>Perfiles</h3><ul>
+      <li><a href="https://www.linkedin.com/in/deyvids-ramces-assis-alvino-ramirez-b3a822260" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/deyvidsdev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.instagram.com/user.deyy/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@deyvids.dev" target="_blank" rel="noopener noreferrer">TikTok</a></li></ul></div>
+  </div>
+  <div class="end"><span>© 2026 Deyvids Alvino, desarrollador Odoo en Perú</span><button id="pause" type="button">Pausar animación</button><a href="#inicio">Volver al inicio</a></div>
+</footer>
+
+<script>
+/* Inglés: cada texto en español y su traducción */
+const EN={"Participé en la migración de SC Beaver a Odoo: levanté información con el equipo, preparé la carga masiva y creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.":"I took part in moving SC Beaver to Odoo: I gathered requirements with the team, prepared the bulk data load and created an algorithm that adds materials from the client's catalog.","Migración de un sistema antiguo a Odoo, con sus procesos de fabricación, facturación electrónica y carga masiva de datos.":"Migration from an old system to Odoo, with its manufacturing processes, electronic invoicing and bulk data loading.","Pantallas recreadas para este portafolio, con datos de ejemplo.":"Screens recreated for this portfolio, with sample data.","Mi aporte":"My role","Tecnologías":"Tech stack","Digilab":"Digilab","WooCommerce":"WooCommerce","Shopify":"Shopify","MercadoLibre":"MercadoLibre","Proveedores":"Suppliers","Guía":"Waybill","Odoo":"Odoo","Idioma":"Language","Los ocho proyectos":"The eight projects","Ocho proyectos en un solo recorrido":"Eight projects in a single journey","Sigue bajando para visitar cada uno.":"Keep scrolling to visit each one.","TapProfile":"TapProfile","Implementación de perfiles digitales que se comparten al acercar una tarjeta NFC o escanear un código QR.":"Implementation of digital profiles that people share by tapping an NFC card or scanning a QR code.","Odoo, Python, JavaScript, NFC":"Odoo, Python, JavaScript, NFC","Pasarelas de pago":"Payment gateways","Integración de cobros en línea con Odoo, vinculada a los puntos de venta y al inventario.":"Online payments integrated with Odoo and linked to points of sale and inventory.","Implementé TapProfile, para compartir perfiles digitales con tarjetas NFC y códigos QR.":"I implemented TapProfile, for sharing digital profiles with NFC cards and QR codes.","Integré una pasarela de pagos vinculada a puntos de venta e inventario.":"I integrated a payment gateway linked to points of sale and inventory.","Repetir la animación":"Replay the animation","Anterior":"Previous","Siguiente":"Next","Proyecto":"Project","Página anterior":"Previous page","Página siguiente":"Next page","Más proyectos por empresa":"More projects by company","Altamira":"Altamira","Fecorp y Digilab":"Fecorp and Digilab","SaviGroup":"SaviGroup", 
+"Deyvids Alvino, desarrollador Odoo (prototipo 5)": "Deyvids Alvino, Odoo developer (prototype 5)", 
+"Ir a los proyectos": "Skip to projects", 
+"Deyvids Alvino": "Deyvids Alvino", 
+"Desarrollador Odoo Senior": "Senior Odoo Developer", 
+"Proyectos": "Projects", 
+"Quién soy": "About me", 
+"Experiencia": "Experience", 
+"Contactar": "Contact", 
+"Principal": "Main", 
+"Menú": "Menu", 
+"Usar modo claro": "Use light mode", 
+"Usar modo oscuro": "Use dark mode", 
+"Desarrollo soluciones Odoo que llegan a buen puerto: contabilidad, tesorería, localización peruana e integraciones.": "I build Odoo solutions that get where they need to go: accounting, treasury, Peruvian localization and integrations.", 
+"Ver proyectos": "View projects", 
+"Recorrer proyectos": "Browse projects", 
+"Proyecto anterior": "Previous project", 
+"Proyecto siguiente": "Next project", 
+"de": "of", 
+"Láctea agropecuaria": "Dairy and farming", 
+"Chaski": "Chaski", 
+"Turnos y tickets": "Queues and tickets", 
+"Conciliación con IA": "AI reconciliation", 
+"Detracciones": "Tax withholdings", 
+"Facturación OSE": "OSE e-invoicing", 
+"Tesorería OWL": "OWL treasury", 
+"Migración 17 a 19": "Migration 17 to 19", 
+"Altamira Technology, proyecto en curso": "Altamira Technology, ongoing project", 
+"Gestión láctea y agropecuaria en Odoo 19": "Dairy and farm management in Odoo 19", 
+"Conecta el hato, el alimento, la producción, el inventario y la contabilidad. Calcula el costo de crianza de cada animal, valoriza los activos biológicos y cierra los costos del mes con sus cuadres.": "It connects the herd, feed, production, inventory and accounting. It calculates the rearing cost of each animal, values biological assets and closes monthly costs with their checks.", 
+"Desarrollo principal y arquitectura por módulos: activos biológicos, órdenes de producción mensuales, silos, costos y reportes de gestión.": "Lead development and modular architecture: biological assets, monthly production orders, silos, costs and management reports.", 
+"Odoo 19 Enterprise, Python, OWL, PostgreSQL": "Odoo 19 Enterprise, Python, OWL, PostgreSQL", 
+"Plataforma propia, en desarrollo": "My own platform, in development", 
+"Chaski, despliegue y operación para Odoo": "Chaski, deployment and operations for Odoo", 
+"Un panel que reúne servidores, ramas de producción, testing y desarrollo, builds con historial, backups, dominios y monitoreo.": "One panel for servers, production, testing and development branches, build history, backups, domains and monitoring.", 
+"Diseño y desarrollo del panel, la API y el agente que conecta cada servidor. Proyecto independiente, sin afiliación con Odoo S.A.": "Design and development of the panel, the API and the agent that connects each server. Independent project, not affiliated with Odoo S.A.", 
+"Go, React, TypeScript, PostgreSQL, gRPC, Docker": "Go, React, TypeScript, PostgreSQL, gRPC, Docker", 
+"Software propio": "My own software", 
+"Sistema de turnos y tickets": "Queue and ticket system", 
+"El kiosco busca la cita y entrega el ticket, la sala de espera anuncia cada llamado y el personal atiende desde su panel. Administración importa citas y consulta reportes.": "The kiosk finds the appointment and prints the ticket, the waiting room announces each call and staff work from their own panel. Administrators import appointments and review reports.", 
+"Diseño y desarrollo de las cuatro pantallas, la API y la base de datos. Funciona en la red local, con copias de respaldo.": "Design and development of the four screens, the API and the database. It runs on the local network, with backups.", 
+"TypeScript, React, Node.js, SQLite": "TypeScript, React, Node.js, SQLite", 
+"Odoo 19": "Odoo 19", 
+"Conciliación bancaria asistida con IA": "AI-assisted bank reconciliation", 
+"Un motor que relaciona cada movimiento del extracto con sus partidas abiertas, o se abstiene, y siempre explica por qué. El contador decide en su Odoo.": "An engine that matches each statement line with its open items, or abstains, and always explains why. The accountant decides in Odoo.", 
+"Desarrollo del motor de reglas, la API y el aprendizaje a partir de las revisiones del contador.": "Development of the rules engine, the API and the learning from the accountant's reviews.", 
+"Python, Odoo, FastAPI, PostgreSQL, pgvector": "Python, Odoo, FastAPI, PostgreSQL, pgvector", 
+"Localización peruana, Odoo 17": "Peruvian localization, Odoo 17", 
+"Módulo de Detracciones SUNAT": "SUNAT tax withholding module", 
+"El registro manual complicaba el seguimiento y la revisión contable. El módulo calcula y registra las detracciones dentro de los documentos de Odoo.": "Manual records made tracking and accounting review difficult. The module calculates and records the withholdings, known in Peru as detracciones, inside Odoo documents.", 
+"Desarrollo de la lógica de cálculo, registro y validación.": "Development of the calculation, recording and validation logic.", 
+"Python, Odoo ORM, PostgreSQL, XML, QWeb": "Python, Odoo ORM, PostgreSQL, XML, QWeb", 
+"Facturación electrónica, Odoo 16": "Electronic invoicing, Odoo 16", 
+"Facturación Electrónica OSE": "OSE electronic invoicing", 
+"Los documentos sin respuesta dificultaban el control de la emisión. Adapté el conector para gestionar documentos UBL 2.1 y revisar las respuestas del servicio.": "Documents without a response made it hard to control what had been issued. I adapted the connector to handle UBL 2.1 documents and review the service's responses.", 
+"Trabajo en el conector y en el seguimiento de respuestas.": "Work on the connector and on response tracking.", 
+"Python, l10n_pe, SUNAT, XML, UBL 2.1": "Python, l10n_pe, SUNAT, XML, UBL 2.1", 
+"Tesorería, Odoo 17": "Treasury, Odoo 17", 
+"Dashboard de Tesorería OWL": "OWL treasury dashboard", 
+"Un panel que reúne saldos por cuenta y operaciones pendientes de conciliación, para consultar varias cuentas desde una misma vista.": "A panel that brings together account balances and transactions awaiting reconciliation, so several accounts can be checked in one view.", 
+"Desarrollo de la interfaz de consulta con OWL.": "Development of the query interface with OWL.", 
+"OWL, JavaScript, QWeb, Python, PostgreSQL": "OWL, JavaScript, QWeb, Python, PostgreSQL", 
+"Odoo 17 a 19 Enterprise": "Odoo 17 to 19 Enterprise", 
+"Migración de módulos de v17 a v19": "Module migration from v17 to v19", 
+"Adaptación de modelos Python, vistas y componentes OWL a la nueva versión, con revisión de las dependencias del código.": "Python models, views and OWL components adapted to the new version, with a review of code dependencies.", 
+"Análisis de compatibilidad y adaptación de módulos personalizados. El alcance corresponde al código.": "Compatibility analysis and adaptation of custom modules. The scope covers the code.", 
+"Python, OWL, PostgreSQL, Docker": "Python, OWL, PostgreSQL, Docker", 
+"Más proyectos": "More projects", 
+"Altamira Technology": "Altamira Technology", 
+"Fecorp": "Fecorp", 
+"Digilab Soluciones": "Digilab Soluciones", 
+"Localización peruana": "Peruvian localization", 
+"Desarrollo y adapto, junto al equipo, facturación electrónica y guías con PSE, detracciones, SIRE, libros PLE y kardex valorizado. RUC, DNI y tipo de cambio se consultan con Migo.": "With the team, I build and adapt e-invoicing and delivery notes through a PSE, tax withholdings, SIRE, PLE books and valued stock ledgers. Tax IDs, national IDs and exchange rates are looked up through Migo.", 
+"Odoo 17 a 19, Python, APIs": "Odoo 17 to 19, Python, APIs", 
+"Tesorería y pagos masivos": "Treasury and bulk payments", 
+"Pagos a proveedores con archivos para BCP, BBVA, Interbank y Scotiabank. También letras, factoring, cheques, caja chica, programación de pagos y flujo de caja proyectado.": "Supplier payments with files for BCP, BBVA, Interbank and Scotiabank. Also bills of exchange, factoring, checks, petty cash, payment scheduling and cash flow forecasts.", 
+"Odoo 18 y 19, Python, OWL": "Odoo 18 and 19, Python, OWL", 
+"Planta de producción en 3D": "3D production plant", 
+"Una vista dentro de Odoo con el estado de cada área, sus operarios y la ruta del pedido, junto a un tablero de costo real contra planificado.": "A view inside Odoo with the status of each area, its operators and the order's route, alongside a dashboard of actual against planned cost.", 
+"Odoo 18, OWL, Three.js": "Odoo 18, OWL, Three.js", 
+"Migración de Odoo 15 a 19": "Migration from Odoo 15 to 19", 
+"Compras con aprobación y conformidad, tesorería, PLE y SIRE adaptados a la nueva versión, conservando el flujo que el equipo ya usaba.": "Purchases with approval and acceptance, treasury, PLE and SIRE adapted to the new version, keeping the workflow the team already used.", 
+"Odoo 15 y 19, Python, XML": "Odoo 15 and 19, Python, XML", 
+"Avebiol: detracciones y posventa": "Avebiol: tax withholdings and after-sales", 
+"El pedido de venta calcula la detracción y la muestra en el documento. Al llegar a la etapa definida, el CRM crea el seguimiento posventa.": "The sales order calculates the withholding and shows it on the document. When a deal reaches the chosen stage, the CRM creates the after-sales follow-up.", 
+"Odoo 17, Python, QWeb": "Odoo 17, Python, QWeb", 
+"Implementación de Odoo en SC Beaver": "Odoo implementation at SC Beaver", 
+"Levantamiento de información con el equipo, implementación de Odoo y carga masiva de datos.": "Requirements gathering with the team, Odoo implementation and bulk data loading.", 
+"Odoo, Python, PostgreSQL": "Odoo, Python, PostgreSQL", 
+"Integraciones de comercio electrónico": "E-commerce integrations", 
+"Conexión de Odoo con WooCommerce, Shopify, MercadoLibre y proveedores para sincronizar datos y automatizar procesos.": "Odoo connected with WooCommerce, Shopify, MercadoLibre and suppliers to sync data and automate processes.", 
+"Odoo, Python, JavaScript, APIs": "Odoo, Python, JavaScript, APIs", 
+"TapProfile y pasarela de pagos": "TapProfile and payment gateway", 
+"Implementación de TapProfile y de una pasarela de pagos vinculada a puntos de venta e inventario.": "Implementation of TapProfile and of a payment gateway linked to points of sale and inventory.", 
+"Odoo, Python, JavaScript": "Odoo, Python, JavaScript", 
+"SaviGroup, Odoo 19": "SaviGroup, Odoo 19", 
+"Desarrollos a medida para ventas, fabricación y facturación": "Custom development for sales, manufacturing and invoicing", 
+"Python, OWL, QWeb, XML": "Python, OWL, QWeb, XML", 
+"Ventas y CRM": "Sales and CRM", 
+"Formularios de la web que llegan al CRM como leads": "Website forms that reach the CRM as leads", 
+"Cotización con diseño corporativo e imágenes": "Quotations with corporate design and images", 
+"Encabezados y pies PDF en los reportes": "PDF headers and footers on reports", 
+"Contactos que heredan los datos de su empresa": "Contacts that inherit their company's data", 
+"Fabricación": "Manufacturing", 
+"Aprobación con firma antes de producir": "Signed approval before production", 
+"Operaciones asignadas a distintos talleres": "Operations assigned to different workshops", 
+"Compra automática del servicio de cada taller": "Automatic purchase of each workshop's service", 
+"Seguimiento de cada producto del pedido": "Tracking of every product in the order", 
+"Facturación y control": "Invoicing and control", 
+"Factura, boleta y notas con formato propio": "Invoices, receipts and notes in their own format", 
+"Vencimiento contado desde la fecha de envío": "Due dates counted from the sending date", 
+"Reporte exportable de pagos y cobros": "Exportable report of payments and collections", 
+"Bloqueo de ajustes manuales de stock": "Lock on manual stock adjustments", 
+"Soy Deyvids Alvino, desarrollador Odoo. Conecto la lógica contable de un negocio con el código que la hace funcionar.": "I'm Deyvids Alvino, an Odoo developer. I connect a business's accounting logic with the code that makes it work.", 
+"Me enfoco en contabilidad, tesorería y localización peruana. Resuelvo procesos donde se cruzan la operación y las cuentas: costos de fabricación, facturación electrónica, SIRE y libros PLE.": "I focus on accounting, treasury and Peruvian localization. I solve processes where operations and accounts meet: manufacturing costs, electronic invoicing, SIRE and PLE books.", 
+"Antes de proponer un cambio reviso cómo se registra la operación, con qué otros procesos se relaciona y qué necesita ver el usuario para comprobarla.": "Before proposing a change, I check how the transaction is recorded, which other processes it touches and what the user needs to see to verify it.", 
+"Puesto actual": "Current role", 
+"Senior Odoo Developer en Altamira Technology": "Senior Odoo Developer at Altamira Technology", 
+"Con Odoo": "Working with Odoo", 
+"Desde 2023": "Since 2023", 
+"Versiones": "Versions", 
+"De Odoo 15 a 19": "Odoo 15 to 19", 
+"Ubicación": "Location", 
+"Lima, Perú": "Lima, Peru", 
+"Experiencia laboral": "Work experience", 
+"De Java a Odoo: desde 2023 desarrollo módulos, integraciones y migraciones.": "From Java to Odoo: since 2023 I have built modules, integrations and migrations.", 
+"Mayo de 2026 – actualidad": "May 2026 – present", 
+"Senior Odoo Developer": "Senior Odoo Developer", 
+"Altamira Technology, Lima (híbrido)": "Altamira Technology, Lima (hybrid)", 
+"Diseño y desarrollo soluciones en Odoo Enterprise para los rubros agropecuario, manufactura y retail, desde el análisis del negocio hasta el soporte.": "I design and build Odoo Enterprise solutions for farming, manufacturing and retail, from business analysis to support.", 
+"Llevo el desarrollo principal de una solución agropecuaria en Odoo 19 que conecta producción, inventario, costos y contabilidad, con cierre mensual de costos y valorización de activos biológicos.": "I lead development of a farming solution in Odoo 19 that connects production, inventory, costs and accounting, with monthly cost closing and valuation of biological assets.", 
+"También trabajo en migraciones de Odoo 15 a 19 y valido que los procesos contables y operativos mantengan sus resultados.": "I also work on migrations from Odoo 15 to 19 and check that accounting and operational processes keep their results.", 
+"Febrero – abril de 2026": "February – April 2026", 
+"Mid-Level Odoo Developer": "Mid-Level Odoo Developer", 
+"Data Business Hub, remoto": "Data Business Hub, remote", 
+"Desarrollé un módulo inmobiliario en Odoo para centralizar propiedades, clientes y procesos comerciales.": "I built a real estate module in Odoo to centralize properties, clients and sales processes.", 
+"Marzo – diciembre de 2025": "March – December 2025", 
+"Junior Odoo Developer": "Junior Odoo Developer", 
+"Fecorp, Lima (híbrido)": "Fecorp, Lima (hybrid)", 
+"Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico.": "I designed and implemented modules tailored to each client, and provided training and technical support.", 
+"Participé en la implementación de Odoo en SC Beaver: levanté información con el equipo y preparé la carga masiva de datos.": "I took part in the Odoo implementation at SC Beaver: I gathered requirements with the team and prepared the bulk data load.", 
+"Marzo de 2023 – febrero de 2025": "March 2023 – February 2025", 
+"Digilab Soluciones, remoto": "Digilab Soluciones, remote", 
+"Desarrollé módulos personalizados e integré Odoo con WooCommerce, Shopify, MercadoLibre y proveedores.": "I built custom modules and integrated Odoo with WooCommerce, Shopify, MercadoLibre and suppliers.", 
+"Implementé TapProfile y una pasarela de pagos vinculada a puntos de venta e inventario.": "I implemented TapProfile and a payment gateway linked to points of sale and inventory.", 
+"Creé un módulo para facilitar el levantamiento de instancias de Odoo en servidores.": "I created a module that makes it easier to set up Odoo instances on servers.", 
+"Septiembre de 2022 – febrero de 2023": "September 2022 – February 2023", 
+"Junior Java Developer": "Junior Java Developer", 
+"Di soporte a un sistema de documentación y le añadí nuevas funciones con Spring Boot.": "I supported a documentation system and added new features with Spring Boot.", 
+"Estudios": "Education", 
+"Ingeniería de Software": "Software Engineering", 
+"Universidad Tecnológica del Perú (UTP)": "Universidad Tecnológica del Perú (UTP)", 
+"2021 – 2026, carrera terminada": "2021 – 2026, degree program completed", 
+"ERP Odoo funcional y técnico": "Odoo ERP, functional and technical", 
+"Universidad Nacional de Ingeniería (UNI)": "Universidad Nacional de Ingeniería (UNI)", 
+"2025, curso con certificado": "2025, certificate course", 
+"Especialidades": "Skills", 
+"Odoo Backend": "Odoo Backend", 
+"Python, ORM, XML": "Python, ORM, XML", 
+"Extiendo modelos y procesos de Odoo con atención a las reglas del negocio, los permisos y los módulos existentes.": "I extend Odoo models and processes with attention to business rules, permissions and existing modules.", 
+"Modelos y campos calculados": "Models and computed fields", 
+"Herencia y extensión de módulos": "Module inheritance and extension", 
+"Validaciones y acciones programadas": "Validations and scheduled actions", 
+"Reportes QWeb": "QWeb reports", 
+"Permisos y reglas de acceso": "Permissions and access rules", 
+"OWL Frontend": "OWL Frontend", 
+"JavaScript, OWL": "JavaScript, OWL", 
+"Desarrollo interfaces para consultar información y revisar operaciones dentro de Odoo.": "I build interfaces for looking up information and reviewing transactions inside Odoo.", 
+"Componentes y estado reactivo": "Components and reactive state", 
+"Vistas y acciones de cliente": "Views and client actions", 
+"Servicios ORM y RPC": "ORM and RPC services", 
+"Paneles para procesos operativos": "Panels for operational processes", 
+"Guías contextuales para usuarios": "In-context user guides", 
+"SUNAT, PSE / OSE, SIRE": "SUNAT, PSE / OSE, SIRE", 
+"Trabajo en localización peruana y documentos electrónicos, y coordino la validación funcional con el equipo responsable.": "I work on Peruvian localization and electronic documents, and coordinate functional validation with the team in charge.", 
+"Integraciones de facturación electrónica": "E-invoicing integrations", 
+"Detracciones, percepciones y retenciones": "Detracciones, percepciones and retenciones (Peruvian tax withholdings)", 
+"Registros SIRE y reportes PLE": "SIRE registers and PLE reports", 
+"Adaptación de procesos contables": "Adaptation of accounting processes", 
+"Revisión de respuestas e incidencias": "Review of responses and incidents", 
+"Migración de módulos": "Module migration", 
+"Reviso dependencias y adapto código entre versiones. Los datos históricos se definen y validan como un alcance aparte.": "I review dependencies and adapt code between versions. Historical data is defined and validated as a separate scope.", 
+"Inventario de módulos y dependencias": "Inventory of modules and dependencies", 
+"Adaptación de Python, XML y OWL": "Adaptation of Python, XML and OWL", 
+"Comparación del comportamiento entre versiones": "Comparison of behavior between versions", 
+"Pruebas de instalación y actualización": "Installation and upgrade tests", 
+"Registro de resultados y pendientes": "Record of results and open items", 
+"Integraciones API": "API integrations", 
+"APIs, documentos, servicios": "APIs, documents, services", 
+"Desarrollo y adapto conectores con servicios externos, con seguimiento de respuestas y manejo de errores.": "I build and adapt connectors to external services, with response tracking and error handling.", 
+"Conectores con servicios externos": "Connectors to external services", 
+"Integración con PSE / OSE": "PSE / OSE integration", 
+"Validación de datos intercambiados": "Validation of exchanged data", 
+"Manejo de errores y tiempos de espera": "Error and timeout handling", 
+"Trazabilidad de solicitudes y respuestas": "Traceability of requests and responses", 
+"Entornos y despliegue": "Environments and deployment", 
+"Docker, Odoo.sh, Linux": "Docker, Odoo.sh, Linux", 
+"Trabajo con entornos locales, Odoo.sh y servidores Linux para revisar cambios, diagnosticar incidencias y preparar actualizaciones.": "I work with local environments, Odoo.sh and Linux servers to review changes, diagnose incidents and prepare updates.", 
+"Docker Compose y PostgreSQL": "Docker Compose and PostgreSQL", 
+"Flujos de trabajo con Git": "Git workflows", 
+"Entornos de pruebas y producción": "Testing and production environments", 
+"Backups y restauración": "Backups and restores", 
+"Diagnóstico con logs y configuración": "Diagnosis with logs and configuration", 
+"Del problema a una solución validada": "From the problem to a validated solution", 
+"Análisis": "Analysis", 
+"Alcance del cambio y criterios de validación.": "Scope of the change and validation criteria.", 
+"Diseño": "Design", 
+"Propuesta técnica y decisiones de implementación.": "Technical proposal and implementation decisions.", 
+"Desarrollo": "Development", 
+"Código y documentación del cambio.": "Code and documentation for the change.", 
+"Validación": "Validation", 
+"Resultados de pruebas y pendientes.": "Test results and open items.", 
+"Despliegue": "Deployment", 
+"Procedimiento de actualización y comprobaciones.": "Update procedure and checks.", 
+"Seguimiento": "Follow-up", 
+"Registro de incidencias y ajustes.": "Record of incidents and adjustments.", 
+"¿Tienes un desafío en Odoo?": "Have an Odoo challenge?", 
+"Cuéntame qué versión utilizas y qué proceso necesitas mejorar.": "Tell me which version you use and which process you need to improve.", 
+"Nombre": "Name", 
+"Tu correo": "Your email", 
+"Mensaje": "Message", 
+"Preparar correo": "Prepare email", 
+"El mensaje se abre en tu aplicación de correo. Tú lo revisas y lo envías.": "The message opens in your email app. You review it and send it.", 
+"Tu borrador está listo.": "Your draft is ready.", 
+"Abrir mi correo": "Open my email", 
+"Escríbeme directamente": "Write to me directly", 
+"deyvidsalvino@gmail.com": "deyvidsalvino@gmail.com", 
+"Copiar correo": "Copy email", 
+"Correo copiado": "Email copied", 
+"Correo seleccionado: cópialo con el teclado": "Email selected: copy it with your keyboard", 
+"Consulta de Odoo de": "Odoo inquiry from", 
+"Secciones": "Sections", 
+"Perfiles": "Profiles", 
+"LinkedIn": "LinkedIn", 
+"GitHub": "GitHub", 
+"Instagram": "Instagram", 
+"TikTok": "TikTok", 
+"© 2026 Deyvids Alvino, desarrollador Odoo en Perú": "© 2026 Deyvids Alvino, Odoo developer in Peru", 
+"Pausar animación": "Pause animation", 
+"Activar animación": "Resume animation", 
+"Volver al inicio": "Back to top", 
+"Hato": "Herd", 
+"Leche": "Milk", 
+"Alimento": "Feed", 
+"Testing": "Testing", 
+"Producción": "Production", 
+"Extracto": "Statement", 
+"Odoo": "Odoo", 
+"Detracción": "Withholding", 
+"Comprobante": "Document", 
+"Con respuesta": "Response received", 
+"Kiosco": "Kiosk", 
+"Sala de espera": "Waiting room"
+};
+const root=document.documentElement,tr=t=>root.lang==='en'?EN[t]??t:t,save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+{const $=i=>document.getElementById(i),texts=[],attrs=[];
+/* Ilustraciones isométricas: cajas [x,y,z,ancho,fondo,alto,color] de atrás hacia delante */
+const C={p:['#B583A8','#7A4D6E','#5A3751'],a:['#F6CB85','#E2A03A','#B87A1E'],w:['#F8F5F9','#D3CBD8','#ABA1B2'],d:['#6B5F75','#4A3E54','#392E42'],g:['#7FD79A','#35B45A','#23853F']};
+const pt=(x,y,z)=>[(x-y)*.866,(x+y)*.5-z];
+/* 'o' dibuja solo el contorno: lo que todavía es plano */
+const iso=(list,view)=>{const all=[],body=list.map(([x,y,z,w,d,h,c])=>[[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],[[x,y+d,z+h],[x+w,y+d,z+h],[x+w,y+d,z],[x,y+d,z]],[[x+w,y,z+h],[x+w,y+d,z+h],[x+w,y+d,z],[x+w,y,z]]].map((f,i)=>{const q=f.map(a=>pt(...a));all.push(...q);
+    return`<path d="M${q.map(a=>a.map(b=>b.toFixed(2)).join(' ')).join('L')}Z" ${c==='o'?'fill="#E2A03A" fill-opacity=".08" stroke="#F0C987" stroke-width=".09" stroke-dasharray=".3 .2" stroke-linejoin="round"':`fill="${C[c][i]}"`}/>`}).join('')).join('');
+  const xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),x=Math.min(...xs),y=Math.min(...ys);
+  return`<svg class="iso" aria-hidden="true" viewBox="${view||[x,y,Math.max(...xs)-x,Math.max(...ys)-y].join(' ')}">${body}</svg>`};
+/* Capturas reales de Odoo por proyecto. `_` guarda la traducción junto al texto */
+{const _=(a,b)=>(EN[a]=b,a);_('Capturas de Odoo 19 con datos de ejemplo.','Odoo 19 screenshots in Spanish, with sample data.');_('Captura ampliada','Enlarged screenshot');_('Cerrar','Close');
+const cap=(...l)=>l.map(([f,a,b],i)=>`<button type="button" class="v-cap" ${i?'hidden':''} aria-label="${_('Ampliar: '+a,'Enlarge: '+b)}"><img src="odoo/${f}.webp?2" width="1792" height="1274" loading="lazy" alt=""></button>`).join('')+(l.length>1?`<div class="v-sel">${l.map(([,a,b],i)=>`<button type="button" aria-pressed="${!i}">${_(a,b)}</button>`).join('')}</div>`:'');
+const hechos=(...l)=>`<ul class="hechos">${l.map(([a,b,c,d])=>`<li><b>${_(a,b)}</b>${_(c,d)}</li>`).join('')}</ul>`;
+const L={
+ pe:cap(['factura','Factura peruana','Peruvian invoice']),
+ banco:cap(['prog','Programación de pagos','Payment schedule'],['rendir','Entregas a rendir','Cash advances']),
+ beaver:hechos(['Del sistema antiguo a Odoo','From the old system to Odoo','Levanté información con el equipo y llevamos a Odoo las funciones que ya usaban en su sistema anterior.','I gathered requirements with the team, and we moved the functions they already used in their previous system to Odoo.'],['Un algoritmo para crear materiales','An algorithm to create materials','Lee el catálogo que compartía el cliente y crea los materiales en Odoo a medida que van llegando.','It reads the catalog shared by the client and creates the materials in Odoo as they come in.'],['Fabricación','Manufacturing','Los procesos de fabricación pasaron a trabajarse en Odoo.','The manufacturing processes moved to Odoo.'],['Facturación electrónica','Electronic invoicing','La emisión de comprobantes electrónicos también quedó dentro de la implementación.','Issuing electronic invoices was also part of the implementation.'])+cap(['import','Carga masiva de productos','Bulk product import']).replace('class="v-cap"','class="v-cap" hidden')+`<div class="v-sel"><button type="button" aria-pressed="true">${_('Qué hice','What I did')}</button><button type="button" aria-pressed="false">${_('Carga masiva de productos','Bulk product import')}</button></div>`,
+ ventas:cap(['crm','Oportunidades','Opportunities'],['pedido','Pedido de venta','Sales order']),
+ fabrica:cap(['segui','Seguimiento del pedido','Order tracking'],['of','Operaciones por taller','Operations by workshop'],['mapa','Mapa de relaciones','Relation map']),
+ cobros:cap(['facturas','Facturas y boletas','Invoices and receipts'],['mapafac','De la factura al pago','From invoice to payment']),
+ planta:hechos(['Un bloque por cada área','One block per area','Cada centro de trabajo aparece en 3D y cambia de color según el estado de sus órdenes.','Each work center appears in 3D and changes color with the status of its orders.'],['Personas en su puesto','People at their stations','Se ve quién está trabajando en cada área. Al tocar a una persona se abre su orden en curso.','You can see who is working in each area. Selecting a person opens their current work order.'],['La ruta del pedido','The order route','Al elegir un pedido se dibuja su recorrido, desde la materia prima hasta el despacho.','Choosing an order draws its path, from raw materials to shipping.'],['Al día sin recargar','Live, without reloading','La vista se actualiza cuando alguien inicia, pausa o termina un trabajo. También tiene pantalla completa para un televisor en planta.','The view updates when someone starts, pauses or finishes a job. It also has a full-screen mode for a TV on the shop floor.']),
+ ave:hechos(['Detracción desde la cotización','Withholding from the quotation','El cálculo se hace en la venta, sin esperar a la factura.','It is calculated on the sale, without waiting for the invoice.'],['El cliente la ve en el documento','The customer sees it on the document','El monto de la detracción sale en los totales de la cotización impresa.','The withholding amount appears in the totals of the printed quotation.'],['La posventa se crea sola','After-sales is created automatically','Cuando una oportunidad llega a la etapa elegida, el CRM abre otra de posventa con el mismo cliente y vendedor, y le programa una actividad.','When an opportunity reaches the chosen stage, the CRM opens an after-sales one with the same customer and salesperson, and schedules an activity.'],['Cada empresa lo configura','Each company sets it up','La etapa que lo activa, el tipo de actividad y los días de plazo se eligen en los ajustes.','The trigger stage, the activity type and the number of days are chosen in the settings.']),
+ tiendas:hechos(['WooCommerce, Shopify y MercadoLibre','WooCommerce, Shopify and MercadoLibre','Conecté cada canal de venta con Odoo a través de sus APIs.','I connected each sales channel to Odoo through its API.'],['Proveedores','Suppliers','Integré también la información de proveedores, para trabajarla desde el mismo sistema.','I also integrated supplier information, so it is handled from the same system.'],['Menos trabajo manual','Less manual work','Los datos se sincronizan y los procesos se automatizan, sin volver a escribir lo mismo en cada plataforma.','Data is synchronized and processes are automated, without typing the same thing into each platform.']),
+ tap:hechos(['Una tarjeta que abre tu perfil','A card that opens your profile','Al acercar la tarjeta NFC a un celular, se abre el perfil digital de la persona.','Holding the NFC card near a phone opens the person\'s digital profile.'],['También con código QR','Also with a QR code','Si el celular no lee NFC, basta con escanear el código.','If the phone does not read NFC, scanning the code is enough.'],['Mi parte','My part','Trabajé en la implementación de TapProfile dentro de Digilab Soluciones.','I worked on the TapProfile implementation at Digilab Soluciones.']),
+ pago:hechos(['Cobro en línea','Online payment','Integré una pasarela para que los pagos se registren en Odoo.','I integrated a gateway so that payments are recorded in Odoo.'],['Unida al punto de venta','Linked to the point of sale','El cobro forma parte de la misma venta, sin llevarlo en un sistema aparte.','The payment is part of the same sale, without keeping it in a separate system.'],['Conectada con el inventario','Connected to inventory','La venta y el stock se trabajan juntos en Odoo.','Sales and stock are handled together in Odoo.']),
+ migra:`<div class="od"><div class="cod"><div><b>Odoo 15</b><pre>&lt;<i></i>tree decoration-muted="state == 'cancel'"&gt;
+<span class="q">  &lt;field name="date_approve"
+         attrs="{'invisible': [('state', '=', 'draft')],
+                 'readonly': [('state', '=', 'done')]}"/&gt;</span>  &lt;field name="amount_total"/&gt;
+&lt;/tree&gt;</pre></div><div><b>Odoo 19</b><pre>&lt;list decoration-muted="state == 'cancel'"&gt;
+<span class="m">  &lt;field name="date_approve"
+         invisible="state == 'draft'"
+         readonly="state == 'done'"/&gt;</span>  &lt;field name="amount_total"/&gt;
+&lt;/list&gt;</pre></div></div></div>`,
+};
+const fig=[...document.querySelectorAll('#idx figure')],items=[...$('idx').children],ro=new ResizeObserver(l=>l.forEach(({target:e,contentRect:q})=>{if(!q.width)return;const z=Math.max(.62,q.width/760);e.style.setProperty('--z',z.toFixed(4));e.style.setProperty('--w',Math.ceil(q.width/z)+'px');e.classList.toggle('chica',q.width<470)}));
+const visor=$('visor');visor.querySelector('button').onclick=()=>visor.close();visor.onclick=e=>{if(e.target===visor)visor.close()};
+fig.forEach(f=>{f.innerHTML=L[f.dataset.p].replace('<div class="od"','<div class="od" aria-hidden="true"');if(f.dataset.p==='migra')ro.observe(f);
+  const c=[...f.querySelectorAll('.v-cap')],t=[...f.querySelectorAll('.v-sel button')];
+  c.forEach(b=>b.onclick=()=>{const g=visor.querySelector('img');g.src=b.firstChild.src;g.alt=b.getAttribute('aria-label').replace(/^[^:]+: /,'');visor.showModal();visor.scrollTo(0,0)});
+  const p=[...f.querySelectorAll('.hechos,.v-cap')];t.forEach((b,i)=>b.onclick=()=>{p.forEach((x,k)=>x.hidden=k!==i);t.forEach((x,k)=>x.setAttribute('aria-pressed',k===i))})});
+const open=(n,shut)=>{items.forEach((li,i)=>{const v=i===n&&!(shut&&li.classList.contains('on'));li.classList.toggle('on',v);li.querySelector('button').setAttribute('aria-expanded',v)});dispatchEvent(new Event('resize'))};
+items.forEach((li,i)=>{const b=li.querySelector('button');b.onclick=()=>{const y=b.getBoundingClientRect().top;open(i,innerWidth<900);scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})};
+  b.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key],o=d&&items[i+d];if(o){e.preventDefault();o.querySelector('button').focus()}}});open(0)}
+
+/* El proceso: un mismo módulo, del problema suelto a la solución en marcha */
+const D=(z=0)=>[0,0,z,6,6,.6,'d'],mod=(z,a,b,c,k=1)=>[[.7,.7,z,2.1,4.6,3*k,a],[3.2,.7,z,2.1,2.1,2*k,b],[3.2,3.2,z,2.1,2.1,1.2*k,c]],ok=z=>[[1.2,1.9,z+3,1.1,2.2,.22,'g'],[3.7,1.2,z+2,1.1,1.1,.22,'g'],[3.7,3.7,z+1.2,1.1,1.1,.22,'g']],server=[D(),[.15,.15,.6,5.7,5.7,.7,'w'],[.8,5.85,.8,.7,.05,.25,'g'],[1.9,5.85,.8,.7,.05,.25,'g'],D(1.3)];
+const stage=[
+ [D(),[.7,.7,.6,2.1,4.6,.02,'o'],[3.2,.7,.6,2.1,2.1,.02,'o'],[3.2,3.2,.6,2.1,2.1,.02,'o'],[3.75,3.75,.6,1,1,1,'a']],
+ [D(),...mod(.6,'o','o','o')],
+ [D(),...mod(.6,'p','w','o')],
+ [D(),...mod(.6,'p','w','a'),...ok(.6)],
+ [...server,...mod(1.9,'p','w','a')],
+ [...server,...mod(1.9,'p','w','a'),[1.2,1.9,4.9,1.1,1.1,.9,'g'],[3.7,1.2,3.9,1.1,1.1,.7,'a']]];
+document.querySelectorAll('.flow li').forEach((li,n)=>{li.style.setProperty('--i',n);li.insertAdjacentHTML('afterbegin',iso(stage[n],'-5.4 -5.3 10.8 11.5'))});
+
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[a-zá-ú]/i.test(n.data)&&!n.parentElement.closest('script,style,#tags,.langs,#pager p,.word')?1:2});
+while(walk.nextNode()){const n=walk.currentNode;texts.push([n,n.data.trim(),n.data])}
+document.querySelectorAll('[aria-label]:not(.langs button)').forEach(e=>attrs.push([e,e.getAttribute('aria-label')]));
+const title=document.title;
+const say=()=>{texts.forEach(([n,k,raw])=>n.data=root.lang==='en'&&EN[k]?raw.replace(k,()=>EN[k]):raw);attrs.forEach(([e,k])=>e.setAttribute('aria-label',tr(k)));document.title=tr(title);$('copied').textContent='';
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.lang===root.lang));paint()};
+const paint=()=>{const k=root.dataset.theme==='dark';$('theme').setAttribute('aria-label',tr(k?'Usar modo claro':'Usar modo oscuro'));document.querySelector('[name=theme-color]').content=k?'#17181D':'#F6F6F8'};
+window.sinTraducir=()=>texts.map(t=>t[1]).concat(attrs.map(a=>a[1])).filter(k=>!(k in EN)&&!/^(DA|PEN|CRM|BCP|BBVA|Interbank|Scotiabank|Odoo 15|productos\.xlsx|(PRD|[A-Z]{1,2}\d*)[-\/]?[\d-]+|S\/ [\d,.]+|WooCommerce|Shopify|MercadoLibre|tree .*|<[^]*)$/.test(k)); // códigos, bancos y XML quedan igual en los dos idiomas
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{if(b.lang===root.lang)return;root.lang=b.lang;save('idioma',b.lang);say();dispatchEvent(new Event('idioma'))});
+let turning;$('theme').onclick=e=>{const next=root.dataset.theme==='dark'?'light':'dark',apply=()=>{root.dataset.theme=next;save('tema',next);paint();dispatchEvent(new Event('tema'))};
+  if(!document.startViewTransition||root.hasAttribute('data-quieto')||matchMedia('(prefers-reduced-motion:reduce)').matches)return apply();
+  const b=$('theme').getBoundingClientRect(),[x,y]=e.detail?[e.clientX,e.clientY]:[b.left+b.width/2,b.top+b.height/2],far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  turning?.skipTransition();root.dataset.themeChange='';const go=turning=document.startViewTransition(apply);let open;
+  go.ready.then(()=>open=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${far}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',fill:'both',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  go.finished.finally(()=>{open?.cancel();if(turning===go){turning=null;delete root.dataset.themeChange}})};
+say();
+const top=document.querySelector('.top'),menu=v=>{top.classList.toggle('show',v);$('burger').setAttribute('aria-expanded',v)};
+$('burger').onclick=()=>menu(!top.classList.contains('show'));$('menu').querySelector('nav').addEventListener('click',()=>menu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('show')){menu(false);$('burger').focus()}});
+document.addEventListener('click',e=>{if(!top.contains(e.target))menu(false)})}
+{const $=i=>document.getElementById(i);
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('mail').textContent);$('copied').textContent=tr('Correo copiado')}
+  catch{getSelection().selectAllChildren($('mail'));$('copied').textContent=tr('Correo seleccionado: cópialo con el teclado')}
+};
+const form=$('form');
+form.oninput=()=>{$('ready').hidden=true};
+form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),q=encodeURIComponent;
+  $('draft').href=`mailto:${$('mail').textContent}?subject=${q(tr('Consulta de Odoo de')+' '+d.get('name'))}&body=${q(d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email'))}`;
+  $('ready').hidden=false;$('draft').focus()};
+const links=[...document.querySelectorAll('.top nav a')],secs=links.map(a=>document.querySelector(a.hash));
+const io=()=>{const y=innerHeight*.4;links.forEach((a,i)=>{const b=secs[i].getBoundingClientRect();if(b.top<=y&&b.bottom>y)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+addEventListener('resize',io);addEventListener('idioma',io);document.fonts.ready.then(io);
+addEventListener('scroll',io,{passive:true});io()}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+/* Ocho estaciones, una por proyecto, unidas por una ruta. Todo depende de un número, `s`:
+   0 es la portada, 1 a 8 cada proyecto y 9 el contacto. Lo que no para depende del tiempo. */
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries,toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const clamp=k=>Math.min(1,Math.max(0,k)),mix=(a,b,k)=>a+(b-a)*k,span=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k)};
+const land=k=>{const t=clamp(k)-1;return 1+2.1*t**3+1.1*t**2};
+const lite=innerWidth<900||matchMedia('(pointer:coarse)').matches;
+const canvas=document.getElementById('c'),scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,1,700);
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:1.75));renderer.toneMapping=T.NeutralToneMapping;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+
+/* Estudio: reflejos y luz */
+{const st=new T.Scene();st.add(new T.Mesh(new T.BoxGeometry(30,16,30),new T.MeshBasicMaterial({color:new T.Color(.36,.35,.38),side:T.BackSide})));
+ for(const[w,h,d,x,y,z,p]of[[16,.1,9,0,7.8,1,7],[.1,9,6,-14.8,2,4,5],[.1,9,3,14.8,2,-3,6],[18,2,.1,0,5,-14.8,4]]){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(p,p,p)}));m.position.set(x,y,z);st.add(m)}
+ const g=new T.PMREMGenerator(renderer);scene.environment=g.fromScene(st,.02).texture;scene.environmentIntensity=.75;g.dispose()}
+const sun=new T.DirectionalLight(0xffffff,2.5),back=new T.DirectionalLight(0xffeedd,1),sky=new T.HemisphereLight(0xffffff,0x80747f,.6);
+sun.position.set(-14,26,14);sun.castShadow=true;sun.shadow.mapSize.setScalar(lite?1024:2048);
+Object.assign(sun.shadow.camera,{left:-24,right:24,top:17,bottom:-15,near:1,far:70});sun.shadow.bias=-.0006;scene.add(sun.target);sun.shadow.normalBias=.04;sun.shadow.radius=5;
+back.position.set(14,10,-18);scene.add(sun,back,sky);
+const floor=new T.Mesh(new T.PlaneGeometry(500,500),new T.ShadowMaterial({opacity:.17}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
+
+/* Materiales y ayudas */
+const mat=(color,roughness=.42,metalness=.05)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const white=mat('#F4F2F5',.38),dark=mat('#29222E',.5,.35),steel=mat('#C2BEC8',.28,.85),plum=mat('#643F5A',.4,.1),gold=mat('#E2A03A',.3,.45),mid=mat('#57505E',.42,.55);
+const OK='#35B45A',WAIT='#F0A22E',OFF='#4A4250',lamp=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+const cache={},box=(w,h,d,r=.06)=>cache[[w,h,d,r]]??=new RoundedBoxGeometry(w,h,d,lite?2:4,Math.min(r,w/2.01,h/2.01,d/2.01));
+const base=mat('#F4F2F5',.38),inlay=mat('#DDD8E0',.55),cyl=(r,h,n=48)=>new T.CylinderGeometry(r,r,h,n);
+const put=(p,g,m,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=sh;p.add(o);return o};
+const group=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
+const pic=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const bar=(g,x,y,w,h,c,r=4)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const face=map=>new T.MeshStandardMaterial({map,roughness:.6,emissive:'#fff',emissiveMap:map,emissiveIntensity:.35});
+
+/* Las ocho estaciones viven siempre en una pista circular. `phase` la hace girar en la portada; al bajar se detiene
+   y la cámara la recorre */
+const RING=27,angle=i=>(157.5-45*i)*Math.PI/180;let phase=0;
+const spots=Array.from({length:8},(_,i)=>[Math.cos(angle(i))*RING,Math.sin(angle(i))*RING]);
+/* Cada proyecto es una isla. Toda la isla se funde en una sola malla con color por vértice, para que sea ligera */
+const land3=mat('#FFFFFF',.86,0);land3.vertexColors=true;const deck=mat('#D9BD92',.85,0);land3.flatShading=true;
+const piece=(g,c,x=0,y=0,z=0,sx=1,sy=sx,sz=sx,rx=0,ry=0,rz=0)=>{g=g.index?g.toNonIndexed():g.clone();for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);
+  g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz)));const n=g.attributes.position.count,q=new T.Color(c),a=new Float32Array(n*3);for(let i=0;i<n;i++)q.toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));return g};
+const loft=(outline,rows,c,n=44)=>{const P=[],at=(k,i)=>{const[f,y]=rows[k],a=i/n*Math.PI*2,[x,z]=outline(a);return[x*f,y,z*f]};for(let k=0;k<rows.length-1;k++)for(let i=0;i<n;i++){const A=at(k,i),B=at(k,i+1),C=at(k+1,i),D=at(k+1,i+1);P.push(...A,...B,...C,...B,...D,...C)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();return piece(g,c)};
+const ball=new T.IcosahedronGeometry(1,1),stone=new T.IcosahedronGeometry(1,0),cone=new T.ConeGeometry(1,1,7),pole=new T.CylinderGeometry(.8,1,1,6),cube=new T.BoxGeometry(1,1,1),G0=.44;
+const grow={
+ palm:(x,z,h=1,t=0)=>{const o=[],lean=.32;let px=x,py=G0,pz=z;for(let i=0;i<5;i++){const k=i/5,nx=x+Math.cos(t)*lean*(k+.2)**2*2.2*h;o.push(piece(pole,i%2?'#8D6240':'#A0734B',(px+nx)/2,py+.24*h,pz,.12*h,.52*h,.12*h,0,0,-(nx-px)/(.5*h)));px=nx;py+=.46*h}
+   for(let i=0;i<7;i++){const a=i/7*6.28+t;for(const[d,y,w]of[[.42,.1,.2],[.95,-.08,.16],[1.36,-.42,.1]])o.push(piece(ball,i%2?'#4E8F57':'#63A566',px+Math.cos(a)*d*h,py+y*h,pz+Math.sin(a)*d*h,.36*h,.05*h,w*h,0,-a,y<-.2?-.75:y<0?-.35:.12))}
+   o.push(piece(ball,'#7A4E2E',px+.12,py-.12*h,pz+.1,.12*h),piece(ball,'#7A4E2E',px-.12,py-.12*h,pz+.05,.12*h));return o},
+ tree:(x,z,h=1,c=['#5E9A58','#74AD63','#4C8650'])=>[piece(pole,'#80573A',x,G0+.4*h,z,.13*h,.9*h,.13*h),piece(ball,c[0],x,G0+1.25*h,z,.66*h,.58*h,.66*h),piece(ball,c[1],x+.42*h,G0+1.02*h,z+.16*h,.42*h),piece(ball,c[2],x-.4*h,G0+1.06*h,z-.1*h,.46*h)],
+ pine:(x,z,h=1)=>[piece(pole,'#6E4B34',x,G0+.2*h,z,.12*h,.5*h,.12*h),...[[.72,.75,.8],[.56,1.2,.75],[.36,1.62,.7]].flatMap(([w,y,k])=>[piece(cone,'#4A7A66',x,G0+y*h,z,w*h,k*h,w*h),piece(cone,'#F2F5F8',x,G0+(y+k*.27)*h,z,w*.56*h,k*.5*h,w*.56*h)])],
+ cactus:(x,z,h=1)=>[piece(pole,'#5F9460',x,G0+.62*h,z,.19*h,1.3*h,.19*h),piece(ball,'#5F9460',x,G0+1.27*h,z,.17*h),piece(pole,'#6DA36B',x+.32*h,G0+.68*h,z,.1*h,.36*h,.1*h,0,0,1.57),piece(pole,'#6DA36B',x+.48*h,G0+.9*h,z,.11*h,.5*h,.11*h),piece(pole,'#6DA36B',x-.3*h,G0+.88*h,z,.1*h,.32*h,.1*h,0,0,1.57),piece(pole,'#6DA36B',x-.44*h,G0+1.08*h,z,.1*h,.44*h,.1*h)],
+ peak:(x,z,h=1,snow=true)=>[piece(cone,'#8A7F86',x,G0+1.15*h,z,1.15*h,2.5*h,1.05*h,0,x),piece(cone,'#A1969B',x+.85*h,G0+.65*h,z+.2,.75*h,1.5*h,.7*h,0,1),...(snow?[piece(cone,'#F4F6F9',x,G0+2.02*h,z,.4*h,.8*h,.37*h,0,x)]:[])],
+ rock:(x,z,h=1,c='#9C9296')=>[piece(stone,c,x,G0+.1,z,.42*h,.34*h,.38*h,.3,x,.2),piece(stone,c,x+.4*h,G0+.04,z+.14,.22*h)],
+ bush:(x,z,h=1,c='#6BA55F')=>[piece(ball,c,x,G0+.12*h,z,.34*h,.28*h,.34*h),piece(ball,c,x+.3*h,G0+.08*h,z+.06,.22*h)],
+ chest:(x,z)=>[piece(cube,'#7B4A2B',x,G0+.24,z,.95,.48,.62,0,.4),piece(cube,'#E2A03A',x,G0+.5,z,.84,.14,.52,0,.4),piece(cube,'#8C5733',x-.12,G0+.86,z-.3,.95,.14,.6,-1.05,.4),piece(ball,'#F0B84E',x+.62,G0+.06,z+.36,.13),piece(ball,'#F0B84E',x+.36,G0+.06,z+.56,.1)]};
+const pink=['#E79AB4','#F2B7C8','#D97F9F'],fall=['#D9823B','#E8A64A','#C4632F'];
+/* orilla, suelo y adornos de cada una; los altos van atrás para no tapar la escena */
+const isles=[
+ ['#E9D3A4','#79A85F',()=>[grow.tree(-3.5,-3.1),grow.tree(3.9,-2.6,1.1),grow.tree(.4,-4.3,.85),grow.bush(-4.2,.9),grow.bush(3.4,3.4),grow.rock(-3.2,3.6)]],
+ ['#CFC3B4','#9DB07A',()=>[grow.peak(-3.2,-3.3,.85),grow.peak(3.1,-3.4,.75),grow.pine(4.3,-1,.7),grow.rock(-4.1,1.6,1.2),grow.rock(3.6,3.2)]],
+ ['#F0DDAE','#93B565',()=>[grow.palm(-3.9,-2.7,1.1,2.6),grow.palm(3.8,-2.9,1.25,.5),grow.palm(-4.3,1.2,.8,3),grow.bush(3.7,3.1),grow.rock(-3.3,3.5,.8)]],
+ ['#E8D6B8','#9FC27E',()=>[grow.tree(-3.7,-2.9,1.15,pink),grow.tree(3.7,-3,1.3,pink),grow.tree(.2,-4.3,.9,pink),grow.bush(-4.1,1.6,1,'#EBA6BC'),grow.bush(3.5,3.3,.9,'#EBA6BC'),grow.rock(4.2,.8,.8)]],
+ ['#E6C58C','#E3BE7D',()=>[grow.cactus(-3.8,-2.6,1.2),grow.cactus(4,-2.2),grow.peak(1.2,-4.3,.6,false),grow.rock(-3.9,2.3,1,'#C28E5E'),grow.rock(3.4,3.4,1.1,'#C28E5E')]],
+ ['#CBD5DC','#F1F5F8',()=>[grow.pine(-3.7,-3,1.25),grow.pine(3.6,-3.2,1.4),grow.pine(-4.3,-.4,.9),grow.pine(4.3,.2,.85),grow.rock(-3.4,3.4,1,'#A9B1BA'),grow.rock(3.5,3.4,.8,'#A9B1BA')]],
+ ['#F0DDAE','#8FBF72',()=>[grow.palm(-3.7,-3,1.3,2.8),grow.palm(4,-2.4,1,.3),grow.chest(3.5,3.3),grow.bush(-4.2,1.2),grow.rock(-3.3,3.5,.9)]],
+ ['#DFC7A0','#C9A75F',()=>[grow.tree(-3.7,-3,1.2,fall),grow.tree(3.8,-2.9,1.05,fall),grow.tree(-.2,-4.3,.95,fall),grow.bush(4.1,1.4,1,'#D9823B'),grow.bush(-3.6,3.3,.9,'#E8A64A'),grow.rock(3.3,3.6,.8)]]];
+const shore=k=>a=>{const q=5.15+.3*Math.sin(3*a+k)+.2*Math.sin(5*a+k*2.3)+.1*Math.sin(9*a+k);return[Math.cos(a)*q,Math.sin(a)*q]};
+const st=spots.map(([x,z],i)=>{const P=group(scene,x,0,z),[sand,soil,deco]=isles[i],o=shore(i*1.7);
+  put(P,mergeGeometries([loft(o,[[0,.44],[.9,.44],[.955,.36],[.965,.2]],soil),loft(o,[[.9,.24],[1.02,.2],[1.1,.06],[1.16,-.12],[1.1,-.7]],sand),...deco().flat()]),land3);
+  put(P,box(5.3,.06,5.3,.03),deck,0,.44,0);return group(P,0,.47,0)});
+/* Mar jade: se pierde en el fondo, con espuma alrededor de cada isla */
+const foam=spots.map(()=>new T.Vector2()),SU={t:{value:0},night:{value:0},isl:{value:foam},ship:{value:new T.Vector2()},rise:{value:1}};
+const sea=new T.Mesh(new T.CircleGeometry(74,72),new T.ShaderMaterial({uniforms:SU,transparent:true,depthWrite:false,vertexShader:'varying vec2 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`
+varying vec2 w;uniform float t,night,rise;uniform vec2 isl[8];uniform vec2 ship;
+void main(){float r=length(w),d=99.;for(int i=0;i<8;i++)d=min(d,length(w-isl[i]));
+ float wob=sin(w.x*.55+t*.5)*.22+sin(w.y*.7-t*.4+w.x*.2)*.22;
+ float shoal=smoothstep(11.5,5.5,d+wob);
+ vec3 deep=mix(vec3(.55,.76,.69),vec3(.016,.05,.05),night),low=mix(vec3(.72,.88,.80),vec3(.04,.125,.115),night),c=mix(deep,low,shoal);
+ float k=d+wob*.8,ring=smoothstep(.17,.05,abs(k-6.55-.25*sin(t*.8)))+.55*smoothstep(.12,.03,abs(k-7.7-.35*sin(t*.8+1.)));
+ float wave=smoothstep(.93,1.,sin(w.y*1.15+sin(w.x*.42+t*.35)*1.7+t*.25))*smoothstep(.25,.75,sin(w.x*.33+w.y*.21)*.5+.5);
+ float wake=smoothstep(2.6,.6,length(w-ship))*.5;
+ c=mix(c,mix(vec3(1.),vec3(.3,.5,.46),night),clamp(ring*.85+wave*.34*smoothstep(9.,20.,r)+wake,0.,.9));
+ float a=smoothstep(66.,30.,r+wob*3.)*rise;gl_FragColor=vec4(c,a*.92);
+ #include <colorspace_fragment>
+}`}));sea.rotation.x=-Math.PI/2;sea.position.y=-.08;sea.renderOrder=-2;scene.add(sea);
+/* La ruta: rodea cada isla por dentro. `course` da el punto de la ruta para un ángulo */
+const course=a=>{let n=9;for(let i=0;i<8;i++){const d=Math.abs(Math.atan2(Math.sin(a-angle(i)),Math.cos(a-angle(i))));n=Math.min(n,d)}const k=Math.exp(-((n/.27)**2)),q=RING-8.6*k;return[Math.cos(a)*q,Math.sin(a)*q]};
+const DN=150,trail=new T.InstancedMesh(new T.BoxGeometry(.62,.05,.2),lamp('#E2A03A'),DN);trail.frustumCulled=false;scene.add(trail);
+const boat=group(scene),hullLine=a=>[Math.cos(a)*(1.55+.35*Math.max(0,Math.cos(a))**3),Math.sin(a)*.62*(1-.25*Math.max(0,Math.cos(a)))];
+put(boat,mergeGeometries([loft(hullLine,[[0,.52],[.86,.52],[.88,.7],[1,.7],[.98,.35],[.74,-.1],[0,-.2]],'#8A5534',28),loft(hullLine,[[1.02,.6],[1.03,.5]],'#E2A03A',28),piece(cube,'#A66B42',-1,.95,0,.8,.55,.8),piece(cube,'#C2182B',-1,1.26,0,.92,.1,.92),piece(pole,'#6B4429',.2,1.6,0,.07,2.5,.07),piece(pole,'#6B4429',.24,2.45,0,.05,1.9,.05,1.57),
+  ...Array.from({length:6},(_,i)=>{const y=.98+i*.25;return piece(cube,i===2||i===3?'#C2182B':'#FBF3E0',.34+Math.sin((i+.5)/6*Math.PI)*.34,y+.1,0,.05,.27,1.75-i*.03,0,0,(i-2.5)*-.2)}),piece(cube,'#C2182B',-.02,2.78,0,.5,.26,.04)]),land3);
+/* Nubes bajas, solo en el horizonte */
+const puffy=mat('#FFFFFF',.95,0),puffs=[],PN=lite?48:84;{let k=7;const rnd=()=>(k=(k*16807)%2147483647)/2147483647;
+  for(let i=0;i<PN;i++){const c=i/6|0,a=c/(PN/6)*Math.PI*2+.2,j=i%6-2.5,size=(1.75-Math.abs(j)*.38)*(.85+rnd()*.35);puffs.push({a:a+j*.034,d:RING+15+(c%3)*3.4+rnd()*.8,size,y:1.5+(c%4)*.9+size*.3,w:c})}}
+const cloud=new T.InstancedMesh(new T.SphereGeometry(1,lite?12:16,lite?8:11),puffy,PN),dummy=new T.Object3D();cloud.castShadow=cloud.receiveShadow=true;cloud.frustumCulled=false;scene.add(cloud);
+
+/* 1. Láctea: el hato identificado, el alimento de los silos y la leche del tanque */
+const pen=group(st[0],-1.35,0,.95);put(pen,box(2.6,.08,3.1,.03),mat('#CFC7B4',.8),0,.04,0);
+for(const[w,d,x,z]of[[2.6,.07,0,1.55],[2.6,.07,0,-1.55],[.07,3.1,-1.3,0]])for(const y of[.32,.62])put(pen,box(w,.06,d,.02),steel,x,y,z);
+for(const[x,z]of[[-1.3,1.55],[0,1.55],[1.3,1.55],[-1.3,0],[-1.3,-1.55],[0,-1.55],[1.3,-1.55]])put(pen,cyl(.05,.78,14),steel,x,.39,z);
+const cows=[[-.25,.95,.25],[.2,0,-.15],[-.3,-.95,.1]].map(([x,z,a],i)=>{const g=group(pen,x,.08,z);g.rotation.y=a;const m=[white,dark,white][i];
+  put(g,box(1.1,.52,.46,.13),m,0,.68,0);put(g,box(.42,.3,.475,.12),i===1?white:dark,-.12,.76,0);for(const lx of[-.4,.4])for(const lz of[-.14,.14])put(g,box(.12,.46,.12,.03),m,lx,.23,lz);
+  const h=group(g,.62,.84,0);put(h,box(.36,.32,.3,.09),m,.08,0,0);put(h,box(.14,.2,.26,.05),mat('#D9B9B0',.6),.26,-.05,0);for(const lz of[-.2,.2])put(h,box(.08,.09,.16,.03),m,-.04,.1,lz);const l=put(h,box(.1,.12,.03,.01),lamp('#E9A93A'),-.03,.05,.29,false);return{h,l}});
+const silos=[[-.05,-1.7,3.1],[1.35,-1.7,2.6]].map(([x,z,h],i)=>{const g=group(st[0],x,0,z);put(g,cyl(.62,h,56),i?white:steel,0,h/2,0);const d=put(g,new T.SphereGeometry(.62,44,18,0,Math.PI*2,0,Math.PI/2),plum,0,h,0);d.scale.y=.6;for(let y=.5;y<h;y+=.6)put(g,cyl(.635,.05,56),mid,0,y,0,false);return g});
+const milk=group(st[0],1.5,0,.95);for(const z of[-.8,.8])for(const x of[-.35,.35])put(milk,box(.12,.6,.12,.03),dark,x,.3,z);
+const mt=put(milk,new T.CapsuleGeometry(.68,1.5,12,48),steel,0,1.12,0);mt.rotation.x=Math.PI/2;put(milk,cyl(.24,.16,36),mid,0,1.83,-.4);put(milk,cyl(.24,.16,36),mid,0,1.83,.5);
+put(milk,box(.05,.76,.2,.02),dark,-.69,1.12,.2);const lev=put(milk,box(.05,.68,.12,.02),lamp('#fff'),-.71,1.12,.2,false);
+const pipe=put(st[0],new T.TubeGeometry(new T.CatmullRomCurve3([[.05,.3,.95],[.4,.3,.95],[.62,.34,.95],[.78,.7,.95],[.9,1,.95]].map(q=>new T.Vector3(...q))),40,.06,14),plum);
+
+/* 2. Chaski: tres servidores que se abren y se cierran, con sus tres entornos encima */
+const racks=[],leds=[];
+for(let k=0;k<3;k++){const g=group(st[1],0,.42+k*.78,0);racks.push(g);
+  put(g,box(4.3,.7,3,.08),k===1?steel:white);put(g,box(4,.5,.1,.03),dark,0,0,1.49);
+  for(let i=0;i<7;i++){put(g,box(.42,.38,.08,.03),mid,-1.68+i*.47,0,1.55);const l=put(g,box(.2,.045,.03,.01),lamp(OK),-1.68+i*.47,-.12,1.6,false);l.material=l.material.clone();leds.push(l.material)}
+  const p=put(g,cyl(.13,.05,24),lamp(OK),1.72,0,1.57,false);p.rotation.x=Math.PI/2}
+const envs=[-1.35,0,1.35].map((x,i)=>{const g=group(racks[2],x,.37,0);put(g,box(1.1,.1,1.6,.04),dark,0,.05,0);
+  put(g,box(.72,.62,.72,.1),[gold,steel,plum][i],0,.42,-.1);put(g,box(.72,.05,.06,.02),lamp([WAIT,'#fff',OK][i]),0,.12,.62,false);return g});
+
+/* 3. Turnos: el kiosco entrega el ticket, la sala llama y la fila avanza */
+const kio=group(st[2],-1.75,0,-.6);put(kio,box(1.35,.16,1.1,.06),dark,0,.08,0);put(kio,box(1.1,2.7,.5,.12),plum,0,1.5,-.1);
+const kf=pic(320,420,g=>{g.fillStyle='#F6F4F7';g.fillRect(0,0,320,420);bar(g,0,0,320,70,'#714B67',0);bar(g,90,28,140,16,'#fff');bar(g,40,120,240,54,'#fff',10);bar(g,60,140,130,14,'#B3AAB7');for(let i=0;i<9;i++)bar(g,40+i%3*84,200+(i/3|0)*50,72,38,'#DDD6E1',8);bar(g,40,360,240,40,'#E2A03A',10)});
+put(kio,new T.PlaneGeometry(.88,1.15),new T.MeshBasicMaterial({map:kf,toneMapped:false}),0,2.08,.155,false);put(kio,box(.72,.1,.12,.03),dark,0,1.22,.16);
+const tk=put(kio,box(.5,.62,.025,.01),white,0,1.1,.2);const tkl=put(tk,box(.3,.06,.01,.004),lamp('#714B67'),0,.02,.016,false);
+const hall=pic(768,480,g=>{g.fillStyle='#2A2030';g.fillRect(0,0,768,480);bar(g,0,0,768,78,'#714B67',0);bar(g,34,30,190,20,'#fff');for(let i=0;i<4;i++){bar(g,30,102+i*92,708,76,'#3A2F41',12);bar(g,58,128+i*92,150,24,'#fff');bar(g,480,130+i*92,200,20,'#A89BB0')}});
+const tv=group(st[2],1,0,-1.75);put(tv,box(.16,2,.16,.04),steel,0,1,-.08);put(tv,box(1.5,.1,.9,.04),steel,0,.05,0);put(tv,box(3.1,2,.14,.08),dark,0,2.55,0);put(tv,new T.PlaneGeometry(2.94,1.84),new T.MeshBasicMaterial({map:hall,toneMapped:false}),0,2.55,.075,false);
+const call=put(tv,box(2.72,.3,.02,.008),new T.MeshBasicMaterial({color:'#E2A03A',transparent:true,opacity:.55,toneMapped:false}),0,2.92,.085,false);
+const desk=put(st[2],box(.8,.9,1.7,.1),white,2.2,.45,1.35),dl=put(st[2],box(.5,.05,.1,.02),lamp(OK),2.2,.93,1.9,false);
+const queue=[0,1,2,3].map(i=>{const g=group(st[2]);put(g,cyl(.27,.62,32),[steel,gold,plum,white][i],0,.33,0);put(g,new T.SphereGeometry(.25,28,18),[steel,gold,plum,white][i],0,.88,0);return g});
+
+/* 4. Conciliación: dos columnas de movimientos que se encuentran; uno espera al contador */
+const slip=c=>pic(384,176,g=>{g.fillStyle='#fff';g.fillRect(0,0,384,176);bar(g,24,26,60,60,c,12);bar(g,104,32,170,16,'#3A3140');bar(g,104,62,110,12,'#B9B1BD');bar(g,24,118,230,12,'#D6D0D9');bar(g,290,112,70,24,c,8)});
+const fa=face(slip('#7A4D6E')),fb=face(slip('#E2A03A')),pairs=[];
+const spine=put(st[3],box(.5,.5,4.9,.1),dark,0,.25,0);
+for(let i=0;i<4;i++){const z=-1.8+i*1.2,mk=(f,x)=>{const g=group(st[3],x,.62,z);put(g,box(1.95,.12,.92,.05),white);const p=put(g,new T.PlaneGeometry(1.84,.82),f,0,.064,0,false);p.rotation.x=-Math.PI/2;p.receiveShadow=true;put(g,box(1.5,.3,.5,.05),mid,0,-.25,0);return g};
+  const l=put(st[3],cyl(.13,.08,28),lamp(OFF),0,.53,z,false);pairs.push({a:mk(fa,-1.6),b:mk(fb,1.6),l})}
+
+/* 5. Detracciones: una parte del total se separa hacia su propia cuenta */
+const pie=group(st[4],-.55,0,.1),A=1.1;
+put(pie,cyl(1.95,.2),dark,0,.1,0);
+const arc=(m,a,n,r=1.75)=>{const g=new T.Group();const o=new T.Mesh(new T.CylinderGeometry(r,r,.62,64,1,false,a,n),m);o.castShadow=o.receiveShadow=true;g.add(o);
+  for(const q of[a,a+n]){const w=new T.Mesh(new T.PlaneGeometry(r,.62),m.clone());w.material.side=T.DoubleSide;w.position.set(Math.sin(q)*r/2,0,Math.cos(q)*r/2);w.rotation.y=q-Math.PI/2;w.castShadow=true;g.add(w)}
+  return g};
+const rest=arc(plum,A+.02,Math.PI*2-A-.04);rest.position.y=.55;pie.add(rest);
+const cut=arc(gold,.04,A-.08);cut.position.y=.55;pie.add(cut);
+put(st[4],box(1.5,.24,2,.08),white,1.75,.12,1.45);const vault=put(st[4],box(1.1,.05,.1,.02),lamp(OK),1.75,.26,2.3,false);
+const paper=pic(420,560,g=>{g.fillStyle='#fff';g.fillRect(0,0,420,560);bar(g,36,40,130,46,'#7A4D6E',8);bar(g,250,46,134,12,'#C9C2CC');bar(g,250,70,90,12,'#C9C2CC');for(let i=0;i<5;i++){bar(g,36,150+i*46,190+i%2*40,14,'#A9A0AE');bar(g,310,150+i*46,74,14,'#6B6070')}g.fillStyle='#E0DAE3';g.fillRect(36,390,348,3);bar(g,36,430,80,80,'#3A3140',6);bar(g,230,440,154,34,'#E2A03A',8)});
+const pf=face(paper),sheet=(p,h=2.6)=>{const g=group(p);put(g,box(h*.75,h,.09,.04),white,0,h/2,0);put(g,new T.PlaneGeometry(h*.71,h*.95),pf,0,h/2,.048,false);return g};
+const inv=sheet(st[4],2.7);inv.position.set(.9,0,-2.1);inv.rotation.x=-.08;
+
+/* 6. OSE: los comprobantes pasan por la validación y salen con respuesta */
+put(st[5],box(5.6,.34,1.7,.1),dark,0,.17,.2);
+for(let i=0;i<13;i++){const r=put(st[5],cyl(.13,1.5,18),steel,-2.55+i*.425,.36,.2);r.rotation.x=Math.PI/2}
+const gate=group(st[5],.1,0,.2);put(gate,box(.6,3.5,.42,.12),white,0,1.75,-1.15);put(gate,box(.6,3.5,.42,.12),white,0,1.75,1.15);put(gate,box(.7,.5,2.75,.14),plum,0,3.45,0);
+const ray=put(gate,box(.05,.05,1.9,.02),lamp('#E9B44C'),.05,1,0,false);const gl=put(gate,cyl(.14,.06,28),lamp(OK),.37,3.45,0,false);gl.rotation.z=Math.PI/2;
+const docs=[0,1,2].map(()=>{const g=sheet(st[5],2.05);g.rotation.y=Math.PI/2*.62;const seal=put(g,cyl(.3,.07,36),lamp(OK),.45,.55,.09,false);seal.rotation.x=Math.PI/2;
+  const tick=put(g,new T.PlaneGeometry(.36,.36),new T.MeshBasicMaterial({transparent:true,toneMapped:false,map:pic(64,64,c=>{c.strokeStyle='#fff';c.lineWidth=9;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(14,34);c.lineTo(27,46);c.lineTo(50,19);c.stroke()})}),.45,.55,.13,false);return{g,seal,tick}});
+
+/* 7. Tesorería: el panel y sus cuentas en volumen, sin cifras */
+const dash=pic(1024,640,g=>{g.fillStyle='#F6F4F7';g.fillRect(0,0,1024,640);bar(g,0,0,1024,62,'#714B67',0);for(let i=0;i<9;i++)bar(g,26+i%3*12,20+(i/3|0)*9,7,6,'#fff',1);bar(g,84,24,120,14,'#fff');bar(g,250,26,70,11,'#C9A9C0');bar(g,344,26,70,11,'#C9A9C0');
+  for(let i=0;i<4;i++){bar(g,30+i*245,90,226,116,'#fff',10);bar(g,50+i*245,112,90,11,'#B3AAB7');bar(g,50+i*245,142,150-i*16,24,'#3A3140',6)}
+  bar(g,30,228,610,382,'#fff',10);g.strokeStyle='#714B67';g.lineWidth=7;g.lineJoin='round';g.beginPath();[430,380,410,320,350,270,290].forEach((y,i)=>g.lineTo(66+i*90,y+40));g.stroke();g.strokeStyle='#E2A03A';g.beginPath();[480,470,430,440,390,400,360].forEach((y,i)=>g.lineTo(66+i*90,y+60));g.stroke();
+  bar(g,660,228,336,382,'#fff',10);for(let i=0;i<6;i++){bar(g,684,256+i*57,30,30,['#714B67','#E2A03A','#35B45A'][i%3],8);bar(g,730,264+i*57,150-i%2*30,13,'#A9A0AE');bar(g,918,264+i*57,54,13,'#6B6070')}});
+const mon=group(st[6],0,0,-1.35);put(mon,box(4.9,3.1,.16,.09),dark,0,2.2,0);put(mon,new T.PlaneGeometry(4.68,2.9),new T.MeshBasicMaterial({map:dash,toneMapped:false}),0,2.2,.085,false);
+put(mon,box(.5,.9,.2,.05),steel,0,.45,-.1);put(mon,box(2,.1,1.1,.05),steel,0,.05,0);
+const cols=[.7,1.15,.85,1.5,1.2].map((h,i)=>{const g=group(st[6],-1.8+i*.9,0,1.25);put(g,box(.74,.1,1.3,.04),dark,0,.05,0);const m=put(g,box(.52,1,.72,.07),[white,plum,white,gold,plum][i],0,.5,0);return{m,h}});
+
+/* 8. Migración: los módulos saltan de la versión 17 a la 19 */
+const num=t=>new T.MeshBasicMaterial({transparent:true,toneMapped:false,map:pic(256,160,g=>{g.fillStyle='#fff';g.font='700 130px "Hanken Grotesk",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,88)})});
+const low=put(st[7],box(2.3,.9,3.6,.12),mid,-1.35,.45,0),top=put(st[7],box(2.3,1.9,3.6,.12),plum,1.35,.95,0);
+let n17,n19;document.fonts.load('700 130px "Hanken Grotesk"').catch(()=>{}).then(()=>{n17=put(st[7],new T.PlaneGeometry(1.25,.78),num('17'),-1.35,.45,1.81,false);n19=put(st[7],new T.PlaneGeometry(1.9,1.19),num('19'),1.35,.95,1.81,false);dirty=true});
+const mods=[0,1,2,3,4,5].map(i=>put(st[7],box(.66,.66,.66,.1),[white,gold,steel][i%3]));
+
+/* Rótulos sobre la escena */
+const tagBox=document.getElementById('tags'),v=new T.Vector3();
+const tags=[[1,'Hato',0,-2.3,1.5,.6],[1,'Leche',0,1.7,2.6,1.1],[1,'Alimento',0,.3,4.1,-1.5],[2,'Desarrollo',1,-1.35,4,0],[2,'Testing',1,0,4,0],[2,'Producción',1,1.35,4,0],[4,'Extracto',3,-1.6,1.05,-2.3],[4,'Odoo',3,1.6,1.05,-2.3],[5,'Detracción',4,1.1,1.5,1.3],[6,'Comprobante',5,-2.1,3,.2],[6,'Con respuesta',5,2.2,3,.2],[3,'Kiosco',2,-1.75,3.5,-.6],[3,'Sala de espera',2,1,4.1,-1.5]]
+  .map(([at,t,i,x,y,z])=>{const el=document.createElement('span');el.textContent=tr(t);tagBox.append(el);return{at,el,t,i,o:new T.Vector3(x,.47+y,z)}});
+
+/* Día y noche: `night` va de 0 a 1 y baja las luces del estudio; las lámparas y pantallas quedan encendidas */
+let night=root.dataset.theme==='dark'?1:0;
+const duo=[[puffy.color,'#F4F5F9','#5D606C'],[land3.color,'#B9B2AB','#A9ABB8'],[deck.color,'#D9BD92','#6B5546'],[puffy.emissive,'#1A1B20','#1E2026'],[base.color,'#F4F4F7','#4A4D5A'],[inlay.color,'#DCDDE4','#363944'],[white.color,'#F4F4F7','#D9DAE2'],[dark.color,'#27272A','#3A3D49'],[mid.color,'#52525B','#737685'],[plum.color,'#643F5A','#96618A'],[sun.color,'#ffffff','#DEE0F0'],[back.color,'#ffeedd','#D9CBD8']].map(([c,a,b])=>[c,new T.Color(a),new T.Color(b)]);
+const light=n=>{duo.forEach(([c,a,b])=>c.lerpColors(a,b,n));sun.intensity=mix(2.5,1.15,n);back.intensity=mix(1,1.7,n);sky.intensity=mix(.6,.3,n);scene.environmentIntensity=mix(.75,.42,n);floor.material.opacity=mix(.17,.5,n)};light(night);
+addEventListener('tema',()=>dirty=true);
+const names=['Láctea agropecuaria','Chaski','Turnos y tickets','Conciliación con IA','Detracciones','Facturación OSE','Tesorería OWL','Migración 17 a 19'],pager=document.getElementById('pager');
+let page=-1;const dots=names.map((_,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>jump(i+1);document.getElementById('dots').append(b);return b});
+const count=i=>`${tr('Proyecto')} ${i} ${tr('de')} 8`;
+const turnTo=i=>{if(i===page)return;page=i;pager.classList.toggle('on',i>0);dots.forEach((b,j)=>{b.className=j<i?'past':'';b.title=tr(names[j]);b.setAttribute('aria-label',`${count(j+1)}: ${tr(names[j])}`);j===i-1?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+  if(i>0){document.getElementById('pname').textContent=tr(names[i-1]);document.getElementById('pnum').textContent=count(i);document.getElementById('prev').setAttribute('aria-disabled',i===1)}};
+const jump=i=>scrollTo({top:i>8?document.querySelector('.more').getBoundingClientRect().top+scrollY:marks[i],behavior:still?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>page>1&&jump(page-1);document.getElementById('next').onclick=()=>jump(page+1);
+
+/* Cámara: hacia dónde mira, giro, altura y distancia en cada parada */
+const shot=(s,W,H)=>{const a=W/H,narrow=W<900;
+  if(s===0){const O=around(),rx=narrow?Math.min(W/2-32,O.R*1.12):Math.min(O.R*1.6,W/2-110);return[0,0,0,0,narrow?.98:.52+Math.min(1,Math.max(0,(1.6-a)/.27))*.17,H*RING/(.4617*rx)]}
+  if(s===9)return narrow?[0,0,0,-.95,.5,Math.max(105,94/a)]:[0,0,0,-.3,.42,Math.max(150,300/a)];
+  const[x,z]=spots[s-1],t=[-.36,-.5,.34,.42,-.38,.5,-.36,.4][s-1];return[x,1.55,z,t,[.42,.36,.34,.62,.52,.36,.3,.38][s-1],narrow?Math.max(33,16.5/a):Math.max(27,43/a)]};
+let W=1,H=1,dirty=true,marks=[];
+const steps=[document.getElementById('inicio'),...document.querySelectorAll('.step'),document.getElementById('contacto')];
+function layout(){W=innerWidth;H=canvas.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
+  marks=steps.map((e,i)=>{const r=e.getBoundingClientRect(),y=r.top+scrollY;return i===0?0:W<900?y:i===9?y+(r.height-innerHeight)/2:y+r.height/2-innerHeight/2});dirty=true}
+const at=y=>{let i=0;while(i<marks.length-1&&marks[i+1]<=y)i++;return i>=marks.length-1?9:i+clamp((y-marks[i])/(marks[i+1]-marks[i]))};
+new ResizeObserver(layout).observe(document.querySelector('main'));addEventListener('resize',layout);addEventListener('scroll',()=>dirty=true,{passive:true});
+/* El ancla de cada proyecto deja la cámara en su sitio */
+document.querySelectorAll('a[href="#proyectos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#proyectos');scrollTo({top:marks[1],behavior:still?'auto':'smooth'});const h=steps[1].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}));
+
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches||new URLSearchParams(location.search).has('quieto');
+addEventListener('idioma',()=>{tags.forEach(g=>g.el.textContent=tr(g.t));page=-1;label()});
+const btn=document.getElementById('pause'),label=()=>{btn.textContent=tr(still?'Activar animación':'Pausar animación');dirty=true};btn.onclick=()=>{still=!still;label()};label();
+let time=2.6,last=0,cur=null,px=0,py=0,mx=0,my=0,held=false,cruise=2.2,frameDt=0,born=still?1:0;
+/* Cada escena se arma por piezas al llegar y se desarma al irse. En la portada y el contacto se ven las ocho */
+const parts=st.map(g=>[...g.children].map(o=>{const w=new T.Group();g.add(w);w.add(o);return w}));
+const emb=document.querySelector('.emblem'),orbit=document.querySelector('.orbit');
+const around=()=>{const E=emb.getBoundingClientRect(),R=E.width/2;return{x:E.left+R,y:E.top+R,R}};
+const stops=names.map((n,i)=>{const b=document.createElement('button');b.type='button';b.append(document.createElement('span'));b.onclick=()=>jump(i+1);orbit.append(b);return b});
+const naming=()=>stops.forEach((b,i)=>{b.firstChild.textContent=tr(names[i]);b.setAttribute('aria-label',tr(names[i]))});naming();addEventListener('idioma',naming);
+for(const[e,v]of[['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])orbit.addEventListener(e,()=>held=v);
+const place=(t,s,q)=>{const home=1-span(.08,.5,s),end=span(8.35,8.85,s),all=Math.max(home,end),grow=W<900?mix(1,1.3,home):mix(1,1.08,home),heroTop=document.getElementById('inicio').getBoundingClientRect().top;
+  const bump=a=>still?0:.55*Math.sin(Math.PI*clamp((clock()-hit-.05-Math.abs(Math.sin(a/2-Math.PI/4))*.35)/.55))*1.3;
+  st.forEach((g,i)=>{const P=g.parent,n=i+1,a=angle(i)-phase,b=still?1:clamp(born*1.9-i*.12),here=span(n-.72,n-.1,s)*(1-span(n+.45,n+.85,s)),k=Math.max(all*b,here);
+    spots[i][0]=Math.cos(a)*RING;spots[i][1]=Math.sin(a)*RING;
+    P.position.set(spots[i][0],bump(a)*home-(1-clamp(k*2.5))*1.5,spots[i][1]);P.rotation.y=still?0:Math.sin(t*.4+i)*.07*home;P.scale.setScalar(Math.max(.001,land(clamp(k*2.6))*grow));
+    const N=parts[i].length;parts[i].forEach((w,j)=>{const e=clamp((k-.22-j/N*.48)/.3),u=land(e);w.position.y=(1-u)*3.2;w.scale.setScalar(Math.max(.001,clamp(e*2.2)));w.rotation.y=(1-u)*.5})});
+  /* el barco navega solo en la portada; al bajar, viaja contigo de isla en isla */
+  const sail=s<.02?(cruise-=still?0:frameDt*Math.PI*2/70):null,goalA=angle(clamp((s-1)/7)*7)-.22,A=s<.02?cruise:cruise+Math.atan2(Math.sin(goalA-cruise),Math.cos(goalA-cruise))*span(.02,.8,s);
+  const spin=(x,z,p)=>[x*Math.cos(p)+z*Math.sin(p),z*Math.cos(p)-x*Math.sin(p)],[bx,bz]=spin(...course(A),phase),[nx,nz]=spin(...course(A-.02),phase),rise=still?1:land(clamp(born*1.6-.5));
+  boat.position.set(bx,.05+Math.sin(t*1.6)*.07,bz);boat.rotation.set(Math.sin(t*1.1)*.05,-Math.atan2(nz-bz,nx-bx),Math.sin(t*1.4)*.04);boat.scale.setScalar(Math.max(.001,rise*mix(1.05,1.75,all)));
+  SU.t.value=t;SU.night.value=night;SU.rise.value=still?1:clamp(born*2);SU.ship.value.set(bx,bz);spots.forEach(([x,z],i)=>foam[i].set(x,z));
+  for(let i=0;i<DN;i++){const a=i/DN*Math.PI*2,[x,z]=spin(...course(a),phase),[x2,z2]=spin(...course(a+.01),phase);dummy.position.set(x,.02,z);dummy.rotation.set(0,-Math.atan2(z2-z,x2-x),0);dummy.scale.setScalar(Math.max(.001,(still?1:clamp(born*3-i/DN))*mix(.8,1.25,all)*clamp(Math.hypot(x-bx,z-bz)-1.6)));dummy.updateMatrix();trail.setMatrixAt(i,dummy.matrix)}trail.instanceMatrix.needsUpdate=true;dummy.rotation.set(0,0,0);
+  puffs.forEach((c,i)=>{const a=c.a-phase*.6+t*.004,e=still?1:land(clamp(born*2.4-(i%PN)/PN*1.2)),w=still?1:1+Math.sin(t*.7+c.w)*.045;dummy.position.set(Math.cos(a)*c.d,c.y+bump(a)*.6,Math.sin(a)*c.d);const n=all*span(.35,-.05,Math.sin(a));{const z=Math.max(.001,c.size*e*w*n*mix(1.12,1,all));dummy.scale.set(z,z*mix(.7,.82,all),z)};dummy.updateMatrix();cloud.setMatrixAt(i,dummy.matrix)});cloud.instanceMatrix.needsUpdate=true;
+
+  /* la sombra sigue a la cámara para verse nítida de cerca */
+  const wide=clamp((q[5]-30)/70),m=mix(17,36,wide);sun.target.position.set(q[0],0,q[2]);sun.position.set(q[0]-28,52,q[2]+28);Object.assign(sun.shadow.camera,{left:-m,right:m,top:m,bottom:-m,near:1,far:140});sun.shadow.camera.updateProjectionMatrix();
+  /* textos de la portada y botones de cada estación */
+  const show=(1-span(.05,.3,s)).toFixed(2);emb.style.opacity=words.style.opacity=show;words.style.visibility=show==='0.00'?'hidden':'';
+  camera.updateMatrixWorld();if(home<.9){orbit.style.visibility='hidden';return}orbit.style.visibility='';
+  st.forEach((g,i)=>{const B=stops[i];v.set(spots[i][0],1.2,spots[i][1]).project(camera);const d=(spots[i][1]/RING+1)/2,w=mix(.3,.6,d)*around().R;B.style.width=B.style.height=w.toFixed(1)+'px';B.style.transform=`translate(${((v.x+1)/2*W-w/2).toFixed(1)}px,${((1-v.y)/2*H-heroTop-w/2).toFixed(1)}px)`;B.firstChild.style.opacity=(span(.36,.48,d)*clamp(born*3-2)).toFixed(2)})};
+const words=document.querySelector('.intro');
+if(!lite)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const c1=new T.Color(),set=(m,c)=>m.color.set(c);
+
+/* Nombre en 3D con la letra del menú. Cada letra sale disparada como un puño, entera y con su brazo de goma detrás:
+   "Deyvids" por la izquierda y "Alvino" por la derecha. Los brazos se tensan, vuelven de golpe y las dos mitades chocan;
+   ahí despierta el Gear 5 y cae el sombrero. Un clic repite todo */
+let hit=still?0:-9;const clock=()=>performance.now()/1000;
+{const btn=document.getElementById('hat'),name=btn.closest('.name'),cv=document.getElementById('goma'),hero=document.getElementById('inicio');
+const gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.1,80);gl.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:2));gl.toneMapping=T.NeutralToneMapping;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;cam.position.z=18;
+{const p=new T.PMREMGenerator(gl);sc.environment=p.fromScene(new RoomEnvironment(),.03).texture;sc.environmentIntensity=.55;p.dispose()}
+const key=new T.DirectionalLight('#FFF6E8',2.3),rim=new T.DirectionalLight('#DDE6FF',1);key.position.set(-3.5,6,8);rim.position.set(5,2,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=5;key.shadow.normalBias=.03;Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-4,near:1,far:24});sc.add(key,rim);
+const weave=pic(1024,512,c=>{c.fillStyle='#D9A441';c.fillRect(0,0,1024,512);for(let y=0;y<32;y++)for(let x=0;x<64;x++){const o=(x+y)%2,n=Math.sin(x*12.9+y*78.2)*9;c.fillStyle=`hsl(${41+n*.35} ${70+n}% ${(o?68:55)+n*.6}%)`;c.beginPath();c.roundRect(x*16+1,y*16+(o?1:3),14,o?14:10,4);c.fill()}
+  c.fillStyle='#7A4E1455';for(let y=0;y<32;y+=2)c.fillRect(0,y*16,1024,1.6)});weave.wrapS=weave.wrapT=T.RepeatWrapping;weave.repeat.set(3,1);
+const straw=new T.MeshStandardMaterial({map:weave,bumpMap:weave,bumpScale:2.2,roughness:.82,side:T.DoubleSide}),hat=new T.Group();sc.add(hat);
+const turn=(pts,m,n=70)=>{const q=new T.SplineCurve(pts.map(a=>new T.Vector2(...a))).getPoints(n);q.forEach(a=>a.x=Math.max(0,a.x));const o=new T.LatheGeometry(q,120),P=o.attributes.position;
+  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),R=Math.hypot(x,z),a=Math.atan2(z,x),k=clamp((R-.58)/.6);P.setY(i,P.getY(i)+k*(.045*Math.sin(a*3+.6)+.02*Math.sin(a*7)))}
+  o.computeVertexNormals();const h=new T.Mesh(o,m);hat.add(h);return h};
+turn([[1.17,-.03],[1.05,-.055],[.85,-.05],[.68,-.02],[.57,.02],[.545,.14],[.53,.3],[.47,.47],[.34,.59],[.17,.64],[0,.65]],straw);
+turn([[.572,.035],[.572,.1],[.566,.17],[.556,.235]],new T.MeshStandardMaterial({color:'#C2182B',roughness:.6,side:T.DoubleSide}),14);
+{const m=new T.MeshStandardMaterial({color:'#E3B65A',roughness:.85}),n=150,o=new T.InstancedMesh(new T.CylinderGeometry(.005,.009,.1,5),m,n),q=new T.Object3D();for(let i=0;i<n;i++){const a=i/n*6.283,w=.045*Math.sin(-a*3+.6)*-1;q.position.set(Math.cos(a)*1.18,-.03+.045*Math.sin(a*3+.6)+.02*Math.sin(a*7),Math.sin(a)*1.18);q.rotation.set(0,-a+Math.sin(i*7)*.7,Math.PI/2+Math.sin(i*13)*.35);q.updateMatrix();o.setMatrixAt(i,q.matrix)}hat.add(o)}
+const stage=new T.Group();sc.add(stage);stage.add(hat);
+
+/* --- Letras: se traza el contorno de cada una con la fuente real y se le da volumen y bisel --- */
+const FONT='"Hanken Grotesk",system-ui,sans-serif',RES=300,DEPTH=.24;
+const trace=ch=>{const W=RES*1.3|0,H=RES*1.5|0,OX=RES*.15,OY=RES*1.05,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=W;c.height=H;g.font=`800 ${RES}px ${FONT}`;g.fillText(ch,OX,OY);
+  const D=g.getImageData(0,0,W,H).data,v=(x,y)=>D[(y*W+x)*4+3]/255,next=new Map(),at=new Map(),L=.5;
+  const edge=(x,y,s)=>{const[k,p]=s==='T'?[`h${x},${y}`,()=>[x+(L-v(x,y))/(v(x+1,y)-v(x,y)),y]]:s==='B'?[`h${x},${y+1}`,()=>[x+(L-v(x,y+1))/(v(x+1,y+1)-v(x,y+1)),y+1]]:s==='L'?[`v${x},${y}`,()=>[x,y+(L-v(x,y))/(v(x,y+1)-v(x,y))]]:[`v${x+1},${y}`,()=>[x+1,y+(L-v(x+1,y))/(v(x+1,y+1)-v(x+1,y))]];if(!at.has(k))at.set(k,p());return k};
+  const SEG={1:['BL'],2:['RB'],4:['TR'],8:['LT'],3:['RL'],6:['TB'],12:['LR'],9:['BT'],14:['LB'],13:['BR'],11:['RT'],7:['TL'],5:['BL','TR'],10:['LT','RB']};
+  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const n=(v(x,y)>L)*8+(v(x+1,y)>L)*4+(v(x+1,y+1)>L)*2+(v(x,y+1)>L);for(const[a,b]of SEG[n]||[])next.set(edge(x,y,a),edge(x,y,b))}
+  const loops=[];while(next.size){const s=next.keys().next().value,q=[];let k=s;while(next.has(k)){q.push(at.get(k));const n=next.get(k);next.delete(k);k=n}if(q.length>12)loops.push(q)}
+  /* contorno limpio: se quitan puntos sobrantes y se reparten otros para que la goma doble suave */
+  const far=(p,a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return l<1e-6?Math.hypot(p[0]-a[0],p[1]-a[1]):Math.abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/l};
+  const thin=q=>{let m=0,j=0;for(let i=1;i<q.length-1;i++){const d=far(q[i],q[0],q[q.length-1]);if(d>m){m=d;j=i}}return m>.32?[...thin(q.slice(0,j+1)).slice(0,-1),...thin(q.slice(j))]:[q[0],q[q.length-1]]};
+  const clean=loops.map(q=>{const h=q.length>>1,r=[...thin(q.slice(0,h+1)).slice(0,-1),...thin([...q.slice(h),q[0]]).slice(0,-1)],o=[];r.forEach((p,i)=>{const n=r[(i+1)%r.length],k=Math.max(1,Math.ceil(Math.hypot(n[0]-p[0],n[1]-p[1])/(RES*.035)));for(let j=0;j<k;j++)o.push(new T.Vector2((p[0]+(n[0]-p[0])*j/k-OX)/RES,(OY-p[1]-(n[1]-p[1])*j/k)/RES))});return o});
+  const outer=clean.filter(q=>T.ShapeUtils.area(q)>0),holes=clean.filter(q=>T.ShapeUtils.area(q)<0),inside=(p,q)=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i].y>p.y)!==(q[j].y>p.y)&&p.x<(q[j].x-q[i].x)*(p.y-q[i].y)/(q[j].y-q[i].y)+q[i].x)r=!r;return r};
+  const shapes=outer.map(q=>{const s=new T.Shape(q);s.holes=holes.filter(h=>inside(h[0],q)).map(h=>new T.Path(h));return s}),w=g.measureText(ch).width/RES;
+  const e=new T.ExtrudeGeometry(shapes,{depth:DEPTH,steps:1,bevelEnabled:true,bevelThickness:.014,bevelSize:.009,bevelOffset:-.004,bevelSegments:lite?1:2});e.translate(-w/2,0,-DEPTH);
+  /* la cara del frente queda plana de verdad; el bisel y el costado llevan el color claro */
+  const geo=toCreasedNormals(e,.7),n=geo.attributes.normal,cap=new Float32Array(n.count);for(const q of e.groups)if(q.materialIndex===0)for(let i=q.start;i<q.start+q.count;i++){cap[i]=1;n.setXYZ(i,0,0,Math.sign(n.getZ(i))||1)}geo.setAttribute('aCap',new T.BufferAttribute(cap,1));return{geo,w}};
+/* uE: cuánto se alarga el borde de atrás (uK, -1 izquierda o 1 derecha) hasta afinarse en el brazo. El resto de la letra no se toca */
+const BEND=`uniform vec2 uC;uniform float uE,uK;varying vec2 vQ;varying float vSide;
+vec3 rubber(vec3 p){float m=smoothstep(0.,.1,p.x*uK-uC.x);p.x+=uK*uE*m;p.y=mix(p.y,uC.y+(p.y-uC.y)*.3,m*min(1.,uE*3.));p.z-=m*min(.12,uE*.4);return p;}`;
+const tone={cF:{value:new T.Color()},cS:{value:new T.Color()},uT:{value:0}},TONE={light:['#1B1320','#8A5C7E'],dark:['#F8F4F9','#8F6585']};
+const rubberize=(m,U)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,tone);
+  s.vertexShader='attribute float aCap;'+BEND+'\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=rubber(position);vQ=position.xy;vSide=1.-aCap;');
+  s.fragmentShader='uniform vec3 cF,cS;uniform float uG,uH,uT;varying vec2 vQ;varying float vSide;float wG,wH;\n'+s.fragmentShader
+   .replace('#include <color_fragment>',`float lv=(vQ.y+.24)/.98+.03*sin(vQ.x*9.);wH=smoothstep(0.,.1,uH*1.12-lv);wG=smoothstep(0.,.1,uG*1.12-lv);
+vec3 kc=mix(cF,cS,vSide);kc=mix(kc,mix(vec3(.012,.006,.012),vec3(.10,.004,.012),vSide),wH);kc=mix(kc,mix(vec3(.96,.95,.99),vec3(.42,.012,.045),vSide),wG);diffuseColor.rgb=kc;`)
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(mix(.42,.12,wH),.34,wG);')
+   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+{float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.2),hk=wH*(1.-wG);totalEmissiveRadiance+=hk*(vec3(.9,.03,.08)*(fr*.9+vSide*.35)+vec3(1.,.05,.1)*exp(-abs(uH*1.12-lv)*22.));
+totalEmissiveRadiance+=wG*(1.-vSide)*vec3(.16,.15,.19)+vec3(1.,.82,.8)*exp(-abs(uG*1.12-lv)*18.)*step(.02,uG)*step(uG,.98);}`)};return m};
+const shade=U=>{const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=BEND+'\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=rubber(position);vQ=position.xy;vSide=0.;')};return m};
+const abc=[],WORD='Deyvids Alvino';let HX=-2.7,HYT=.7,em=1,two=null;
+/* brazo de goma: un tubo curvo desde la letra (uA) hasta fuera de la pantalla (uZ) */
+const tube=new T.CylinderGeometry(1,1,1,lite?10:14,lite?26:40,true),ARM=U=>{const m=new T.MeshStandardMaterial({color:'#fff',roughness:.34});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader=`varying float vA;uniform vec3 uA,uZ;uniform float uBow,uWob,uR;vec3 curve(float u){return mix(uA,uZ,u)+vec3(0.,uBow*4.*u*(1.-u)+uWob*sin(u*9.4248)*(1.-u),0.);}\n`+s.vertexShader
+   .replace('#include <beginnormal_vertex>','float au=position.y+.5;vec3 tg=normalize(curve(au+.01)-curve(au-.01)),nn=normalize(vec3(tg.y,-tg.x,0.));vec3 objectNormal=nn*position.x+vec3(0.,0.,1.)*position.z;')
+   .replace('#include <begin_vertex>','float rr=uR*(.62+.75*exp(-au*9.)*0.+.3*au+.25);vA=au;vec3 transformed=curve(au)+(nn*position.x+vec3(0.,0.,1.)*position.z)*rr;');
+  s.fragmentShader='varying float vA;uniform vec3 uA,uZ;uniform float uR;\n'+s.fragmentShader.replace('#include <color_fragment>','float hk=1.-smoothstep(uR*3.,uR*11.,vA*distance(uA,uZ));diffuseColor.rgb=mix(vec3(.62,.018,.035),vec3(.012,.006,.012),hk);')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.42,.14,hk);')};return m};
+const build=()=>{const made={};[...WORD].forEach(ch=>{if(ch===' ')return;const{geo,w}=made[ch]??=trace(ch),i=abc.length,k=i<7?-1:1,U={uC:{value:new T.Vector2(w/2-.1,.3)},uE:{value:0},uK:{value:k},uG:{value:0},uH:{value:0}},o=new T.Mesh(geo,rubberize(new T.MeshStandardMaterial({color:'#fff',roughness:.4,metalness:.05}),U));
+  o.customDepthMaterial=shade(U);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.visible=false;
+  const V={uA:{value:new T.Vector3()},uZ:{value:new T.Vector3()},uBow:{value:0},uWob:{value:0},uR:{value:.1}},arm=new T.Mesh(tube,ARM(V));arm.frustumCulled=false;arm.visible=false;stage.add(o,arm);
+  /* las de adentro salen primero */
+  const n=k<0?6-i:i-7;abc.push({o,U,V,arm,ch,w,i,k,n,at:.12+n*.075+(k>0?.035:0),hov:0,joined:0})})};
+/* una línea en computadora; dos en pantallas angostas */
+const place3=()=>{if(!abc.length)return;two=innerWidth<900;const m=document.createElement('canvas').getContext('2d');m.font=`800 200px ${FONT}`;const rows=two?[['Deyvids',0],['Alvino',7]]:[[WORD,0]],TR=-.03,len=t=>m.measureText(t).width/200+TR*(t.length-1);
+  em=6.1/Math.max(...rows.map(([t])=>len(t)));if(two)em=Math.min(em,1.75);rows.forEach(([t,from],r)=>{const L=len(t);let k=from;[...t].forEach((ch,j)=>{if(ch===' ')return;const a=abc[k++],x0=len(t.slice(0,j+1))-m.measureText(ch).width/200;a.x=(x0+a.w/2-L/2)*em;a.y=two?(r?-1.42:.12)*1:-.36*em;})});HX=abc[0].x-.1*em;HYT=abc[0].y+.7*em;shown=''};
+
+/* --- Vapor de Gear 5: nubes suaves, del mismo estilo que las del cielo --- */
+const NP=lite?70:120,fluff=new T.InstancedMesh(new T.SphereGeometry(1,18,14),new T.MeshStandardMaterial({color:'#FFFFFF',roughness:.95}),NP),q3=new T.Object3D(),bits=Array.from({length:NP},()=>({t:-9,l:1}));let turnP=0;fluff.frustumCulled=false;stage.add(fluff);
+const puff=(x,y,n,s=1)=>{const t=clock();for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.7,v=(.35+Math.random()*.45)*s,l=.6+Math.random()*.4,r=(.09+Math.random()*.07)*s;
+  for(const[dx,dy,k]of[[0,0,1],[-.95,-.25,.7],[.95,-.3,.76],[.2,.5,.72]])Object.assign(bits[turnP=(turnP+1)%NP],{t,l,x:x+Math.cos(a)*.32*s+dx*r,y:y+Math.sin(a)*.26*s+dy*r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:r*k})}};
+
+/* Descarga de haki alrededor del nombre: rayos negros afilados con resplandor carmesí */
+const haki=(()=>{const cv=document.getElementById('haki'),g=cv.getContext('2d'),box=cv.parentNode;let w=0,h=0,cx=0,cy=0,nw=0,nh=0,bolts=[],next=0;const rn=Math.random;
+  const fit=()=>{const R=box.offsetWidth/2;w=Math.min(R*3.1,innerWidth);h=R*2.4;const d=Math.min(devicePixelRatio,1.5);cv.width=w*d;cv.height=h*d;cv.style.cssText=`width:${w}px;height:${h}px;margin:${-R*.4}px 0 0 ${-w/2}px`;g.setTransform(d,0,0,d,0,0);nw=name.offsetWidth/2;nh=name.offsetHeight/2;cx=w/2;cy=name.offsetTop+nh+R*.4;const e=(cy+nh)/h*100;cv.style.maskImage=`linear-gradient(#000 ${(e-9).toFixed(0)}%,#0000 ${(e+3).toFixed(0)}%)`};
+  const zig=(x,y,a,len,n)=>{const q=[[x,y]];for(let i=1;i<=n;i++){const k=i/n,o=(i%2?1:-1)*rn()*len*.15*(1-k*.5);q.push([x+Math.cos(a)*len*k-Math.sin(a)*o,y+Math.sin(a)*len*k+Math.cos(a)*o])}return q};
+  const blade=(q,wd)=>{const L=[],D=[];q.forEach((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,s=wd*(1-i/(q.length-1))**.8;L.push([p[0]-(b[1]-a[1])/l*s,p[1]+(b[0]-a[0])/l*s]);D.unshift([p[0]+(b[1]-a[1])/l*s,p[1]-(b[0]-a[0])/l*s])});g.beginPath();[...L,...D].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
+  const add=(now,big)=>{const a=-rn()*(Math.PI+.5)+.25,ed=Math.min(nw/Math.max(.01,Math.abs(Math.cos(a))),nh/Math.max(.01,Math.abs(Math.sin(a))))*.9;bolts.push({a,len:nh*(big?.75+rn()*.75:.45+rn()*.35),x:cx+Math.cos(a)*ed,y:cy+Math.sin(a)*ed,t:now+(big?rn()*.35:rn()*.1),life:big?.5:.32,seen:0,q:[],s:big?1:.7})};
+  const draw=t=>{for(const b of bolts){const k=(t-b.t)/b.life;if(k<0||k>1)continue;if(t-b.seen>.075){b.seen=t;const m=zig(b.x,b.y,b.a,b.len,8);b.q=[m,zig(...m[2],b.a+.55+rn()*.4,b.len*.5,5),zig(...m[4],b.a-.6-rn()*.4,b.len*.42,5),zig(...m[5],b.a+.7,b.len*.25,3)]}
+      const e=Math.min(1,k*8)*(1-k**3);g.shadowColor='#FF2745';g.shadowBlur=nh*.16*e;g.fillStyle='#D4142F';b.q.forEach((q,i)=>blade(q,nh*.036*b.s*e*.8*(i?.6:1)));g.shadowBlur=0;g.fillStyle='#0E0410';b.q.forEach((q,i)=>blade(q,nh*.021*b.s*e*(i?.6:1)))}
+    bolts=bolts.filter(b=>t<b.t+b.life)};
+  /* onda de choque: anillo ancho y difuso, no una línea */
+  const wave=q=>{const k=q/.6;if(k<=0||k>=1)return;const e=1-(1-k)**3,r=e*w*.5;g.save();g.translate(cx,cy);g.scale(1,.72);const G=g.createRadialGradient(0,0,r*.62,0,0,r);G.addColorStop(0,'#1A061400');G.addColorStop(.72,`rgba(40,6,24,${.5*(1-k)})`);G.addColorStop(.9,`rgba(214,24,52,${.5*(1-k)})`);G.addColorStop(1,'rgba(214,24,52,0)');g.fillStyle=G;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()};
+  return{fit,spark(x,y){const u=name.offsetWidth/6.2,t=clock();for(let i=0;i<1;i++)bolts.push({a:rn()*6.283,len:nh*(.6+rn()*.35),x:cx+x*u,y:cy-y*u,t:t+i*.03,life:.26,seen:0,q:[],s:.55})},burst(n=13){const t=clock();for(let i=0;i<n;i++)add(t,true);next=t+1.6},frame(t){g.clearRect(0,0,w,h);if(!nw||still)return;wave(t-hit);if(gearOn&&t>next){add(t);if(rn()>.4)add(t);next=t+.5+rn()*1.1}draw(t)}}})();
+
+let start=null,leave=null,landed=0,gearOn=false,shown='',px3=9,py3=9;
+let edge=6;const size=()=>{haki.fit();const u=name.offsetWidth/6.2,w=root.clientWidth,n=name.getBoundingClientRect(),h=2*(hero.getBoundingClientRect().bottom-n.top-n.height/2);gl.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:2,Math.sqrt(6e6/(w*h))));gl.setSize(w,h,false);cv.style.cssText=`width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px`;edge=w/u/2+1.2;cam.aspect=w/h;cam.fov=2*Math.atan(h/u/2/cam.position.z)*180/Math.PI;cam.updateProjectionMatrix();place3();shown=''};
+new ResizeObserver(size).observe(name);addEventListener('resize',size);
+const strike=()=>{hit=clock();haki.burst(8)};
+btn.onclick=()=>{if(!still&&start!==null&&leave===null&&clock()-start>3)leave=clock()};
+btn.addEventListener('pointermove',e=>{const r=name.getBoundingClientRect();px3=((e.clientX-r.left)/r.width-.5)*6.2;py3=-((e.clientY-r.top)/r.height-.5)*r.height/r.width*6.2});btn.addEventListener('pointerleave',()=>px3=9);
+Promise.race([document.fonts.load('800 100px "Hanken Grotesk"','Deyvids Alvino'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{build();size();name.classList.add('listo');btn.disabled=still;start=clock()});
+/* FLY: vuelo del puño. SNAP: los brazos vuelven. CLASH: chocan las dos mitades. HATAT: empieza a caer el sombrero */
+const FLY=.3,SNAP=1.06,CLASH=1.2,HATAT=1.62,ring=(x,a,d,w)=>x<0?0:a*Math.exp(-x*d)*Math.cos(x*w);let clashed=0;
+const pose=(e,t,dt)=>{
+  const th=TONE[root.dataset.theme==='dark'?'dark':'light'];tone.cF.value.set(th[0]);tone.cS.value.set(th[1]);
+  const f=clamp((e-HATAT)/.34),z=e-CLASH;if(!still&&z>=0&&!clashed){clashed=t;haki.burst(5);puff(0,two?-.3:.05,7,1.5)}
+  if(f===1&&!landed){landed=t;if(!still){strike();puff(HX,HYT,5,1.1)}}
+  const L=landed?t-landed:-1;gearOn=!still&&z>0&&L<3;let dent=1;
+  for(const a of abc){const{U,V,i,o,k,arm}=a,x=e-a.at;let sx=1,sy=1,g=0,h=0,E=0,hx=0,hy=0,rz=0;arm.visible=false;o.visible=still||x>0;
+    if(!still&&x>0){const gap=(.3+a.n*.035)*em,far=edge-Math.abs(a.x),fan=((a.n%2?1:-1)*(.25+a.n*.13))*em,bow=(a.n%2?-1:1)*(.32+a.n*.05)*em;
+      if(z<0){h=1;const p=clamp(x/FLY),q=1-(1-p)**3,y=x-FLY,s=clamp((e-SNAP)/(CLASH-SNAP)),d=far*(1-q);
+        /* vuela, frena corto, se tensa hacia atrás y suelta */
+        const pull=y>0?-.16*em*Math.exp(-y*7)*Math.cos(y*30)+.13*em*clamp(y*2.2):0;hx=k*(d+(gap+pull)*q*(1-s**3));hy=fan*(1-q);sx=1+.3*(1-q)+(y>0?-ring(y,.24,8,30):0);sy=1-.12*(1-q)+(y>0?ring(y,.16,8,30):0);rz=k*(a.n%2?1:-1)*.12*(1-q);
+        const tail=(1-s*s);arm.visible=tail>.02;V.uA.value.set(a.x+hx,a.y+hy+.3*em,-(DEPTH+.13)*em);V.uZ.value.set(mix(V.uA.value.x,k*(edge+1.5),tail),mix(V.uA.value.y,a.y+.3*em+fan*3,tail),-.6*em);V.uBow.value=bow*tail*(1-.6*clamp(y*3));V.uWob.value=y>0?.09*em*Math.sin(y*44)*Math.exp(-y*5):.05*em*Math.sin(x*50);V.uR.value=em*.125*(1+.5*s)}
+      else{const cd=Math.abs(a.x),y=z-cd*.035,q=ring(y,.17,4.6,15);hx=-a.x*q;sx=1-ring(y,.3,5,17);sy=1+ring(y,.24,5,17);hy=y>0?.16*em*Math.exp(-y*4)*Math.abs(Math.sin(y*11)):0;
+        g=clamp((z-cd*.06)*7);h=1;if(!a.joined&&g>.5){a.joined=t;puff(a.x,a.y+(i%2?.02:.6)*em,1,.8)}}
+      if(L>=0){const d=Math.hypot(a.x-HX,a.y+.7*em-HYT),q=ring(L-d*.05,.34*Math.exp(-d*.5),5.5,17),G=clamp((2.7+i*.05-L)*3.2);g=Math.min(g,G);h=L>1?0:h;sy*=1-q;sx*=1+q*.5;const n=clamp(L-.4)*G;sy*=1+n*.05*Math.sin(t*8+i*.8);hy+=n*.035*em*Math.abs(Math.sin(t*4+i*.8))}
+      if(L>4){a.hov+=((leave===null&&Math.hypot((a.x-px3)*1.3,a.y+.35*em-py3)<.5*em?1:0)-a.hov)*Math.min(1,dt*14);g=a.hov;sy*=1+a.hov*.16;sx*=1-a.hov*.05;hy+=a.hov*.05*em}
+    }
+    o.position.set(a.x+hx,a.y+hy,0);o.rotation.z=rz;o.scale.set(em*sx,em*sy,em);U.uE.value=E;U.uG.value=g;U.uH.value=h;if(!i)dent=sy+hy/em/.7}
+  hat.visible=f>0;const k=em*(two?.5:.62),lift=L>.05&&L<.55?Math.sin((L-.05)/.5*Math.PI)*.3*em:0,sq=ring(L,.22,7,19);
+  hat.scale.set(k*(1+sq*.5),k*(1-sq),k*(1+sq*.5));hat.position.set(HX+mix(2.2,0,f),abc.length?abc[0].y+.7*em*dent-.015*em+mix(5,0,f*f)+lift:0,-DEPTH*em*.5);
+  hat.rotation.order='ZXY';hat.rotation.set(.02+(1-f)*1.1,.4+(1-f)*-10+(still?0:Math.sin(t*.5)*.12),.27+(1-f)*.8+lift*.5+(still?0:Math.sin(t*1.3)*.015));
+  const kick=z>0&&!still?ring(z,.05,7,34)+ring(L,.05,8,36):0;stage.position.y=-kick;stage.scale.setScalar(1+Math.abs(kick)*.6);stage.rotation.set(.2+(still?0:my*.14),(still?0:mx*.28+Math.sin(t*.45)*.04),0);
+  bits.forEach((p,i)=>{const k=(t-p.t)/p.l,on=k>=0&&k<1,d=on?1-Math.exp(-k*3):0,z=on?p.r*Math.min(1,k*6)*(1-k*k):0;q3.position.set(on?p.x+p.vx*d:0,on?p.y+p.vy*d+k*.14:0,.12);q3.scale.setScalar(Math.max(.0001,z));q3.updateMatrix();fluff.setMatrixAt(i,q3.matrix)});fluff.instanceMatrix.needsUpdate=true};
+let last3=0;const loop=()=>{requestAnimationFrame(loop);if(document.hidden||start===null||scrollY>hero.offsetHeight)return;const t=clock(),dt=Math.min(.05,t-last3);last3=t;
+  if(still){const k='q'+cv.width+cv.height+root.dataset.theme;if(shown===k)return;shown=k;landed=-99;pose(99,0,0);haki.frame(0);gl.render(sc,cam);return}
+  /* al repetir, el sombrero salta y las letras se sueltan hacia fuera */
+  if(leave!==null){const k=t-leave;hat.position.y+=dt*(3+k*34);hat.rotation.y+=dt*14;abc.forEach(a=>{const z=clamp((k-.06-(6-a.n)*.014)/.3);a.U.uH.value=clamp(k*8);a.U.uG.value=0;a.o.scale.x=em*(1+z*.3);a.o.position.x=a.x+a.k*z*z*(edge+2)});if(k>.56){leave=null;landed=clashed=0;abc.forEach(a=>a.joined=0);start=t}haki.frame(t);gl.render(sc,cam);return}
+  pose(t-start,t,dt);haki.frame(t);gl.render(sc,cam)};
+requestAnimationFrame(loop)}
+
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min((now-last)/1000,.6);last=now;frameDt=dt;
+  if(document.hidden||still&&!dirty)return;
+  let goal=at(scrollY);if(still)goal=Math.round(goal);
+  const a=steps[8].getBoundingClientRect().bottom,b=steps[9].getBoundingClientRect().top;
+  if(a<0&&b>H||steps[9].getBoundingClientRect().bottom<0){dirty=false;turnTo(0);const n=root.dataset.theme==='dark'?1:0;if(n!==night)light(night=n);return} // la tapan las secciones de texto
+  cur=cur===null||still||Math.abs(goal-cur)>1.6?goal:mix(cur,goal,1-Math.exp(-dt*7));const s=cur;
+  if(!still&&born<1)born=Math.min(1,born+dt/1.9);if(!still&&!held&&s<.02)phase+=dt*Math.PI*2/100;
+  if(!still){time+=dt;px=mix(px,mx,1-Math.exp(-dt*3));py=mix(py,my,1-Math.exp(-dt*3))}dirty=false;
+  {const n=root.dataset.theme==='dark'?1:0;if(n!==night){night=n;light(n)}}
+  {const i=Math.round(goal);turnTo(i>0&&i<9&&a>H*.6?i:0)}
+  const t=time,near=i=>clamp(1.35-Math.abs(s-i)*1.5),open=i=>span(i-.95,i-.55,s)*(1-span(i-.5,i-.04,s));
+
+
+
+  cows.forEach(({h,l},i)=>{h.rotation.z=-.1-.22*Math.max(0,Math.sin(t*.8+i*2.1));l.material.opacity=1;set(l.material,(Math.floor(t*1.2)%3)===i?OK:'#E9A93A')});
+  {const k=(t*.09)%1,y=span(0,.75,k)*(1-span(.86,1,k));lev.scale.y=Math.max(.04,y);lev.position.y=.78+.34*y;silos.forEach((g,i)=>g.position.y=open(1)*(1+i*.5));milk.position.y=open(1)*.7}
+
+  const o1=open(2);racks.forEach((g,k)=>{g.position.y=.42+k*.78+o1*k*1.1;g.rotation.y=o1*(k-1)*.22});envs.forEach((g,i)=>{g.position.y=.37+o1*.6+Math.max(0,Math.sin(t*1.3-i*1.1))*.07});
+  leds.forEach((m,i)=>set(m,Math.sin(t*(3+i*7%5)+i*2.1)>-.35?OK:OFF));
+
+  const beat=t*.28,step=Math.floor(beat),go=span(.55,.95,beat-step);
+  queue.forEach((g,i)=>{const k=(((i-step)%4)+4)%4,q=k-go;g.position.set(1.35-q*.95,Math.abs(Math.sin(go*Math.PI*2))*.05,1.35);g.scale.setScalar(Math.max(.001,k===0?1-span(.2,.9,go):k===3?span(.0,.5,beat-step):1))});
+  set(dl.material,go>.05?WAIT:OK);call.position.y=2.92-(step%4)*.353;call.material.opacity=.3+.35*(1-go);
+  const out=span(.05,.5,beat-step);tk.position.y=1.12-out*.34;tk.scale.y=Math.max(.05,out);
+
+  pairs.forEach(({a,b,l},i)=>{const u=(t*.13+i*.2)%1,k=i===3?.25+.08*Math.sin(t*1.4):land(span(.04,.3,u))*(1-span(.84,.98,u)),x=mix(1.95,1.27,k)+open(4)*1.6;a.position.x=-x;b.position.x=x;a.position.y=b.position.y=.62+open(4)*.5*(i+1)*.4;set(l.material,i===3?WAIT:k>.93?OK:OFF)});
+
+  const u3=(t*.11)%1,k3=span(.12,.42,u3)*(1-span(.84,.98,u3)),dir=A/2;cut.position.set(Math.sin(dir)*k3*1.55,.55+Math.sin(k3*Math.PI)*.75+k3*.02,Math.cos(dir)*k3*1.15);set(vault.material,k3>.97?OK:OFF);rest.rotation.y=0;pie.position.y=open(5)*1.1;inv.position.y=open(5)*1.8;
+
+  let busy=false;docs.forEach(({g,seal,tick},i)=>{const k=(t*.085+i/3)%1,x=mix(-2.6,2.6,k);g.position.set(x,.5+open(6)*.5,.2);g.scale.setScalar(Math.max(.001,span(0,.07,k)*(1-span(.93,1,k))));const q=land(clamp((x-.55)/.5));seal.scale.setScalar(Math.max(.001,q));tick.scale.setScalar(Math.max(.001,q));if(Math.abs(x-.1)<.75)busy=true});
+  ray.position.y=1.5+Math.sin(t*3)*.95;ray.visible=busy;set(gl.material,busy?WAIT:OK);
+
+  cols.forEach(({m,h},i)=>{const y=Math.max(.02,h*(.86+.14*Math.sin(t*1.1+i*1.4))*(1-open(7)*.92));m.scale.y=y;m.position.y=.1+y/2});mon.position.y=open(7)*1.1;
+
+  mods.forEach((m,i)=>{const u=(t*.075+i/6)%1,cx=i%2*.86-.43,cz=(i>>1)*1.02-1.02,k=span(.42,.6,u);m.position.set(mix(-1.35,1.35,k)+cx,mix(1.24,2.24,k)+Math.sin(k*Math.PI)*1.5,cz);m.rotation.z=-k*Math.PI/2;m.scale.setScalar(Math.max(.001,span(0,.06,u)*(1-span(.94,1,u))))});
+
+  /* cámara: entre dos paradas se aleja un poco y vuelve a acercarse */
+  const i=Math.min(8,Math.floor(s)),f=s-i,e=f*f*(3-2*f),A0=shot(i,W,H),B0=shot(i+1,W,H),q=A0.map((n,j)=>mix(n,B0[j],e));
+  const arc=Math.sin(Math.PI*e)*(i>0&&i<8?1:0),far=q[5]*(1+arc*.32),turn=q[3]+Math.sin(t*.22)*.035-px*.22,lift=q[4]+arc*.08+py*.08;
+  camera.position.set(q[0]+Math.sin(turn)*Math.cos(lift)*far,q[1]+Math.sin(lift)*far,q[2]+Math.cos(turn)*Math.cos(lift)*far);camera.lookAt(q[0],q[1],q[2]);
+  const side=span(.25,.85,s),wide=W>=900,O=around(),mid=(O.y+scrollY)/H-(wide?.012:0);document.documentElement.style.setProperty('--m',wide?side.toFixed(3):0);
+  camera.setViewOffset(W,H,wide?-side*W*(s>8?mix(.2,.235,s-8):.2):0,wide?mix(.5-mid,0,side)*H:mix(.5-mid,.215,side)*H,W,H);
+  place(t,s,[q[0],0,q[2],0,0,far]);
+  renderer.render(scene,camera);
+
+  for(const g of tags){const k=clamp(near(g.at)*2-1)*(wide?1:0);if(k<=0){g.el.style.opacity=0;continue}v.copy(g.o).add(st[g.i].parent.position).project(camera);g.el.style.opacity=k.toFixed(2);g.el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-100%)`}
+}
+layout();requestAnimationFrame(t=>{last=t;frame(t)});
+</script>
+</body>
+</html>
