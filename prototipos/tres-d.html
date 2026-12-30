@@ -264,7 +264,7 @@ footer :focus-visible{outline-color:#E2A03A}
   .solid{padding-block:76px}.more{padding-top:104px}
   .about,.work{grid-template-columns:minmax(0,1fr)}
   .work>div{position:static}
-  .line{padding-left:36px}.study{grid-template-columns:minmax(0,1fr);padding-left:0}.work>:nth-child(4){margin-top:-16px}.line li::before{left:-36px}
+  .line{padding-left:36px}.line li{padding-bottom:44px}.line li:last-child{padding-bottom:0}.study{grid-template-columns:minmax(0,1fr);padding-left:0}.work>:nth-child(4){margin-top:-16px}.line li::before{left:-36px}
   .skills summary{grid-template-columns:minmax(0,1fr) 24px;min-height:72px}.skills summary>span{display:none}
   .open{grid-template-columns:minmax(0,1fr);gap:16px}
   #contacto{display:block;padding:50svh 0 0;min-height:0}
@@ -279,6 +279,16 @@ footer :focus-visible{outline-color:#E2A03A}
 .chica .cod>div{padding:14px 16px}.chica .cod pre{font-size:13px}@media(max-width:899px){#visor{width:96vw}#visor img{width:1000px;max-width:none}#visor button{left:calc(96vw - 100px)}}
 @media(max-width:560px){.idx button{flex-direction:column;justify-content:center;gap:1px;padding:11px 0}.flow ol{grid-template-columns:minmax(0,1fr);gap:28px}.flow li{display:grid;grid-template-columns:clamp(76px,26vw,116px) minmax(0,1fr);column-gap:20px;align-content:start}.flow .iso{grid-row:1/3}.flow h3{margin-top:14px;padding:2px 0 0 44px}.flow h3::after{display:none}form .half{grid-column:1/-1}}
 @media(max-width:640px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha dt{padding:14px 0 0}.ficha dd{padding-top:2px}.ficha dd+dt{border-top:1px solid color-mix(in srgb,var(--tinta) 22%,transparent)}.ficha dd{border:0}}
+/* Escritorio: cada sección ronda una pantalla, como los proyectos. Experiencia reparte cada puesto en dos columnas para no doblarla */
+@media(min-width:900px){
+  .solid{padding-block:clamp(84px,10vh,112px)}
+  .about,.flow{min-height:min(94vh,960px);align-content:center}
+  .more{row-gap:22px}.idx>li{width:37%}.idx button{gap:12px}
+  .work{--g:clamp(40px,8vw,140px);row-gap:44px}.work>:first-child,.work>.line{grid-column:1/-1}.work>:first-child{position:static}.work>:nth-child(n+3){margin-top:20px}.study{padding-left:0}
+  .line li{display:grid;grid-template-columns:calc((100% + 46px - var(--g))/2.7 - 46px) minmax(0,1fr);gap:0 var(--g)}.line li:not(:last-child){padding-bottom:36px}
+  .line li>div+div{padding-top:22px}.line li>div+div p{max-width:44em}.line li>div+div p:first-child{margin-top:0}
+  .skills{margin-top:36px}.skills summary{min-height:70px}.open{padding-bottom:26px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -414,11 +424,11 @@ footer :focus-visible{outline-color:#E2A03A}
 <section id="experiencia" class="solid work">
   <div><h2>Experiencia laboral</h2><p>De Java a Odoo: desde 2023 desarrollo módulos, integraciones y migraciones.</p></div>
   <ol class="line">
-    <li><p class="when">Mayo de 2026 – actualidad</p><h3>Senior Odoo Developer</h3><p class="co">Altamira Technology, Lima (híbrido)</p><p>Diseño y desarrollo soluciones en Odoo Enterprise para los rubros agropecuario, manufactura y retail, desde el análisis del negocio hasta el soporte.</p><p>Llevo el desarrollo principal de una solución agropecuaria en Odoo 19 que conecta producción, inventario, costos y contabilidad, con cierre mensual de costos y valorización de activos biológicos.</p><p>También trabajo en migraciones de Odoo 15 a 19 y valido que los procesos contables y operativos mantengan sus resultados.</p></li>
-    <li><p class="when">Febrero – abril de 2026</p><h3>Mid-Level Odoo Developer</h3><p class="co">Data Business Hub, remoto</p><p>Desarrollé un módulo inmobiliario en Odoo para centralizar propiedades, clientes y procesos comerciales.</p></li>
-    <li><p class="when">Marzo – diciembre de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Fecorp, Lima (híbrido)</p><p>Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico.</p><p>Participé en la migración de SC Beaver a Odoo: levanté información con el equipo, preparé la carga masiva y creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.</p></li>
-    <li><p class="when">Marzo de 2023 – febrero de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Digilab Soluciones, remoto</p><p>Desarrollé módulos personalizados e integré Odoo con WooCommerce, Shopify, MercadoLibre y proveedores.</p><p>Implementé TapProfile, para compartir perfiles digitales con tarjetas NFC y códigos QR.</p><p>Integré una pasarela de pagos vinculada a puntos de venta e inventario.</p><p>Creé un módulo para facilitar el levantamiento de instancias de Odoo en servidores.</p></li>
-    <li><p class="when">Septiembre de 2022 – febrero de 2023</p><h3>Junior Java Developer</h3><p class="co">Digilab Soluciones, remoto</p><p>Di soporte a un sistema de documentación y le añadí nuevas funciones con Spring Boot.</p></li>
+    <li><div><p class="when">Mayo de 2026 – actualidad</p><h3>Senior Odoo Developer</h3><p class="co">Altamira Technology, Lima (híbrido)</p></div><div><p>Diseño y desarrollo soluciones en Odoo Enterprise para los rubros agropecuario, manufactura y retail, desde el análisis del negocio hasta el soporte.</p><p>Llevo el desarrollo principal de una solución agropecuaria en Odoo 19 que conecta producción, inventario, costos y contabilidad, con cierre mensual de costos y valorización de activos biológicos.</p><p>También trabajo en migraciones de Odoo 15 a 19 y valido que los procesos contables y operativos mantengan sus resultados.</p></div></li>
+    <li><div><p class="when">Febrero – abril de 2026</p><h3>Mid-Level Odoo Developer</h3><p class="co">Data Business Hub, remoto</p></div><div><p>Desarrollé un módulo inmobiliario en Odoo para centralizar propiedades, clientes y procesos comerciales.</p></div></li>
+    <li><div><p class="when">Marzo – diciembre de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Fecorp, Lima (híbrido)</p></div><div><p>Diseñé e implementé módulos a la medida de cada cliente, y di capacitación y soporte técnico.</p><p>Participé en la migración de SC Beaver a Odoo: levanté información con el equipo, preparé la carga masiva y creé un algoritmo que da de alta los materiales a partir del catálogo del cliente.</p></div></li>
+    <li><div><p class="when">Marzo de 2023 – febrero de 2025</p><h3>Junior Odoo Developer</h3><p class="co">Digilab Soluciones, remoto</p></div><div><p>Desarrollé módulos personalizados e integré Odoo con WooCommerce, Shopify, MercadoLibre y proveedores.</p><p>Implementé TapProfile, para compartir perfiles digitales con tarjetas NFC y códigos QR.</p><p>Integré una pasarela de pagos vinculada a puntos de venta e inventario.</p><p>Creé un módulo para facilitar el levantamiento de instancias de Odoo en servidores.</p></div></li>
+    <li><div><p class="when">Septiembre de 2022 – febrero de 2023</p><h3>Junior Java Developer</h3><p class="co">Digilab Soluciones, remoto</p></div><div><p>Di soporte a un sistema de documentación y le añadí nuevas funciones con Spring Boot.</p></div></li>
   </ol>
   <div><h2>Estudios</h2></div>
   <ul class="study">
