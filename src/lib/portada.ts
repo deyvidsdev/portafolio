@@ -11,6 +11,10 @@ const DESCRIPTION = {
   es: 'Desarrollo Odoo para contabilidad, tesorería y localización peruana. Python, OWL, integraciones y adaptación de módulos entre versiones.',
   en: 'Odoo development for accounting, treasury and Peruvian localization. Python, OWL, integrations and module adaptations across versions.',
 };
+const IMAGE_ALT = {
+  es: 'Deyvids Alvino sobre un mapa de islas, cada una con un proyecto de Odoo',
+  en: 'Deyvids Alvino over a map of islands, each one holding an Odoo project',
+};
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -41,7 +45,15 @@ export function portada(lang: Lang, baseUrl: string, site?: URL): string {
     `<meta property="og:description" content="${escape(DESCRIPTION[lang])}">`,
     `<meta property="og:locale" content="${lang === 'es' ? 'es_PE' : 'en_US'}">`,
     canonical && `<meta property="og:url" content="${canonical}">`,
-    '<meta name="twitter:card" content="summary">',
+    // Las redes piden una dirección absoluta: sin SITE_URL no hay imagen que anunciar.
+    ...(site ? [
+      `<meta property="og:image" content="${absolute(`${base}compartir-${lang}.jpg`)}">`,
+      '<meta property="og:image:type" content="image/jpeg">',
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      `<meta property="og:image:alt" content="${escape(IMAGE_ALT[lang])}">`,
+    ] : []),
+    `<meta name="twitter:card" content="${site ? 'summary_large_image' : 'summary'}">`,
     `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`,
   ].filter(Boolean).join('\n');
 
